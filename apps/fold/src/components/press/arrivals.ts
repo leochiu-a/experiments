@@ -122,6 +122,9 @@ export function runArrivals(view: HTMLElement): () => void {
 
   // Body text is inked a word at a time: each word a stamp of one plate's colour, wiped across.
   const ink = (block: Element) => {
+    // Checked again here, not only when the blocks were gathered: a desk can go live after that
+    // (the obeying story does once hydrated), and its words are React's to re-render, not ours to wrap.
+    if (block.closest(NOT_INKED)) return;
     const wrapWords = (text: Text, pattern: RegExp) => {
       const words: HTMLSpanElement[] = [];
       const fragment = document.createDocumentFragment();

@@ -5,6 +5,9 @@ experiment is its own [TanStack Start](https://tanstack.com/start) app and its o
 and deployed on its own. The `home` Worker is the front door: it serves the index and hands each
 experiment's path to that experiment's Worker over a
 [service binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/).
+Live at [experiments.leochiu.com](https://experiments.leochiu.com).
+
+![The index at experiments.leochiu.com](docs/screenshots/home.jpg)
 
 | App | Worker | Path | Port |
 |---|---|---|---|
@@ -12,8 +15,14 @@ experiment's path to that experiment's Worker over a
 | `apps/contour` | `experiments-contour` | `/contour/`: trail atlas with a WebGL flight | 3201 |
 | `apps/fold` | `experiments-fold` | `/fold/`: newspaper on one continuous roll | 3202 |
 
+| [Contour](https://experiments.leochiu.com/contour/) | [The Fold](https://experiments.leochiu.com/fold/) |
+|---|---|
+| ![Contour's cover: the atlas title over a relief map of the range](docs/screenshots/contour.jpg) | ![The Fold's front page: masthead and the lead headline](docs/screenshots/fold.jpg) |
+
 Every experiment carries the same bar at the bottom of the page (`packages/site-bar`): back to
 the index, its source on GitHub, and for a clone, a link to the original site.
+
+![The bar on The Fold: index, Home, Source and View original](docs/screenshots/site-bar.png)
 
 Every page is prerendered at build time and served as a static asset. The Workers render only
 what is not prerendered (404 pages) and server routes (`/fold/api/weather`).

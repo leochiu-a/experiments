@@ -1,7 +1,7 @@
 # Integration checklist (lead)
 
-Branches merged into main: leading, cut-and-paste, colophon, puzzles, web.
-Still building: shell, press, halftone, front, markup, stone.
+Branches merged into main: leading, cut-and-paste, colophon, puzzles, web, halftone, markup.
+Still building: shell, press, front, stone.
 
 ## To wire at merge
 - [ ] **Press:** mount `<Press />` (src/components/press/press.tsx) in `paper.tsx`.
@@ -11,7 +11,9 @@ Still building: shell, press, halftone, front, markup, stone.
 - [ ] **Stone:** `openStone(game, desk, onClose)` replaces the stub; the stone builder updates `grid-puzzle.tsx` itself (it merges main first).
 - [ ] **Legs:** mount `<Legs />` (`@/components/web/legs`) once in Paper, e.g. after `<SlugAndProofer />` (acts only on the Leading view, as the original).
 - [ ] **fold:slip:** confirm press's Gi dispatches `fold:slip` on <html> (reels listen).
-- [ ] **Halftone:** scroll-driven `open` pose for markup/leading/cut scenes (`vn`), inside halftone itself.
+- [x] **Halftone:** scroll-driven `open` pose for markup/leading/cut scenes (`vn`), inside halftone itself.
+- [ ] **Painters:** `spiked` (front builder) and `fold` (press builder, if needed) are not yet ported.
+- [ ] **Inking:** press's Gi skips `[data-obey='caret']:not([data-obeyed])` and `[data-obey-live]`.
 - [ ] **Dev server in worktrees:** Turbopack needs a real node_modules (APFS clone) or `--webpack`.
 
 ## QA

@@ -1,5 +1,4 @@
 // Converted from the original page markup by scripts/html-to-jsx.mjs.
-import { FrontPlate } from "@/components/front/front-plate";
 import { Today } from "@/components/front/today";
 import { WeatherEar } from "@/components/front/weather-ear";
 import { Halftone } from "@/components/halftone";
@@ -183,9 +182,9 @@ export function FrontPage() {
             </header>
             <article className="story lead span-4" id="fold" aria-labelledby="lead-hed">
               <figure className="halftone" style={{ "--deep": "3" }}>
-                <FrontPlate>
+                <div className="halftone__plate">
                   <Halftone scene="front" duo="yellow" label="A copy of The Fold, folded in half, lying on another. Only the top half of its front page shows, and the picture on that page is of the paper itself." />
-                </FrontPlate>
+                </div>
                 <figcaption className="caption">
                   {"\n          This newspaper, folded. The story is below the fold. "}
                   <a href="#lead-turn">

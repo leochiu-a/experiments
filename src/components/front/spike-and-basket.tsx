@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Halftone } from "@/components/halftone";
+import { pose, unpose } from "@/lib/halftone/plate";
 import { useMotion } from "@/lib/proof";
 import { buildBasketScene, type BasketScene, type SpikedEntry } from "./basket-scene";
 import { takeLastCopy, type LastCopy } from "./last-copy";
-import { poseHalftone } from "./pose-halftone";
 
 // The spiked page's stage and basket (bundle `fi`, `pi`). With motion on, the first screen is the
 // basket under the lamp, a WebGL scene; balls thrown or tapped are smoothed out and read in the
@@ -27,7 +28,7 @@ export function SpikeAndBasket({ pages }: { pages: SpikedPageLink[] }) {
   const linkRef = useRef<HTMLAnchorElement>(null);
   const sceneRef = useRef<BasketScene | null>(null);
   const lastCopy = useRef<LastCopy | null | undefined>(undefined);
-  const canvases = useRef<(HTMLCanvasElement | null)[]>([]);
+  const basketRef = useRef<HTMLDivElement>(null);
   const balls = useRef<Ball[]>([]);
 
   // "scene": the WebGL basket is up. "basket": the halftone balls are live. "still": neither.
@@ -96,22 +97,17 @@ export function SpikeAndBasket({ pages }: { pages: SpikedPageLink[] }) {
   // The live basket: every ball starts screwed up.
   useEffect(() => {
     if (mode !== "basket") return;
-    const plates = canvases.current;
-    const live = pages.map((_, i) => {
-      const ball: Ball = { flat: 0, to: 0, frame: 0, isFlat: false };
-      const canvas = plates[i];
-      if (canvas) poseHalftone(canvas, { turn: 0, open: 0, tilt: 0, seed: seedOf(pages[i]) });
-      return ball;
+    const plates = ballCanvases(basketRef.current);
+    const live = pages.map((page, i) => {
+      if (plates[i]) pose(plates[i], { turn: 0, open: 0, tilt: 0, seed: seedOf(page) });
+      return { flat: 0, to: 0, frame: 0, isFlat: false } satisfies Ball;
     });
     balls.current = live;
     return () => {
       live.forEach((ball) => cancelAnimationFrame(ball.frame));
       balls.current = [];
       // Still, the pages lie flat.
-      pages.forEach((page, i) => {
-        const canvas = plates[i];
-        if (canvas) poseHalftone(canvas, { turn: 0, open: 1, tilt: 0, seed: seedOf(page) });
-      });
+      plates.forEach(unpose);
       setOpened(pages.map(() => false));
       setFlat(pages.map(() => false));
     };
@@ -119,12 +115,12 @@ export function SpikeAndBasket({ pages }: { pages: SpikedPageLink[] }) {
 
   const smooth = (i: number) => {
     const ball = balls.current[i];
-    const canvas = canvases.current[i];
+    const canvas = ballCanvases(basketRef.current)[i];
     if (!ball) return;
     moveBall(
       ball,
       (open) => {
-        if (canvas) poseHalftone(canvas, { turn: 0, open, tilt: 0, seed: seedOf(pages[i]) });
+        if (canvas) pose(canvas, { turn: 0, open, tilt: 0, seed: seedOf(pages[i]) });
       },
       (isFlat) => setFlat((all) => all.map((was, j) => (j === i ? isFlat : was))),
     );
@@ -176,6 +172,7 @@ export function SpikeAndBasket({ pages }: { pages: SpikedPageLink[] }) {
       <section className="band">
         <div
           className="span-6 box basket"
+          ref={basketRef}
           data-basket=""
           data-live={basketLive ? "" : undefined}
           data-scene={mode === "scene" ? "" : undefined}
@@ -205,15 +202,7 @@ export function SpikeAndBasket({ pages }: { pages: SpikedPageLink[] }) {
                 >
                   <figure className="halftone" style={{ "--deep": "2" }}>
                     <div className="halftone__plate">
-                      <canvas
-                        ref={(canvas) => {
-                          canvases.current[i] = canvas;
-                        }}
-                        data-halftone="spiked"
-                        data-seed={page.page}
-                        role="img"
-                        aria-label=""
-                      />
+                      <Halftone scene="spiked" label="" />
                     </div>
                   </figure>
                 </button>
@@ -258,6 +247,10 @@ function moveBall(ball: Ball, draw: (open: number) => void, onFlat: (isFlat: boo
     if (ball.flat !== ball.to) ball.frame = requestAnimationFrame(tick);
   };
   ball.frame = requestAnimationFrame(tick);
+}
+
+function ballCanvases(basket: HTMLElement | null): HTMLCanvasElement[] {
+  return [...(basket?.querySelectorAll<HTMLCanvasElement>('canvas[data-halftone="spiked"]') ?? [])];
 }
 
 function seedOf(page: SpikedPageLink): number {

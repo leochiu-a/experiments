@@ -1,10 +1,14 @@
 // Converted from the original page markup by scripts/html-to-jsx.mjs.
+// Links between pages stay plain anchors, as on the original: the roll moves the reader along the paper.
+/* eslint-disable @next/next/no-html-link-for-pages */
 import { Halftone } from "@/components/halftone";
+import { LeadingDesk } from "@/components/leading/leading-desk";
+import { PressRun } from "@/components/leading/press-run";
 
 export function LeadingPage() {
   return (
     <div data-taxi-view="" data-page="Page 4 Leading" data-path="/leading/" data-order="4">
-      <div className="pressrun" data-pressrun="over" aria-hidden="true" />
+      <PressRun kind="over" />
       {/* Where this page is cut from the one before it on the roll. The first page on the roll has none (global.css). */}
       <div className="cutline agate" aria-hidden="true">
         <span>
@@ -222,68 +226,21 @@ export function LeadingPage() {
         </section>
         <section className="band">
           <div className="span-6">
-            <section className="leading desk" data-leading="" aria-labelledby="leading-title">
-              <header className="markup__head">
-                <h2 className="label" id="leading-title">
-                  The desk · Pull the leads
-                </h2>
-                <p className="desk__title hed-1" aria-hidden="true">
-                  Pull the leads
-                </p>
-                <p className="agate">
-                  Choose whether to put lead in or take it out, then tap between two lines. Each line may be leaded on its own, as a compositor would do it.
-                </p>
-              </header>
-              <div className="markup__tools" role="group" aria-label="Leads">
-                <button type="button" className="markup__tool leading__tool" data-lead="in" aria-pressed="true">
-                  <span className="leading__sign" aria-hidden="true">
-                    <i />
-                    <i />
-                  </span>
-                  <span>
-                    <b>
-                      Put lead in
-                    </b>
-                  </span>
-                </button>
-                <button type="button" className="markup__tool leading__tool" data-lead="out" aria-pressed="false">
-                  <span className="leading__sign leading__sign--out" aria-hidden="true">
-                    <i />
-                  </span>
-                  <span>
-                    <b>
-                      Take lead out
-                    </b>
-                  </span>
-                </button>
-                <button type="button" className="markup__tool markup__tool--reset" data-lead-all="1">
-                  Lead every line
-                </button>
-                <button type="button" className="markup__tool markup__tool--reset leading__solid" data-lead-all="0">
-                  Set solid
-                </button>
-              </div>
-              <div className="markup__sheet">
-                <div className="leading__forme" data-leading-forme="" role="group" aria-label="A paragraph of type. The gaps between its lines are buttons">
-                  <p data-leading-copy="">
-                    This paragraph is set solid. There is no lead between its lines, and each one sits on the back of the one below. Put a strip between any two lines and they move apart. Take it out and they close up again. Every strip here stands for a two-point lead, and the type is twelve-point.
-                  </p>
-                </div>
-              </div>
-              <p className="agate markup__said" data-leading-said="" aria-live="polite">
-                Set solid: twelve-point type with no lead.
-              </p>
-              <div className="markup__source">
-                <p className="label">
-                  What the leads come to
-                </p>
-                <pre>
-                  <code data-leading-source="">
-                    {"p { line-height: 1; }"}
-                  </code>
-                </pre>
-              </div>
-            </section>
+            <LeadingDesk
+              head={
+                  <header className="markup__head">
+                    <h2 className="label" id="leading-title">
+                      The desk · Pull the leads
+                    </h2>
+                    <p className="desk__title hed-1" aria-hidden="true">
+                      Pull the leads
+                    </p>
+                    <p className="agate">
+                      Choose whether to put lead in or take it out, then tap between two lines. Each line may be leaded on its own, as a compositor would do it.
+                    </p>
+                  </header>
+              }
+            />
           </div>
         </section>
         <hr className="rule-cutoff" />

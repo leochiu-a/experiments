@@ -10,10 +10,11 @@ export default function NotFound() {
   return (
     <>
       <PrinterMarks />
-      <main id="stories">
+      <main data-taxi="" id="stories">
         <SpikedPage />
       </main>
-      <SlugAndProofer />
+      {/* The slug bar knows only the pages on the roll; until it knows this one, it reads from the front. */}
+      <SlugAndProofer at="/" />
     </>
   );
 }

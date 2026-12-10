@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Halftone } from "@/components/halftone";
 import { pose, unpose } from "@/lib/halftone/plate";
 import { useMotion } from "@/lib/proof";
-import { buildBasketScene, type BasketScene, type SpikedEntry } from "./basket-scene";
+import { buildBasket, type BasketScene, type SpikedEntry } from "@/components/spike/basket";
 import { takeLastCopy, type LastCopy } from "./last-copy";
 
 // The spiked page's stage and basket (bundle `fi`, `pi`). With motion on, the first screen is the
@@ -55,7 +55,7 @@ export function SpikeAndBasket({ pages }: { pages: SpikedPageLink[] }) {
     stage.setAttribute("data-live", "");
     const box = stage.getBoundingClientRect();
 
-    const scene = buildBasketScene({
+    const scene = buildBasket({
       stage,
       pages: entries,
       arriving: arriving

@@ -1,5 +1,3 @@
-"use client";
-
 import { memo, useEffect, useRef } from "react";
 import { readingView } from "@/components/shell/reading";
 

@@ -1,5 +1,3 @@
-"use client";
-
 import { useEffect, useRef } from "react";
 
 // A registration mark that sits at the top left of whatever has keyboard focus.

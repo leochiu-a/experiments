@@ -1,5 +1,3 @@
-"use client";
-
 import { useEffect } from "react";
 import { useMotion } from "@/lib/proof";
 import { runLeads } from "./leads";

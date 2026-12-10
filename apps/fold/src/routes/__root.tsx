@@ -1,29 +1,17 @@
+import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
+import "@fontsource-variable/newsreader/opsz.css";
+import "@fontsource-variable/newsreader/opsz-italic.css";
+import "@fontsource/instrument-serif/400.css";
+import "@fontsource/instrument-serif/400-italic.css";
+import "@fontsource-variable/instrument-sans/wdth.css";
+import "@fontsource-variable/instrument-sans/wdth-italic.css";
+import { SpikedPage } from "@/components/pages/spiked";
+import { PrinterMarks } from "@/components/shell/printer-marks";
+import { ShellEffects } from "@/components/shell/shell-effects";
+import { SlugAndProofer } from "@/components/shell/slug-and-proofer";
 import { withBase } from "@/lib/base-path";
-import type { Metadata } from "next";
-import { Instrument_Sans, Instrument_Serif, Newsreader } from "next/font/google";
-import localFont from "next/font/local";
 import { ROLL } from "@/lib/pages";
-import "./globals.css";
-
-// The original sets the paper in four faces. Newsreader is the same; the three licensed faces are
-// replaced with free ones of a similar cut: Pavilion (masthead), Atelier Fleur (headlines), Britti Sans (agate).
-const text = Newsreader({ subsets: ["latin"], axes: ["opsz"], style: ["normal", "italic"], variable: "--ff-text" });
-const hed = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--ff-hed" });
-// Gloock is about a quarter wider than Pavilion; scaled down so the mastheads and folios keep the
-// original's measure (and the folio stays on one line on a phone).
-const mast = localFont({
-  // Vendored from @fontsource/gloock (OFL, see fonts/gloock-OFL.txt): a workspace hoists node_modules.
-  src: "./fonts/gloock-latin-400-normal.woff2",
-  weight: "400",
-  variable: "--ff-mast",
-  declarations: [{ prop: "size-adjust", value: "81%" }],
-});
-const agate = Instrument_Sans({ subsets: ["latin"], axes: ["wdth"], style: ["normal", "italic"], variable: "--ff-agate" });
-
-export const metadata: Metadata = {
-  icons: { icon: { url: withBase("/favicon.svg"), type: "image/svg+xml" } },
-  robots: { index: false, follow: false },
-};
+import "@/styles/globals.css";
 
 // The proof settings a reader last chose, applied before the first paint (as on the original).
 const proofSettings = `(function () {
@@ -61,17 +49,46 @@ const proofSettings = `(function () {
   } catch (error) {}
 })();`;
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export const Route = createRootRoute({
+  head: () => ({
+    meta: [
+      { charSet: "utf-8" },
+      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "robots", content: "noindex, nofollow" },
+    ],
+    links: [{ rel: "icon", href: withBase("/favicon.svg"), type: "image/svg+xml" }],
+    scripts: [{ children: proofSettings }],
+  }),
+  component: RootDocument,
+  notFoundComponent: Spiked,
+});
+
+function RootDocument() {
   return (
-    <html
-      lang="en-GB"
-      className={`${text.variable} ${hed.variable} ${mast.variable} ${agate.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="en-GB" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: proofSettings }} />
+        <HeadContent />
       </head>
-      <body>{children}</body>
+      <body>
+        <Outlet />
+        <Scripts />
+      </body>
     </html>
+  );
+}
+
+// Any path that is not in this edition, as on the original: that includes /the-last-copy/, where
+// the colophon's "Throw it away" sends the last copy, so it is answered with a 404 like the rest.
+function Spiked() {
+  return (
+    <>
+      <title>This page was spiked. The Fold</title>
+      <PrinterMarks />
+      <main data-taxi="" id="stories">
+        <SpikedPage />
+      </main>
+      <SlugAndProofer at={null} />
+      <ShellEffects at={null} />
+    </>
   );
 }

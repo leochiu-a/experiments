@@ -1,5 +1,3 @@
-"use client";
-
 // The story obeys its own marks (bundle `Nn`, lines 7633–7932). With motion on, each marked word
 // is set plain at first; as it comes up the screen the pencil marks it and the type does what the
 // mark says. With motion off the words are simply set as marked, as the server renders them.

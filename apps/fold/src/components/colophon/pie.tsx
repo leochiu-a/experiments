@@ -1,5 +1,3 @@
-"use client";
-
 import { Fragment, useRef } from "react";
 import { usePie } from "./use-pie";
 

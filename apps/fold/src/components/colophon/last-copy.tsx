@@ -1,5 +1,3 @@
-"use client";
-
 import { withBase } from "@/lib/base-path";
 import { useRef, type ReactNode } from "react";
 import { useEndRoll } from "./use-end-roll";

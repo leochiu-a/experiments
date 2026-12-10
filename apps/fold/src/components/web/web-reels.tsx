@@ -1,5 +1,3 @@
-"use client";
-
 import { useEffect, useRef } from "react";
 import { useMotion } from "@/lib/proof";
 import { reelMode, runReels } from "./reels";

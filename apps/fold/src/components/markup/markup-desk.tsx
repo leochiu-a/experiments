@@ -1,5 +1,3 @@
-"use client";
-
 // The desk: pick up the blue pencil (bundle `wn`, lines 7287–7520).
 // Choose a mark, tap a word; the pencil draws, and a beat later the typesetter sets the tag.
 

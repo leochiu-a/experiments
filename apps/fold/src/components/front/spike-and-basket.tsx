@@ -1,5 +1,3 @@
-"use client";
-
 import { withBase } from "@/lib/base-path";
 import { useEffect, useRef, useState } from "react";
 import { Halftone } from "@/components/halftone";

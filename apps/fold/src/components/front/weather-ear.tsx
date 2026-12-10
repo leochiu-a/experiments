@@ -1,5 +1,3 @@
-"use client";
-
 import { withBase } from "@/lib/base-path";
 import { useEffect, useState } from "react";
 import type { Forecast } from "./forecast";

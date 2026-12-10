@@ -1,5 +1,3 @@
-"use client";
-
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { startStone } from "./scene";
 import type { GridGame } from "@/lib/puzzles/grid-game";

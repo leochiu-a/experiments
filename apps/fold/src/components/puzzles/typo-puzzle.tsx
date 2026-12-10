@@ -1,5 +1,3 @@
-"use client";
-
 import { Fragment, type MouseEvent, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { formatTime, type PuzzleDay } from "@/lib/puzzles/day";
 import { bareWord } from "@/lib/puzzles/typo";

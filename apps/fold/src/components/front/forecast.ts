@@ -1,10 +1,8 @@
 // The forecast in the weather ear: for where the reader is, from Open-Meteo. Served at /api/weather
 // with the shape the original's worker answers with: { place, degrees, line }.
 //
-// The original worker locates the reader from the request (Cloudflare's IP geolocation). Here the
-// location comes from the visitor-location headers a host adds: Vercel's x-vercel-ip-* or
-// Cloudflare's cf-ip* (the "Add visitor location headers" managed transform). Without them, as on
-// localhost, there is no forecast and the ear says so.
+// Like the original worker, it locates the reader from the request: Cloudflare's IP geolocation in
+// `request.cf`. Without it there is no forecast and the ear says so.
 
 export type Forecast = {
   place?: string;
@@ -21,27 +19,16 @@ type OpenMeteo = {
 
 const LOOK_AHEAD_HOURS = 12;
 
-function header(request: Request, ...names: string[]): string | undefined {
-  for (const name of names) {
-    const value = request.headers.get(name);
-    if (value) return value;
-  }
-  return undefined;
-}
+/** The part of Cloudflare's `request.cf` used here; absent off Cloudflare. */
+type Geolocation = { latitude?: string; longitude?: string; city?: string };
 
 function locate(request: Request): Location | null {
-  const latitude = Number(header(request, "x-vercel-ip-latitude", "cf-iplatitude"));
-  const longitude = Number(header(request, "x-vercel-ip-longitude", "cf-iplongitude"));
+  const cf = (request as Request & { cf?: Geolocation }).cf;
+  const latitude = Number(cf?.latitude);
+  const longitude = Number(cf?.longitude);
   if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) return null;
   if (latitude === 0 && longitude === 0) return null;
-  const city = header(request, "x-vercel-ip-city", "cf-ipcity");
-  let place: string | undefined;
-  try {
-    place = city ? decodeURIComponent(city) : undefined;
-  } catch {
-    place = city;
-  }
-  return { latitude, longitude, place };
+  return { latitude, longitude, place: cf?.city };
 }
 
 // WMO weather codes, as Open-Meteo gives them, in the paper's words.

@@ -1,5 +1,3 @@
-"use client";
-
 import { useEffect } from "react";
 import { useFitText } from "@/components/shell/fit-text";
 import { announceProof } from "@/components/shell/proof-settings";

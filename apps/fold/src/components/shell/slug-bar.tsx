@@ -1,5 +1,3 @@
-"use client";
-
 import { withBase } from "@/lib/base-path";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { CONTENTS, contentsEntry } from "@/components/shell/contents-data";

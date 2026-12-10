@@ -1,5 +1,3 @@
-"use client";
-
 import { useSyncExternalStore } from "react";
 
 // The reader's proof settings live as attributes on <html> (set before first paint in layout.tsx,

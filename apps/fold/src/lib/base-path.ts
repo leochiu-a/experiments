@@ -1,7 +1,6 @@
-// The path this paper is served under (next.config.ts `basePath`). Routes inside the app stay
-// base-less ("/web/"); these convert at the edges where the browser sees URLs, which Next only
-// prefixes itself for <Link> and the router: raw <a href>, fetch, history and location.pathname.
-export const BASE_PATH = process.env.BASE_PATH ?? "";
+// The path this app is served under: Vite's `base` (vite.config.ts) without its trailing slash.
+// Raw <a href>, fetch and history paths need it; router <Link>s get it from the router.
+export const BASE_PATH = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 /** A route ("/web/", "/?intro", "/#puzzles") as a URL path on the site. */
 export const withBase = (route: string) => `${BASE_PATH}${route}`;

@@ -1,5 +1,3 @@
-"use client";
-
 import type { ReactNode } from "react";
 import { announceProof, nightEdition, saveProof, useRootProof } from "@/components/shell/proof-settings";
 import { motionOn } from "@/lib/proof";

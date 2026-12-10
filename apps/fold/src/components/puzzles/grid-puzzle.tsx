@@ -1,5 +1,3 @@
-"use client";
-
 import { type KeyboardEvent, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { openStone } from "@/components/stone/open-stone";
 import type { Clue, Way } from "@/lib/puzzles/crossword";

@@ -1,5 +1,3 @@
-"use client";
-
 // The scissors desk on page 5: words are cut out of the clippings, with the scissors or the keyboard,
 // and pasted up on a note in the order they were cut. The note can be sent as a link.
 // Ported from the original desk (`Ye`, bundle 4089–4513).

@@ -1,5 +1,3 @@
-"use client";
-
 import { useSyncExternalStore } from "react";
 
 // The date set in type when the page was printed. The reader's own day replaces it on arrival.

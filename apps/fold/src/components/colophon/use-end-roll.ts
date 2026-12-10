@@ -1,5 +1,5 @@
 import { withBase } from "@/lib/base-path";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@tanstack/react-router";
 import { useEffect, useRef, type RefObject } from "react";
 import { LAST_COPY_PATH } from "@/components/front/last-copy";
 import { motionOn } from "@/lib/proof";
@@ -285,7 +285,7 @@ export function useEndRoll(
     if (!section.current || !panel.current) return;
     // Pages on the roll are glided to; anywhere else (the spiked page) is a client-side visit.
     const navigate = async (path: string) => {
-      if (!(await goToPage(path))) router.push(path);
+      if (!(await goToPage(path))) await router.navigate({ href: withBase(path) });
       return true;
     };
     const endRoll = foldTheLastCopy(section.current, panel.current, endRollPress, navigate);

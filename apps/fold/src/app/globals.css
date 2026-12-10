@@ -1,9 +1,0 @@
-/* The paper is styled by its own stylesheet, as served by the original. No Tailwind utilities:
-   generated ones collide with the paper's class names (`.contents`, `.hidden`, `.grid`, ...). */
-@import "./fold.css";
-
-/* Instrument Sans, standing in for Britti Sans, is set a little narrower to keep the original's
-   measure in the agate (slug bar, folios, labels). Only it has a width axis; the other faces ignore this. */
-html {
-  font-stretch: 92%;
-}

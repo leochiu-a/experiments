@@ -1,5 +1,3 @@
-"use client";
-
 // A picture printed as a halftone: a scene drawn in code, screened into dots on a canvas.
 // The renderer and the scenes live in `@/lib/halftone`; this component wires one canvas to them:
 // - plates it when it comes within reach of the viewport (and frees it when far away), re-plates on

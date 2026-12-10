@@ -1,0 +1,31 @@
+/* The paper is styled by its own stylesheet, as served by the original. No Tailwind utilities:
+   generated ones collide with the paper's class names (`.contents`, `.hidden`, `.grid`, ...). */
+@import "./fold.css";
+
+/* The original sets the paper in four faces. Newsreader is the same; the three licensed faces are
+   replaced with free ones of a similar cut: Pavilion (masthead) by Gloock, Atelier Fleur
+   (headlines) by Instrument Serif, Britti Sans (agate) by Instrument Sans. */
+:root {
+  --ff-text: "Newsreader Variable", Georgia, serif;
+  --ff-hed: "Instrument Serif", Georgia, serif;
+  --ff-mast: "Gloock", Georgia, serif;
+  --ff-agate: "Instrument Sans Variable", system-ui, sans-serif;
+}
+
+/* Gloock is about a quarter wider than Pavilion; scaled down so the mastheads and folios keep the
+   original's measure (and the folio stays on one line on a phone). Vendored from @fontsource/gloock
+   (OFL, see fonts/gloock-OFL.txt). */
+@font-face {
+  font-family: "Gloock";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/gloock-latin-400-normal.woff2") format("woff2");
+  size-adjust: 81%;
+}
+
+/* Instrument Sans, standing in for Britti Sans, is set a little narrower to keep the original's
+   measure in the agate (slug bar, folios, labels). Only it has a width axis; the other faces ignore this. */
+html {
+  font-stretch: 92%;
+}

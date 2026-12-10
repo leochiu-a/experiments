@@ -1,6 +1,5 @@
 // Converted from the original page markup by scripts/html-to-jsx.mjs.
 // Links between pages stay plain anchors, as on the original: the roll moves the reader along the paper.
-/* eslint-disable @next/next/no-html-link-for-pages */
 import { Halftone } from "@/components/halftone";
 import { LeadingDesk } from "@/components/leading/leading-desk";
 import { PressRun } from "@/components/leading/press-run";

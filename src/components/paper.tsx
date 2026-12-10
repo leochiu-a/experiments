@@ -5,7 +5,9 @@ import { LeadingPage } from "@/components/pages/leading";
 import { MarkupPage } from "@/components/pages/markup";
 import { PuzzlesPage } from "@/components/pages/puzzles";
 import { WebPage } from "@/components/pages/web";
+import { OpenAt } from "@/components/shell/open-at";
 import { PrinterMarks } from "@/components/shell/printer-marks";
+import { ShellEffects } from "@/components/shell/shell-effects";
 import { SlugAndProofer } from "@/components/shell/slug-and-proofer";
 import type { RollPath } from "@/lib/pages";
 
@@ -15,7 +17,7 @@ export function Paper({ at }: { at: RollPath }) {
   return (
     <>
       <PrinterMarks />
-      <main id="stories" data-at={at}>
+      <main data-taxi="" id="stories" data-at={at}>
         <FrontPage />
         <WebPage />
         <MarkupPage />
@@ -24,7 +26,9 @@ export function Paper({ at }: { at: RollPath }) {
         <PuzzlesPage />
         <ColophonPage />
       </main>
-      <SlugAndProofer />
+      <OpenAt />
+      <SlugAndProofer at={at} />
+      <ShellEffects at={at} />
     </>
   );
 }

@@ -1,4 +1,7 @@
 // Converted from the original page markup by scripts/html-to-jsx.mjs.
+import { LastCopy } from "@/components/colophon/last-copy";
+import { Pie } from "@/components/colophon/pie";
+
 export function ColophonPage() {
   return (
     <div data-taxi-view="" data-page="Last page Colophon" data-path="/colophon/" data-order="10">
@@ -105,23 +108,9 @@ export function ColophonPage() {
           </a>
         </header>
         {/* The note. The page is held while it is scrolled through, and its type runs out (scripts/pie.ts). */}
-        <section className="pie" data-pie="">
-          <div className="pie__stage" data-pie-stage="">
-            <h1 className="label pie__title">
-              Colophon
-            </h1>
-            <p className="pie__text" data-pie-text="">
-              <i className="pie__side pie__side--left" aria-hidden="true" />
-              <i className="pie__side pie__side--right" aria-hidden="true" />
-              This paper was printed in a browser, on one continuous roll, by a press that is drawn and not filmed. Its pictures are dots at forty-five degrees. Its words are stamped one at a time in cyan, magenta, yellow and black, and its headlines are fitted to their columns. Every story in it is true and none of it is new, except the weather. The run is over, and this type is not kept. Scroll on, and it is let go.
-            </p>
-            <svg className="reg pie__device" aria-hidden="true">
-              <use href="#reg" />
-            </svg>
-          </div>
-        </section>
+        <Pie text="This paper was printed in a browser, on one continuous roll, by a press that is drawn and not filmed. Its pictures are dots at forty-five degrees. Its words are stamped one at a time in cyan, magenta, yellow and black, and its headlines are fitted to their columns. Every story in it is true and none of it is new, except the weather. The run is over, and this type is not kept. Scroll on, and it is let go." />
         {/* The last screen. It is laid out to be folded: what is above the middle is what shows when it is (scripts/lastcopy.ts). */}
-        <section className="lastcopy" data-lastcopy="">
+        <LastCopy>
           <div className="lastcopy__half">
             <p className="label">
               The last copy
@@ -172,28 +161,7 @@ export function ColophonPage() {
               </a>
             </p>
           </div>
-          {/* Shown when the last copy has been cut and folded. */}
-          <div className="endroll__panel" data-endroll-panel="">
-            <a className="spike__key spike__key--go" href="/" data-taxi-ignore="">
-              {"Read it again "}
-              <span className="manicule" aria-hidden="true">
-                ☞
-              </span>
-            </a>
-            <button type="button" className="spike__key" data-endroll-open="">
-              Open it out
-            </button>
-            <button type="button" className="spike__key" data-endroll-throw="">
-              Throw it away
-            </button>
-            <a className="spike__key" href="https://itsoffbrand.com" target="_blank" rel="noopener">
-              {"Made by OFF+BRAND. "}
-              <span className="manicule" aria-hidden="true">
-                ☞
-              </span>
-            </a>
-          </div>
-        </section>
+        </LastCopy>
       </div>
     </div>
   );

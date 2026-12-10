@@ -6,7 +6,7 @@
     "dev": "vite dev",
     "build": "vite build",
     "preview": "vite preview",
-    "deploy": "cf deploy",
+    "deploy": "cf deploy --prebuilt",
     "lint": "tsc --noEmit"
   },
   "dependencies": {

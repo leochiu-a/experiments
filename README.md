@@ -1,52 +1,56 @@
 # Experiments
 
-Motion and WebGL experiments in one repository, served as one site. Each experiment is its own
-Next.js app, built and deployed on its own, and the home app stitches them together with
-[Next.js Multi-Zones](https://nextjs.org/docs/app/guides/multi-zones).
+Motion and WebGL experiments in one repository, served as one site on Cloudflare Workers. Each
+experiment is its own [TanStack Start](https://tanstack.com/start) app and its own Worker, built
+and deployed on its own. The `home` Worker is the front door: it serves the index and hands each
+experiment's path to that experiment's Worker over a
+[service binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/).
 
-| App | Path | Port (dev and start) |
-|---|---|---|
-| `apps/home` | `/` — the list of experiments; routes each experiment's path to its zone | 3200 |
-| `apps/contour` | `/contour` — trail atlas with a WebGL flight | 3201 |
-| `apps/fold` | `/fold/` — newspaper on one continuous roll | 3202 |
+| App | Worker | Path | Port |
+|---|---|---|---|
+| `apps/home` | `experiments-home` | `/`: the list of experiments; routes each experiment's path to its Worker | 3200 |
+| `apps/contour` | `experiments-contour` | `/contour/`: trail atlas with a WebGL flight | 3201 |
+| `apps/fold` | `experiments-fold` | `/fold/`: newspaper on one continuous roll | 3202 |
+
+Every page is prerendered at build time and served as a static asset. The Workers render only
+what is not prerendered (404 pages) and server routes (`/fold/api/weather`).
 
 ## Run
 
 ```bash
 npm install
-npm run dev      # all three apps; open http://localhost:3200
-npm run build    # Turborepo builds only what changed since its last build
-npm start        # production servers for all three
+npm run dev       # all three apps in workerd; open http://localhost:3200
+npm run build     # Turborepo builds only what changed since its last build
+npm run preview   # the builds of all three, in workerd
 ```
 
-One app: `npx turbo run dev --filter=contour`. To build only the apps a branch changed:
-`npx turbo run build --filter="...[origin/main]"`.
+Locally, the home Worker reaches the others through Miniflare's dev registry, so the apps it
+forwards to must be running too (`npm run dev` and `npm run preview` start all three). One app on
+its own: `npx turbo run dev --filter=contour`, then open http://localhost:3201/contour/.
 
 ## Deploy
 
-Each app is a separate deployment with its own root directory (`apps/<name>`). Skip a deploy when
-nothing in the app changed (on Vercel, `npx turbo-ignore` as the ignored-build step).
+Log in once with `npx cf auth login`. Then:
 
-`home` must know where each zone lives. Set these on the home deployment:
+```bash
+npx turbo run deploy --filter=fold   # build (cached if unchanged) and deploy one Worker
+npm run deploy                       # all of them
+```
 
-| Variable | Example |
-|---|---|
-| `CONTOUR_URL` | `https://contour-experiments.example.app` |
-| `FOLD_URL` | `https://fold-experiments.example.app` |
+Deploy `contour` and `fold` before the first `home` deploy: home's bindings name their Workers.
+To deploy only what a branch changed: `npx turbo run deploy --filter="...[origin/main]"`.
+`npx cf deploy --prebuilt --dry-run` in an app checks its build without uploading.
 
-Unset, they default to `http://localhost:3201` and `:3202`.
+The site is served at the home Worker's `workers.dev` URL. For a custom domain, add it to
+`apps/home/cloudflare.config.ts` (`domains`).
 
 ## Add an experiment
 
-1. Create `apps/<name>` with `basePath: "/<name>"` and `env: { BASE_PATH: basePath }` in
-   `next.config.ts`, and its own port in `package.json`.
-2. Next prefixes the base path only for `<Link>` and the router. Raw `<a href>`, `fetch`,
-   `history.pushState`, `location.pathname` and metadata icon URLs need it added or stripped:
-   see `apps/fold/src/lib/base-path.ts`.
-3. Add the zone to `ZONES` and `matcher` in `apps/home/src/proxy.ts`, and an entry with a poster
-   to `apps/home/src/experiments.ts`.
-4. Links between zones are plain `<a>` (a full page load), never `<Link>`.
-
-Each zone keeps its own trailing-slash policy (`fold` uses `trailingSlash: true`, Contour does
-not). That is why `home` routes with Proxy and `skipTrailingSlashRedirect` instead of `rewrites`,
-which drop the trailing slash and would loop.
+1. Create `apps/<name>` like `apps/contour`: Vite `base: "/<name>/"` in `vite.config.ts`, and in
+   `cloudflare.config.ts` a Worker named `experiments-<name>` with `assets: { basePath: "/<name>" }`.
+2. The router and `<Link>` get the base path from Vite's `base`. Raw `<a href>`, `fetch`,
+   `history.pushState` and `location.pathname` need it added or stripped: see
+   `apps/fold/src/lib/base-path.ts`.
+3. In `apps/home`, add a binding to `cloudflare.config.ts`, the path to `ZONES` in
+   `src/zones.ts`, and an entry with a poster to `src/experiments.ts`.
+4. Links between experiments are plain `<a>` (a full page load), never `<Link>`.

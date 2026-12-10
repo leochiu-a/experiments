@@ -8,7 +8,8 @@ export default defineConfig({
   preview: { port: 3200, strictPort: true },
   resolve: { tsconfigPaths: true },
   plugins: [
-    cloudflare({ viteEnvironment: { name: "ssr" } }),
+    // Each app's own debugger port, so all three can run at once.
+    cloudflare({ viteEnvironment: { name: "ssr" }, inspectorPort: 9300 }),
     // Only this app's own routes: the experiments' links point at other Workers.
     tanstackStart({ prerender: { enabled: true, crawlLinks: false } }),
     viteReact(),

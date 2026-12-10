@@ -21,9 +21,9 @@ async function askForForecast(): Promise<Forecast | null> {
   } catch {}
   try {
     const response = await fetch("/api/weather", { headers: { Accept: "application/json" } });
-    if (!response.ok) return null;
+    // Read the body even when there is no forecast, so the response is not left open.
     const forecast: unknown = await response.json();
-    if (!isForecast(forecast)) return null;
+    if (!response.ok || !isForecast(forecast)) return null;
     try {
       sessionStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), forecast }));
     } catch {}

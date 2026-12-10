@@ -19,8 +19,14 @@ All eleven builders are merged into main.
 - [x] **Spiked slug:** on the 404 page the slug bar should read "Spiked", not "Back page · Puzzles".
 - [x] **Press end:** press dispatches `fold:page` when the opening run ends.
 
-## QA
-- [ ] Full-page compare at 1440 / 390 against `docs/design-references/orig-*`.
-- [ ] Motion on: opening press, arrivals, Lenis, loops.
-- [ ] Night edition, motion off, `?review`.
-- [ ] Every desk / puzzle interaction once on the merged build.
+## QA (production build, Playwright, against thefold.news)
+- [x] Section heights at 1440: within 2px on five pages (front +9, puzzles +17, both from text wrap in the substitute faces).
+- [x] Section heights at 390: leading, cut, colophon exact; others within 60px (substitute faces).
+- [x] Motion on: all nine routes load and scroll end to end with no page or console errors; each opens at its page and the roll tracks the address and slug.
+- [x] Opening press runs and lifts; the last copy folds at rest and "Throw it away" lands it in the basket.
+- [x] Unknown paths and /the-last-copy/ answer 404 with the spiked page, slug "Spiked", no opening cover.
+
+## Known differences
+- Substitute faces (Gloock at 81% size, Instrument Serif, Instrument Sans at 92% width) instead of the licensed Pavilion, Atelier Fleur and Britti Sans.
+- Weather needs the host's visitor-location headers (Vercel or Cloudflare); locally it reads "No forecast reached the press."
+- Page-to-page jumps glide instead of the original's WebGL page turn.

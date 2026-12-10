@@ -1,12 +1,21 @@
 import type { Metadata } from "next";
-import { Gloock, Instrument_Sans, Instrument_Serif, Newsreader } from "next/font/google";
+import { Instrument_Sans, Instrument_Serif, Newsreader } from "next/font/google";
+import localFont from "next/font/local";
+import { ROLL } from "@/lib/pages";
 import "./globals.css";
 
 // The original sets the paper in four faces. Newsreader is the same; the three licensed faces are
 // replaced with free ones of a similar cut: Pavilion (masthead), Atelier Fleur (headlines), Britti Sans (agate).
 const text = Newsreader({ subsets: ["latin"], axes: ["opsz"], style: ["normal", "italic"], variable: "--ff-text" });
 const hed = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--ff-hed" });
-const mast = Gloock({ subsets: ["latin"], weight: "400", variable: "--ff-mast" });
+// Gloock is about a quarter wider than Pavilion; scaled down so the mastheads and folios keep the
+// original's measure (and the folio stays on one line on a phone).
+const mast = localFont({
+  src: "../../node_modules/@fontsource/gloock/files/gloock-latin-400-normal.woff2",
+  weight: "400",
+  variable: "--ff-mast",
+  declarations: [{ prop: "size-adjust", value: "81%" }],
+});
 const agate = Instrument_Sans({ subsets: ["latin"], axes: ["wdth"], style: ["normal", "italic"], variable: "--ff-agate" });
 
 export const metadata: Metadata = {
@@ -39,7 +48,9 @@ const proofSettings = `(function () {
   try {
     var still = matchMedia('(prefers-reduced-motion: reduce)').matches || root.getAttribute('data-motion') === 'off';
     var again = /[?&](intro|at)\\b/.test(location.search);
-    if (!root.hasAttribute('data-no-opening') && !still && (again || window.scrollY <= 4)) {
+    // The press opens the paper only on a page of the roll, not on the spiked page.
+    var onRoll = ${JSON.stringify(ROLL.map((page) => page.path))}.indexOf(location.pathname.replace(/\\/?$/, '/')) >= 0;
+    if (onRoll && !still && (again || window.scrollY <= 4)) {
       root.setAttribute('data-press', '');
       root.setAttribute('data-hold', '');
       setTimeout(function () { root.removeAttribute('data-hold'); }, 9000);

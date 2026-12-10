@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import "./site-bar.css";
 
+const HOME = "https://experiments.leochiu.com/";
 const REPO = "https://github.com/leochiu-a/experiments";
 
 export type SiteBarProps = {
@@ -69,7 +70,7 @@ export function SiteBar({ name, source, original, bottom, hideWhile }: SiteBarPr
       inert={hidden}
       style={bottom ? { bottom } : undefined}
     >
-      <a className="site-bar__mark" href="/" aria-label="All experiments">
+      <a className="site-bar__mark" href={HOME} aria-label="All experiments">
         <svg viewBox="0 0 20 20" aria-hidden="true">
           <rect x="2" y="2" width="7" height="7" rx="1.5" />
           <rect x="11" y="2" width="7" height="7" rx="1.5" />
@@ -82,7 +83,7 @@ export function SiteBar({ name, source, original, bottom, hideWhile }: SiteBarPr
           <span className="site-bar__name">{name}</span>
           <span className="site-bar__kind">{original ? `Clone of ${original.name}` : "Original"}</span>
         </p>
-        <a className="site-bar__button" href="/">
+        <a className="site-bar__button" href={HOME}>
           Home
         </a>
         <a className="site-bar__button" href={`${REPO}/tree/main/${source}`} target="_blank" rel="noreferrer">

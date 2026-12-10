@@ -2,6 +2,7 @@ import type { Painter } from "../kit";
 import { cut, leading, markup, web } from "./desks";
 import { front } from "./front";
 import { bell, candle, clock, correct, glass, leads, links, paste, tag } from "./loops";
+import { spiked } from "./spiked";
 
 /** Every picture the paper prints, by the name in `data-halftone`. */
 export const scenes = {
@@ -19,6 +20,7 @@ export const scenes = {
   tag,
   leads,
   paste,
+  spiked,
 } satisfies Record<string, Painter>;
 
 export type SceneName = keyof typeof scenes;

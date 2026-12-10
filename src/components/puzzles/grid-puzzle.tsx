@@ -36,6 +36,8 @@ const COPY: Record<Name, { bar: string; title: string; how: string }> = {
 
 const WAY_WORD: Record<Way, string> = { across: "Across", down: "Down" };
 
+const NO_STONE = "The stone cannot be drawn on this device. The puzzle is the same here on the page.";
+
 /** Present (`""`) or absent, for the data attributes the stylesheet selects on. */
 const flag = (on: boolean) => (on ? "" : undefined);
 
@@ -64,8 +66,18 @@ function GridPuzzleView({ name, game, state }: ViewProps) {
   const clue = puzzle && state ? activeClue(puzzle, state) : null;
   const clues = puzzle?.clues ?? [];
 
+  const desk = useRef<HTMLDivElement>(null);
+  /** Closes the stone while the puzzle is open on it. */
+  const stone = useRef<(() => void) | null>(null);
+  /** The state when the stone could not be drawn: the line under the board says so until the game moves on. */
+  const [noStone, setNoStone] = useState<GridState | null>(null);
+  const said =
+    noStone && state && noStone.marks === state.marks && noStone.said === state.said ? NO_STONE : state?.said;
+
+  useEffect(() => () => stone.current?.(), []);
+
   const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
-    if (!game) return;
+    if (!game || stone.current) return;
     if ((event.target as Element).closest("[data-puzzle-stone], [data-puzzle-again], a")) return;
     if (game.typed(event)) event.preventDefault();
   };
@@ -76,8 +88,11 @@ function GridPuzzleView({ name, game, state }: ViewProps) {
   };
 
   const setInMetal = () => {
-    if (!game || !state) return;
-    openStone({ kind: name, cells: state.marks, size: game.puzzle.size, title: game.puzzle.title });
+    if (!game || !state || !desk.current || stone.current) return;
+    stone.current = openStone(game, desk.current, () => {
+      stone.current = null;
+    });
+    if (!stone.current) setNoStone(state);
   };
 
   return (
@@ -117,7 +132,7 @@ function GridPuzzleView({ name, game, state }: ViewProps) {
           </noscript>
         )}
       </div>
-      <div className="puzzle__desk" data-puzzle-desk="">
+      <div ref={desk} className="puzzle__desk" data-puzzle-desk="">
         {crossword ? (
           <p className="puzzle__clue" data-puzzle-clue="" aria-live="polite">
             {clue ? (
@@ -156,7 +171,7 @@ function GridPuzzleView({ name, game, state }: ViewProps) {
         </div>
       </div>
       <p className="agate puzzle__said" data-puzzle-said="" aria-live="polite">
-        {state?.said}
+        {said}
       </p>
       <p className="puzzle__turns">
         <button type="button" className="puzzle__stone" data-puzzle-stone="" onClick={setInMetal}>

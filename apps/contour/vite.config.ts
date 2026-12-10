@@ -1,6 +1,7 @@
 import { cloudflare } from "@cloudflare/vite-plugin";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
+import { FontaineTransform } from "fontaine";
 import { defineConfig } from "vite";
 
 export default defineConfig(({ isPreview }) => ({
@@ -10,6 +11,15 @@ export default defineConfig(({ isPreview }) => ({
   preview: { port: 3201, strictPort: true },
   resolve: { tsconfigPaths: true },
   plugins: [
+    // Fallback faces sized to each web font's metrics, so the page does not reflow when it swaps in.
+    // The fonts' files do not say whether they are serif or sans, so each names its stand-ins.
+    FontaineTransform.vite({
+      fallbacks: {
+        "Fraunces Variable": ["Georgia", "Times New Roman"],
+        "Source Serif 4 Variable": ["Georgia", "Times New Roman"],
+        "IBM Plex Mono": ["Courier New"],
+      },
+    }),
     cloudflare({
       viteEnvironment: { name: "ssr" },
       // In dev, each app has its own debugger port so all three can run at once. Previews get none:

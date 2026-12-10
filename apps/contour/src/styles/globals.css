@@ -9,9 +9,9 @@
   --nav-height: 52px;
   --gutter: 40px;
   --measure: 1320px;
-  --font-display: "Fraunces Variable", Georgia, serif;
-  --font-text: "Source Serif 4 Variable", Georgia, serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-display: "Fraunces Variable", "Fraunces Variable fallback", Georgia, serif;
+  --font-text: "Source Serif 4 Variable", "Source Serif 4 Variable fallback", Georgia, serif;
+  --font-mono: "IBM Plex Mono", "IBM Plex Mono fallback", ui-monospace, monospace;
 }
 
 @media (max-width: 700px) {

@@ -6,6 +6,10 @@ import "@fontsource/instrument-serif/400.css";
 import "@fontsource/instrument-serif/400-italic.css";
 import "@fontsource-variable/instrument-sans/wdth.css";
 import "@fontsource-variable/instrument-sans/wdth-italic.css";
+import instrumentSans from "@fontsource-variable/instrument-sans/files/instrument-sans-latin-wdth-normal.woff2?url";
+import newsreader from "@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2?url";
+import instrumentSerif from "@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url";
+import gloock from "@/styles/fonts/gloock-latin-400-normal.woff2?url";
 import { SpikedPage } from "@/components/pages/spiked";
 import { PrinterMarks } from "@/components/shell/printer-marks";
 import { ShellEffects } from "@/components/shell/shell-effects";
@@ -57,7 +61,11 @@ export const Route = createRootRoute({
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "robots", content: "noindex, nofollow" },
     ],
-    links: [{ rel: "icon", href: withBase("/favicon.svg"), type: "image/svg+xml" }],
+    links: [
+      { rel: "icon", href: withBase("/favicon.svg"), type: "image/svg+xml" },
+      // The faces the first screen is set in, fetched with the page rather than once its CSS is parsed.
+      ...[newsreader, instrumentSerif, instrumentSans, gloock].map((href) => ({ rel: "preload", href, as: "font", type: "font/woff2", crossOrigin: "anonymous" as const })),
+    ],
   }),
   component: RootDocument,
   notFoundComponent: Spiked,

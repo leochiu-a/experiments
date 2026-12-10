@@ -6,10 +6,10 @@
    replaced with free ones of a similar cut: Pavilion (masthead) by Gloock, Atelier Fleur
    (headlines) by Instrument Serif, Britti Sans (agate) by Instrument Sans. */
 :root {
-  --ff-text: "Newsreader Variable", Georgia, serif;
-  --ff-hed: "Instrument Serif", Georgia, serif;
-  --ff-mast: "Gloock", Georgia, serif;
-  --ff-agate: "Instrument Sans Variable", system-ui, sans-serif;
+  --ff-text: "Newsreader Variable", "Newsreader Variable fallback", Georgia, serif;
+  --ff-hed: "Instrument Serif", "Instrument Serif fallback", Georgia, serif;
+  --ff-mast: "Gloock", "Gloock fallback", Georgia, serif;
+  --ff-agate: "Instrument Sans Variable", "Instrument Sans Variable fallback", system-ui, sans-serif;
 }
 
 /* Gloock is about a quarter wider than Pavilion; scaled down so the mastheads and folios keep the
@@ -22,6 +22,17 @@
   font-display: swap;
   src: url("./fonts/gloock-latin-400-normal.woff2") format("woff2");
   size-adjust: 81%;
+}
+
+/* Georgia sized to Gloock's metrics while it loads: fontaine's numbers for Gloock against Georgia,
+   with the size taken down to the 81% above (104.7553% × 0.81). The overrides scale with it. */
+@font-face {
+  font-family: "Gloock fallback";
+  src: local("Georgia"), local("Georgia Regular"), local("Georgia-Regular");
+  size-adjust: 84.8518%;
+  ascent-override: 93.074%;
+  descent-override: 21.4786%;
+  line-gap-override: 0%;
 }
 
 /* Instrument Sans, standing in for Britti Sans, is set a little narrower to keep the original's

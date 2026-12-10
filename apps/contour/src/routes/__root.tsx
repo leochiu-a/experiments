@@ -6,6 +6,9 @@ import "@fontsource-variable/source-serif-4/opsz.css";
 import "@fontsource-variable/source-serif-4/opsz-italic.css";
 import "@fontsource/ibm-plex-mono/400.css";
 import "@fontsource/ibm-plex-mono/500.css";
+import plexMono from "@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url";
+import fraunces from "@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2?url";
+import sourceSerif from "@fontsource-variable/source-serif-4/files/source-serif-4-latin-opsz-normal.woff2?url";
 import { Nav } from "@/components/Nav";
 import { BASE_PATH } from "@/lib/base-path";
 import { prePaintScript } from "@/lib/pre-paint";
@@ -19,7 +22,11 @@ export const Route = createRootRoute({
       { title: "Contour — An atlas of the Varden Range" },
       { name: "description", content: "A trail atlas of the Varden Range: maps, the Ridge Route in relief, trail profiles and conditions." },
     ],
-    links: [{ rel: "icon", href: `${BASE_PATH}/favicon.ico` }],
+    links: [
+      { rel: "icon", href: `${BASE_PATH}/favicon.ico` },
+      // The faces the first screen is set in, fetched with the page rather than once its CSS is parsed.
+      ...[fraunces, sourceSerif, plexMono].map((href) => ({ rel: "preload", href, as: "font", type: "font/woff2", crossOrigin: "anonymous" as const })),
+    ],
   }),
   component: RootDocument,
   notFoundComponent: NotFound,

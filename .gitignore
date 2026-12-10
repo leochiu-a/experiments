@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+.turbo
+.DS_Store
+*.pem
+*.tsbuildinfo
+next-env.d.ts
+.env*
+.vercel
+npm-debug.log*
+/.claude/

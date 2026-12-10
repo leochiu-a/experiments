@@ -22,8 +22,6 @@ Live at [experiments.leochiu.com](https://experiments.leochiu.com).
 Every experiment carries the same bar at the bottom of the page (`packages/site-bar`): back to
 the index, its source on GitHub, and for a clone, a link to the original site.
 
-![The bar on The Fold: index, Home, Source and View original](docs/screenshots/site-bar.png)
-
 Every page is prerendered at build time and served as a static asset. The Workers render only
 what is not prerendered (404 pages) and server routes (`/fold/api/weather`).
 

@@ -16,7 +16,7 @@ npm run preview   # the build in workerd
 - `.story` is 1100vh tall with a sticky stage inside. One GSAP timeline, scrubbed by
   ScrollTrigger over `.story`, places the picture and all the copy (`src/components/Story.tsx`).
   Lenis smooths the scroll and runs on GSAP's ticker.
-- The picture is an image sequence on one canvas (`src/lib/sequence.ts`): 571 webp frames in
+- The picture is an image sequence on one canvas (`src/lib/sequence.ts`): 567 webp frames in
   `public/frames`. The first frame is preloaded; the rest load coarse to fine (every 16th, then
   every 8th, …) on six workers, and the canvas draws the nearest frame that has arrived.
 - `KEYS` maps timeline positions to frames, keyed to what happens in the clips. `SECTIONS` sets
@@ -39,6 +39,10 @@ quality 90 the edges go soft:
 ```bash
 ffmpeg -i media/clip-01.mp4 -vf "fps=12" -c:v libwebp -quality 90 -compression_level 6 public/frames/01/%03d.webp
 ```
+
+Veo dissolved clip-03 from the folded dough to the flat dough over a quarter second, which left a
+double-exposed rolling pin on screen. Those four frames (031–034 at 12fps) are dropped and the rest
+renumbered, so the picture cuts straight from the folded dough to the flat one.
 
 ### clip-04
 

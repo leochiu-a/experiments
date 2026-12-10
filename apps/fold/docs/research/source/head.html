@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Puzzles. The Fold</title><meta name="description" content="The day’s sudoku, crossword and Spot the typo, made new at midnight. Play them on the page, or set in metal type."><link rel="icon" href="/favicon.svg" type="image/svg+xml"><!-- The licensed faces. Set in as supplied, so each foundry's notice stays in the CSS. --><!--style--><script>
+      // The proof settings a reader last chose, applied before the first paint.
+      (function () {
+        var root = document.documentElement;
+        try {
+          var saved = JSON.parse(localStorage.getItem('fold-proof') || '{}');
+          var query = new URLSearchParams(location.search);
+          ['edition', 'motion'].forEach(function (key) {
+            var value = query.get(key) || saved[key];
+            if (value && /^[a-z]+$/.test(value)) root.setAttribute('data-' + key, value);
+          });
+          if (saved.lattice) root.setAttribute('data-lattice', '');
+          if (saved.pitch) root.style.setProperty('--dot-pitch', String(Number(saved.pitch) || 6));
+          if (saved.turn) root.style.setProperty('--t-turn', (Number(saved.turn) || 1300) + 'ms');
+          if (saved.turnStyle === 'line') root.setAttribute('data-turn-style', 'line');
+          // The Review menu is off the page. `?review` brings it back and it stays on this device;
+          // `?review=off` puts it away again.
+          var review = query.has('review') ? query.get('review') !== 'off' : !!saved.review;
+          if (query.has('review')) {
+            saved.review = review;
+            localStorage.setItem('fold-proof', JSON.stringify(saved));
+          }
+          if (review) root.setAttribute('data-review', '');
+        } catch (error) {}
+        // Every page is come to at its top: by a link, by Back or Forward, or by loading it again. A
+        // browser would otherwise put the reader back where they last were on it, which is the foot
+        // of the page if they had read it, and the press cannot run on to the middle of a page.
+        try {
+          history.scrollRestoration = 'manual';
+        } catch (error) {}
+        // A page first loaded opens on the press run (press.ts). The page is covered until the press is drawn.
+        try {
+          var still = matchMedia('(prefers-reduced-motion: reduce)').matches || root.getAttribute('data-motion') === 'off';
+          var again = /[?&](intro|at)\b/.test(location.search);
+          if (!root.hasAttribute('data-no-opening') && !still && (again || window.scrollY <= 4)) {
+            root.setAttribute('data-press', '');
+            // The page is not to be scrolled until the press has run (Ross, 17 November). It is held
+            // from here, before the page's script is in, since a scroll in that time lost the
+            // opening altogether. The script lets it go (opening.ts). So does the clock, if the
+            // script never comes.
+            root.setAttribute('data-hold', '');
+            setTimeout(function () {
+              root.removeAttribute('data-hold');
+            }, 9000);
+            // The bar at the foot waits below the screen for its type (global.css). It does not wait for ever.
+            setTimeout(function () {
+              root.setAttribute('data-bar', '');
+            }, 8000);
+          }
+        } catch (error) {}
+      })();
+    </script><!--style--></head>

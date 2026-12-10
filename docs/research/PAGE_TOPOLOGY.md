@@ -24,7 +24,7 @@ Source: https://thefold.news (Astro static site). Captured 2026-12-10.
   markup (`scripts/html-to-jsx.mjs`). Class names and data attributes are the original ones, so
   `fold.css` styles them exactly.
 - Fonts: Newsreader (same as original). Licensed faces swapped for free ones:
-  Pavilion → Playfair Display 900 (`--ff-mast`), Atelier Fleur → Instrument Serif (`--ff-hed`),
+  Pavilion → Gloock (`--ff-mast`), Atelier Fleur → Instrument Serif (`--ff-hed`),
   Britti Sans → Instrument Sans (`--ff-agate`).
 - Halftone pictures: `<Halftone scene=… />` (`src/components/halftone.tsx`).
 

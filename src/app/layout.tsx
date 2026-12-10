@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Instrument_Sans, Instrument_Serif, Newsreader, Playfair_Display } from "next/font/google";
+import { Gloock, Instrument_Sans, Instrument_Serif, Newsreader } from "next/font/google";
 import "./globals.css";
 
 // The original sets the paper in four faces. Newsreader is the same; the three licensed faces are
 // replaced with free ones of a similar cut: Pavilion (masthead), Atelier Fleur (headlines), Britti Sans (agate).
 const text = Newsreader({ subsets: ["latin"], axes: ["opsz"], style: ["normal", "italic"], variable: "--ff-text" });
 const hed = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--ff-hed" });
-const mast = Playfair_Display({ subsets: ["latin"], weight: "900", variable: "--ff-mast" });
+const mast = Gloock({ subsets: ["latin"], weight: "400", variable: "--ff-mast" });
 const agate = Instrument_Sans({ subsets: ["latin"], axes: ["wdth"], style: ["normal", "italic"], variable: "--ff-agate" });
 
 export const metadata: Metadata = {

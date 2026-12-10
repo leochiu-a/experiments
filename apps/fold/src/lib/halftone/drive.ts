@@ -106,8 +106,8 @@ export function driveDesk(canvas: HTMLCanvasElement): () => void {
     if (!skip) {
       const started = performance.now();
       pose(canvas, { turn: 0, open: at, tilt: 0 });
+      if (!posed) canvas.dataset.posed = "1";
       posed = true;
-      canvas.dataset.posed = "1";
       slow = performance.now() - started > 9;
     }
     schedule();

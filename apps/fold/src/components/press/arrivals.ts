@@ -285,8 +285,21 @@ export function runArrivals(view: HTMLElement): () => void {
   };
 
   let moving = 0; // eases towards 1 while the page moves
+  // Only a view within a screen of the viewport runs its frames. Seven views each reading the
+  // layout every frame, after another had just written to it, forced a fresh layout each time.
+  let near = false;
+  const stopMoving = () => {
+    moving = 0;
+    slip = 0;
+    if (slipping) {
+      slipping = false;
+      setSlip(null);
+    }
+  };
   const step = () => {
     frame = 0;
+    if (!near) return stopMoving();
+    // Every read first, then every write, so the frame lays the page out once.
     const screen = window.innerHeight;
     const scroll = window.scrollY;
     const delta = scroll - lastScroll;
@@ -300,11 +313,12 @@ export function runArrivals(view: HTMLElement): () => void {
     const settledLine = screen * (PICTURE_SETTLED + 0.38 * ending);
     const printLine = screen * (TEXT_LINE + 0.12 * ending);
     const folded = sheet.hasAttribute("data-folded");
-    const box = view.getBoundingClientRect();
-    const near = !box || (box.bottom > -screen && box.top < screen * 2);
-    for (const [element, kind] of near ? waiting : []) {
-      const top = topOf(element);
-      if (top > screen) continue;
+    const due: { element: Element; kind: Kind; top: number; bottom: number }[] = [];
+    for (const [element, kind] of waiting) {
+      const { top, bottom } = element.getBoundingClientRect();
+      if (top <= screen) due.push({ element, kind, top, bottom });
+    }
+    for (const { element, kind, top, bottom } of due) {
       if (kind === "picture") {
         const apart = (top - settledLine) / Math.max(1, screen - settledLine);
         if (apart <= 0) {
@@ -320,7 +334,7 @@ export function runArrivals(view: HTMLElement): () => void {
       }
       if (top > printLine || (folded && belowFold(element))) continue;
       release(element);
-      if (element.getBoundingClientRect().bottom < 0) continue;
+      if (bottom < 0) continue;
       if (kind === "rule") {
         element.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], {
           duration: (cssTime("--t-slide") || 320) * 1.4,
@@ -342,14 +356,25 @@ export function runArrivals(view: HTMLElement): () => void {
     if (slipping || isMoving || moving > 0) frame = requestAnimationFrame(step);
   };
   const wake = () => {
-    frame ||= requestAnimationFrame(step);
+    if (near) frame ||= requestAnimationFrame(step);
   };
+  const reach = new IntersectionObserver(
+    ([entry]) => {
+      near = entry.isIntersecting;
+      // Coming back into reach: the scroll travelled while away is not a fast scroll.
+      lastScroll = window.scrollY;
+      if (near) wake();
+      else stopMoving();
+    },
+    { rootMargin: "100% 0px" },
+  );
+  reach.observe(view);
   window.addEventListener("scroll", wake, { passive: true });
   window.addEventListener("resize", wake);
-  wake();
 
   return () => {
     cancelAnimationFrame(frame);
+    reach.disconnect();
     timers.forEach((timer) => clearTimeout(timer));
     window.removeEventListener("scroll", wake);
     window.removeEventListener("resize", wake);

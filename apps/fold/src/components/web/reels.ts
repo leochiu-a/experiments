@@ -14,8 +14,24 @@ const SHADE_RGB = "24 20 16";
 const SVG_NS = "http://www.w3.org/2000/svg";
 /** Frames a scroll keeps the ticker running after the page stops moving. */
 const SETTLE_FRAMES = 45;
+/** What slips out of register on a fast scroll, in the reels' copies of the page (pictures are stills there). */
+const SLIPPING = ".banner, .hed-1, .hed-2, .hed-3, .folio__name, .bill, .halftone img";
+/** Pixels a slip reaches past its element's box (text-shadow and translate, at most 5 px). */
+const SLIP_REACH = 8;
 
 const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, value));
+
+/** Where `element` lies in `page` (layout only, so the strips' 3D turns do not count). */
+function bandIn(element: HTMLElement, page: HTMLElement): { top: number; bottom: number } {
+  let top = 0;
+  let node: HTMLElement | null = element;
+  while (node && node !== page) {
+    top += node.offsetTop;
+    node = node.offsetParent as HTMLElement | null;
+  }
+  if (node !== page) return { top: -Infinity, bottom: Infinity };
+  return { top, bottom: top + element.offsetHeight };
+}
 
 export type ReelMode = "none" | "held" | "driven";
 
@@ -28,6 +44,10 @@ type Strip = {
   index: number;
   /** Pixels the pane overlaps its neighbours, so no seam shows between tilted strips. */
   over: number;
+  /** What slips in this strip's copy of the page, in the order of `slipBands`. */
+  slippers: HTMLElement[];
+  /** The copy's y at the top of the strip's pane: the strip shows the band below it. */
+  shown: number;
 };
 type Reel = { side: Side; frame: HTMLDivElement; strips: Strip[]; curled: number };
 
@@ -108,6 +128,51 @@ export function runReels(view: HTMLElement, spacer: HTMLElement, mode: "held" | 
   const slug = document.querySelector<HTMLElement>(".slug");
   let speed = 0;
   let smearAmount = 0;
+  /**
+   * The slip in the reels. Each strip shows a narrow band of its copy of the page, so only what lies
+   * in a band of a curled reel is slipped (and anything that comes into a band catches up there):
+   * restyling every headline of twenty copies each frame was most of a frame.
+   */
+  let slip: string | null = null;
+  /** Where each slipping element lies in a copy of the page (every copy is the same). */
+  let slipBands: { top: number; bottom: number }[] = [];
+  const slipped = new Map<HTMLElement, string>();
+  const slipOne = (element: HTMLElement, value: string | null) => {
+    if ((slipped.get(element) ?? null) === value) return;
+    if (value === null) {
+      slipped.delete(element);
+      element.removeAttribute("data-slipping");
+      element.style.removeProperty("--slip");
+      return;
+    }
+    if (!slipped.has(element)) element.setAttribute("data-slipping", "");
+    slipped.set(element, value);
+    element.style.setProperty("--slip", value);
+  };
+  const applySlip = () => {
+    if (slip === null) {
+      for (const element of [...slipped.keys()]) slipOne(element, null);
+      return;
+    }
+    for (const reel of reels) {
+      if (reel.curled === 0) continue;
+      for (const strip of reel.strips) {
+        const from = strip.shown - SLIP_REACH;
+        const to = strip.shown + stripHeight + strip.over * 2 + SLIP_REACH;
+        strip.slippers.forEach((element, n) => {
+          const band = slipBands[n];
+          if (!driven && band && (band.bottom < from || band.top > to)) return;
+          slipOne(element, slip);
+        });
+      }
+    }
+  };
+  const slipTo = (value: number | null) => {
+    const next = value === null ? null : value.toFixed(2);
+    if (next === slip) return;
+    slip = next;
+    applySlip();
+  };
   let framesLeft = 0;
 
   /** Where the page sits on the roll: its own place, or the spacer's while it is held. */
@@ -143,6 +208,7 @@ export function runReels(view: HTMLElement, spacer: HTMLElement, mode: "held" | 
       reel.strips = [];
       reel.curled = 0;
     }
+    slipped.clear();
   };
 
   /** A plate of the page as it is now: a copy with live canvases swapped for still pictures. */
@@ -238,7 +304,8 @@ export function runReels(view: HTMLElement, spacer: HTMLElement, mode: "held" | 
         facet.append(pane);
         reel.frame.append(facet);
 
-        const strip: Strip = { facet, pane, over: 1, shade, page: copy, index };
+        const slippers = [...copy.querySelectorAll<HTMLElement>(SLIPPING)];
+        const strip: Strip = { facet, pane, over: 1, shade, page: copy, index, slippers, shown: Number.NaN };
         pane.style.inset = "-1px 0";
         reel.strips.push(strip);
         if (!timeline) continue;
@@ -277,6 +344,9 @@ export function runReels(view: HTMLElement, spacer: HTMLElement, mode: "held" | 
     }
     built = true;
     lastScroll = window.scrollY;
+    slipped.clear();
+    const sample = reels[0].strips[0];
+    slipBands = sample ? sample.slippers.map((element) => bandIn(element, sample.page)) : [];
     reels.forEach((reel) => curl(reel, reel.curled));
     place();
   };
@@ -332,11 +402,14 @@ export function runReels(view: HTMLElement, spacer: HTMLElement, mode: "held" | 
       }
       if (amount === 0 || driven) continue;
       const frameTop = top ? reelHeight : reel.frame.getBoundingClientRect().top;
-      for (const { page, index, over } of reel.strips) {
-        const stripTop = top ? frameTop - (index + 1) * stripHeight : frameTop + index * stripHeight;
-        page.style.transform = `translate3d(0, ${pageTop - scroll - stripTop + over}px, 0)`;
+      for (const strip of reel.strips) {
+        const stripTop = top ? frameTop - (strip.index + 1) * stripHeight : frameTop + strip.index * stripHeight;
+        const shift = pageTop - scroll - stripTop + strip.over;
+        strip.page.style.transform = `translate3d(0, ${shift}px, 0)`;
+        strip.shown = -shift;
       }
     }
+    applySlip();
   };
 
   /** One frame of the press: follow the scroll, and smear the reels when it runs fast. */
@@ -413,15 +486,12 @@ export function runReels(view: HTMLElement, spacer: HTMLElement, mode: "held" | 
     measure();
     place();
   };
-  /** The inks slip out of register on a fast scroll: the reels slip with the page. */
-  const onSlip = (event: Event) => {
-    const slip = (event as CustomEvent<number | null>).detail;
-    for (const reel of reels) {
-      reel.frame.toggleAttribute("data-slipping", slip !== null);
-      if (slip === null) reel.frame.style.removeProperty("--slip");
-      else reel.frame.style.setProperty("--slip", slip.toFixed(2));
-    }
-  };
+  /**
+   * The inks slip out of register on a fast scroll: the reels slip with the page. Set on each
+   * headline and picture in the copies, not on the reel: `--slip` inherits, and on the reel it
+   * restyled every element of twenty copies of the page each frame.
+   */
+  const onSlip = (event: Event) => slipTo((event as CustomEvent<number | null>).detail);
 
   root.addEventListener("fold:slip", onSlip);
   root.addEventListener("fold:shift", onShift);

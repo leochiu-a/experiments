@@ -50,7 +50,15 @@ function listen() {
     pointer = null;
     notify();
   });
-  window.addEventListener("scroll", notify, { passive: true });
+  // The page moving under a still pointer: look again once per frame, not once per scroll event.
+  let frame = 0;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (pointer) frame ||= requestAnimationFrame(() => ((frame = 0), notify()));
+    },
+    { passive: true },
+  );
 }
 
 const inside = (box: DOMRect, point: Point | null): point is Point =>
@@ -88,7 +96,7 @@ export function followPointer(canvas: HTMLCanvasElement): () => void {
     frame ||= requestAnimationFrame(step);
   };
   const watch = () => {
-    if (hasLoupe(canvas) || inside(canvas.getBoundingClientRect(), target)) schedule();
+    if (hasLoupe(canvas) || (target && inside(canvas.getBoundingClientRect(), target))) schedule();
   };
 
   watchers.add(watch);

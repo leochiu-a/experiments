@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>The Fold</title>
+  <rect width="32" height="32" fill="#eeeae3"/>
+  <!-- An F with a crease: the lower half sits a little out of line. -->
+  <path d="M8 5h17v5H14v6H8z" fill="#2d2926"/>
+  <path d="M9 16h14v5h-8v6H9z" fill="#2d2926"/>
+</svg>

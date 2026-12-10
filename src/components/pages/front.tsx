@@ -1,4 +1,7 @@
 // Converted from the original page markup by scripts/html-to-jsx.mjs.
+import { FrontPlate } from "@/components/front/front-plate";
+import { Today } from "@/components/front/today";
+import { WeatherEar } from "@/components/front/weather-ear";
 import { Halftone } from "@/components/halftone";
 
 export function FrontPage() {
@@ -100,18 +103,7 @@ export function FrontPage() {
         {/* Above the fold */}
         <div className="half--top">
           <header className="flag">
-            <div className="ear" data-ear="weather">
-              <span className="label">
-                Weather
-              </span>
-              {/* Filled in for where the reader is (scripts/ears.ts, worker/index.js). */}
-              <span className="numeral" data-weather-degrees="">
-                °
-              </span>
-              <span className="agate" data-weather-line="">
-                The forecast is on its way.
-              </span>
-            </div>
+            <WeatherEar />
             <h1 className="masthead">
               <a href="/">
                 <span className="visually-hidden">
@@ -138,9 +130,7 @@ export function FrontPage() {
             </div>
           </header>
           <div className="edition-line agate">
-            <span data-today="">
-              Monday 23 November 2026
-            </span>
+            <Today />
             <span className="motto">
               Every story true. None of it new.
             </span>
@@ -193,9 +183,9 @@ export function FrontPage() {
             </header>
             <article className="story lead span-4" id="fold" aria-labelledby="lead-hed">
               <figure className="halftone" style={{ "--deep": "3" }}>
-                <div className="halftone__plate">
+                <FrontPlate>
                   <Halftone scene="front" duo="yellow" label="A copy of The Fold, folded in half, lying on another. Only the top half of its front page shows, and the picture on that page is of the paper itself." />
-                </div>
+                </FrontPlate>
                 <figcaption className="caption">
                   {"\n          This newspaper, folded. The story is below the fold. "}
                   <a href="#lead-turn">

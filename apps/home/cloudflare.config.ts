@@ -9,6 +9,8 @@ export default defineConfig({
     compatibilityDate: "2026-12-09",
     compatibilityFlags: ["nodejs_compat"],
     entrypoint,
+    // The site's address. Cloudflare creates the DNS record and certificate on deploy.
+    domains: ["experiments.leochiu.com"],
     env: {
       CONTOUR: bindings.worker({ worker: "experiments-contour" }),
       FOLD: bindings.worker({ worker: "experiments-fold" }),

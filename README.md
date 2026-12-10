@@ -41,8 +41,14 @@ Deploy `contour` and `fold` before the first `home` deploy: home's bindings name
 To deploy only what a branch changed: `npx turbo run deploy --filter="...[origin/main]"`.
 `npx cf deploy --prebuilt --dry-run` in an app checks its build without uploading.
 
-The site is served at the home Worker's `workers.dev` URL. For a custom domain, add it to
-`apps/home/cloudflare.config.ts` (`domains`).
+The site is served at https://experiments.leochiu.com, home's custom domain (`domains` in
+`apps/home/cloudflare.config.ts`); Cloudflare manages its DNS record and certificate.
+
+## Skills
+
+`.claude/skills/motion-site` is the Claude Code skill these experiments were built with: motion
+specs, architecture, WebGL and canvas guides, QA scripts and starter modules. Claude Code loads it
+when working in this repository.
 
 ## Add an experiment
 

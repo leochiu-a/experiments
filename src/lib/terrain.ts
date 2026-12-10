@@ -2,29 +2,29 @@
 // so the flat canvases and the terrain always agree. Coordinates are kilometres, x east, y south
 // (canvas order), on a 24 × 15 km sheet. Pure functions: no DOM, safe on server and client.
 
+import { createNoise2D } from "simplex-noise";
+
 export type Point = { x: number; y: number };
 
 export const RANGE = { width: 24, height: 15 };
 
-const SEED = 0x5eed;
+// Simplex (gradient) noise, seeded: value noise, even with a quintic fade, has zero slope along
+// every lattice line, which hillshading turns into straight seams at close zoom.
+const simplex = createNoise2D(seeded(0x5eed));
 
-function hash(x: number, y: number) {
-  let h = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ SEED;
-  h = Math.imul(h ^ (h >>> 13), 1274126177);
-  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+function seeded(seed: number) {
+  let state = seed >>> 0;
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(state ^ (state >>> 15), 1 | state);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
 }
 
+/** Smooth noise in 0..1. */
 export function noise(x: number, y: number) {
-  const ix = Math.floor(x);
-  const iy = Math.floor(y);
-  const fx = x - ix;
-  const fy = y - iy;
-  // Quintic fade: continuous slope across cell edges, so hillshading shows no square lattice.
-  const sx = fx * fx * fx * (fx * (fx * 6 - 15) + 10);
-  const sy = fy * fy * fy * (fy * (fy * 6 - 15) + 10);
-  const top = hash(ix, iy) + (hash(ix + 1, iy) - hash(ix, iy)) * sx;
-  const bottom = hash(ix, iy + 1) + (hash(ix + 1, iy + 1) - hash(ix, iy + 1)) * sx;
-  return top + (bottom - top) * sy;
+  return simplex(x, y) * 0.5 + 0.5;
 }
 
 /** Ridged fractal noise in 0..1: sharp crests, the look of eroded mountains. */
@@ -33,7 +33,7 @@ function ridged(x: number, y: number) {
   let amplitude = 0.5;
   let frequency = 1;
   for (let octave = 0; octave < 5; octave += 1) {
-    const n = 1 - Math.abs(noise(x * frequency + octave * 17.3, y * frequency - octave * 9.1) * 2 - 1);
+    const n = 1 - Math.abs(simplex(x * frequency + octave * 17.3, y * frequency - octave * 9.1));
     sum += n * n * amplitude;
     amplitude *= 0.5;
     frequency *= 2.03;
@@ -154,8 +154,8 @@ export const RIDGE_ROUTE = makeTrail("Ridge Route", "ridge", [
   { x: 10.9, y: 9.2 },
   { x: 11.9, y: 8.0 },
   { x: 13.4, y: 7.6 },
-  { x: 14.7, y: 7.05 },
-  { x: 14.3, y: 6.4 },
+  { x: 14.9, y: 7.3 },
+  { x: 15.7, y: 6.75 },
   SUMMIT,
 ]);
 

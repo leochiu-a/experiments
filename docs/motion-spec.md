@@ -27,16 +27,16 @@ height field** (`height(x, y)`), so the flat canvas maps and the 3D terrain alwa
 | # | Element | Trigger | Property / what moves | From → To | Timing | Easing | Motion off shows |
 |---|---|---|---|---|---|---|---|
 | 1 | whole document | wheel / touch | Lenis smooth scroll | — | `lerp: 0.14`, `anchors: true` (nav links glide) | Lenis default | native scroll, nav links jump |
-| 2 | `#cover canvas` contour levels | page load on `/` at `scrollY ≤ 4`, once per load | each contour level, valley floor → summit | alpha 0 → 1 | level *i* starts at `i × 110 ms`, fades over 240 ms (14 levels ≈ 0–1 770 ms) | ease-out quad | all levels drawn |
+| 2 | `#cover canvas` contour levels | page load on `/` at `scrollY ≤ 4`, once per load | each contour level, valley floor → summit | alpha 0 → 1 | level *i* starts at `i × 110 ms`, fades over 240 ms (13 levels ≈ 0–1 560 ms) | ease-out quad | all levels drawn |
 | 3 | `#cover h1` letters | intro | letters rise and ink in | y 0.35em → 0, opacity 0 → 1 | starts 1 500 ms, 600 ms each, 50 ms stagger | cubic-bezier(.2,.7,0,1) | final state |
 | 4 | `#cover` Ridge Route line | intro | red trail line draws along its length | 0 → 100 % of length | 2 100 → 3 100 ms | easeInOutCubic | full line |
 | 5 | nav + line under masthead | intro end | fade in | opacity 0 → 1 | 3 100 → 3 400 ms | ease-out | visible |
 | 6 | intro (all of 2–5) | any wheel / touch / key during it | skip to final state | — | immediate | — | — |
 | 7 | `#ridge` sheet | scroll through a **400lvh** gap (sticky 100lvh panel); `p = scrolled / (gap − 100lvh)` | WebGL replaces the DOM map: camera path + terrain lift | p 0 → 1 (phases below) | scroll-mapped, eased follow 0.2 | smootherstep per phase | gap removed: one 100lvh static map |
-| 8 | `#ridge` HUD | same p | km and elevation read along the trail | km 0.0 → 14.2, elevation from height field | follows the camera | — | "14.2 km · 1 120 → 2 486 m" summary |
+| 8 | `#ridge` HUD | same p | km and elevation read along the trail | km 0.0 → 14.1, elevation from height field | follows the camera | — | "14.1 km · 1 120 → 2 486 m" summary |
 | 9 | `#trails` profile canvases | scroll, while on screen | profile line + fill draw left → right; km ticks appear as passed | open 0 → 1 over view progress 0.15–0.55 | scroll-mapped, eased follow 0.25 | smoothstep | full profile |
 | 10 | `#conditions` Wind | on screen | streamline particles drift across a contour patch | phase 0 → 1 | 6 s period, shared clock 12.6 fps | linear | still frame at phase 0 |
-| 11 | `#conditions` Snowline | on screen | snow fill above a rising/falling elevation | snowline 1 600 ↔ 2 300 m | 8 s period, 12.6 fps | sine | still frame (snowline 1 900 m) |
+| 11 | `#conditions` Snowline | on screen | snow fill above a rising/falling elevation | snowline 1 600 ↔ 2 300 m | 8 s period, 12.6 fps | sine | still frame (snowline 1 950 m) |
 | 12 | `#conditions` Cloud shadow | on screen | halftone cloud shadow drifts over the map | x −30 % → 130 % | 10 s period, 12.6 fps | linear | still frame (shadow centred) |
 | 13 | loops 10–12 | mouse/pen hover | hold still | — | while hovered | — | — |
 | 14 | section headings (`h2`) below the cover | top passes 85 % of viewport, once | rise and fade in | y 16px → 0, opacity 0 → 1 | 700 ms | cubic-bezier(.2,.7,0,1) | visible |
@@ -49,11 +49,11 @@ Relief height at full lift: `0.22 × h` for the highest point.
 
 | p | What happens |
 |---|---|
-| 0 → 0.04 | Flat. DOM map swaps to the WebGL canvas at p > 0.001 (no visible change). |
+| 0 → 0.04 | Flat hold: camera exactly at facing, no lift. DOM map swaps to the WebGL canvas at p > 0.02 (no visible change). |
 | 0.04 → 0.30 | Camera pitches back to ~55° and drops toward the trailhead; terrain lifts 0 → 1; shading, distance fog (to paper colour) and vignette fade in (`look` 0 → 1). |
 | 0.30 → 0.80 | Camera flies low along the Ridge Route from trailhead to summit (Catmull-Rom through 5 keys), looking ahead along the trail, roll up to ±6° on bends. HUD counts km/elevation. |
 | 0.80 → 0.96 | Camera rises and swings back to facing; terrain lowers 1 → 0; `look` 1 → 0. |
-| 0.96 → 1 | Flat. At p ≥ 0.999 the canvas hides and the DOM map shows. |
+| 0.96 → 1 | Flat hold. At p ≥ 0.98 the canvas hides and the DOM map shows. |
 
 ## Key frames (storyboard)
 
@@ -88,7 +88,8 @@ Production build (`next build && next start`):
 2. `section-shots.mjs` reduced motion at 1440 and 390, every section opened and looked at.
 3. Motion-on screenshots of the intro (0.9 s, 2.0 s, 3.6 s) and of the flight at p = 0, 0.2, 0.45,
    0.75, 1 at both widths, checked against the key frames above.
-4. Handoff check: at p = 0 and p = 1, pixel diff between the WebGL frame and the DOM map
-   (expected ≈ 0), plus a `readPixels` paper colour check (`#efe9dc` → 239, 233, 220).
+4. Handoff check: pixel diff between the DOM map (p = 0, p = 1) and the WebGL frame inside the
+   holds (p = 0.03, p = 0.97), expected ≈ 0; plus a paper colour check of the WebGL clear colour
+   in a screenshot (`#efe9dc` → 239, 233, 220).
 5. Motion off at runtime mid-flight keeps the reader's line; reduced motion from first paint; no-WebGL
    run (no `WEBGL_ARGS`) shows the static map without errors.

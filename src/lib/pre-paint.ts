@@ -22,7 +22,8 @@ export const prePaintScript = (introPaths: string[]) => `(function () {
   try { history.scrollRestoration = 'manual'; } catch (error) {}
   var still = matchMedia(${JSON.stringify(REDUCED)}).matches || root.getAttribute('data-motion') === 'off';
   var path = location.pathname.replace(/\\/?$/, '/');
-  if (!still && ${JSON.stringify(introPaths)}.indexOf(path) >= 0 && window.scrollY <= 4) {
+  // A deep link (#section) opens mid-page: no intro. scrollY is still 0 here, before the jump to the hash.
+  if (!still && ${JSON.stringify(introPaths)}.indexOf(path) >= 0 && !location.hash && window.scrollY <= 4) {
     root.setAttribute('data-intro', '');
     // Safety net: never leave the cover up if the intro code fails to load.
     setTimeout(function () { root.removeAttribute('data-intro'); }, 9000);

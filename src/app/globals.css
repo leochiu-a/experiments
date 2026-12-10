@@ -406,3 +406,62 @@ figcaption {
   max-width: 12em;
   margin: 10px 0 24px;
 }
+
+/* Motion layer ---------------------------------------------------------------------------- */
+
+/* Intro (spec 2–6). The pre-paint script sets data-intro=""; CoverMap sets "run" at t = 0. */
+html[data-intro] .masthead-letter {
+  opacity: 0;
+  transform: translateY(0.35em);
+}
+
+html[data-intro] .nav,
+html[data-intro] .cover-line {
+  opacity: 0;
+}
+
+html[data-intro="run"] .masthead-letter {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 600ms cubic-bezier(0.2, 0.7, 0, 1) calc(1500ms + var(--i) * 50ms),
+    transform 600ms cubic-bezier(0.2, 0.7, 0, 1) calc(1500ms + var(--i) * 50ms);
+}
+
+html[data-intro="run"] .nav,
+html[data-intro="run"] .cover-line {
+  opacity: 1;
+  transition: opacity 300ms ease-out 3100ms;
+}
+
+/* Heading reveals (spec 14). */
+[data-reveal] {
+  transition:
+    opacity 700ms cubic-bezier(0.2, 0.7, 0, 1),
+    transform 700ms cubic-bezier(0.2, 0.7, 0, 1);
+}
+
+[data-reveal="wait"] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+/* Flight gap (spec 7): 400lvh only with motion on, from first paint; data-flight="none" when
+   WebGL2 is unavailable. The WebGL canvas shows only while flying (0 < p < 1). */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]):not([data-flight="none"]) .ridge-gap {
+    height: 400lvh;
+  }
+}
+
+.ridge-gl {
+  visibility: hidden;
+}
+
+.ridge-sheet[data-flying] .ridge-gl {
+  visibility: visible;
+}
+
+.ridge-sheet[data-flying] .ridge-map {
+  visibility: hidden;
+}

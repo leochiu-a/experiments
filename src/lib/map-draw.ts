@@ -158,11 +158,23 @@ export function drawMap(ctx: CanvasRenderingContext2D, model: MapModel, palette:
     ctx.lineTo(x - 4.5, y + 3);
     ctx.closePath();
     ctx.fill();
-    ctx.font = `italic 500 14px ${palette.display}`;
-    ctx.fillText(peak.name, x + 9, y - 6);
-    ctx.font = `400 10.5px ${palette.mono}`;
+    const name = `italic 500 14px ${palette.display}`;
+    const figure = `400 10.5px ${palette.mono}`;
+    const altitude = metres(elevation(peak.at));
+    ctx.font = name;
+    const nameWidth = ctx.measureText(peak.name).width;
+    ctx.font = figure;
+    const labelWidth = Math.max(nameWidth, ctx.measureText(altitude).width);
+    // Near the right edge the label goes on the peak's left, so it is never cut off.
+    const left = x + 9 + labelWidth > width - 6;
+    ctx.textAlign = left ? "right" : "left";
+    const labelX = left ? x - 9 : x + 9;
+    ctx.font = name;
+    ctx.fillText(peak.name, labelX, y - 6);
+    ctx.font = figure;
     ctx.fillStyle = palette.inkSoft;
-    ctx.fillText(metres(elevation(peak.at)), x + 9, y + 9);
+    ctx.fillText(altitude, labelX, y + 9);
+    ctx.textAlign = "left";
   }
 
   for (const hut of HUTS) {

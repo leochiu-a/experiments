@@ -62,6 +62,9 @@ export function drive(element: Element, { target, apply, ease = 0.25, budget = 9
   };
   const sight = new IntersectionObserver(([entry]) => {
     seen = entry.isIntersecting;
+    // Left the viewport mid-ease (a fast scroll or a glide past it): settle at the target now, or
+    // re-entering later would replay the whole range in a few frames from the stale value.
+    if (!seen && Math.abs(target() - current) >= 0.0005) apply((current = target()));
     schedule();
   });
   sight.observe(element);

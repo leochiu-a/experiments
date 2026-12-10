@@ -12,7 +12,10 @@ change in flight), `--dot-pitch: 6`. Reasons:
 - CSS reacts with no JS: `html[data-edition=night] { --paper: #141312 }`, `html[data-motion=off] .x { animation: none }`.
 - Imperative scene code (WebGL, canvas) reads the same truth as React: `root.getAttribute(...)`.
 - An inline script in `<head>` applies saved choices before the first paint, so nothing flashes.
-  Use `assets/starters/motion-store.ts` (`prePaintScript`). Add `suppressHydrationWarning` to `<html>`.
+  Use `assets/starters/pre-paint.ts` (`prePaintScript`, no `"use client"` so the server layout can
+  call it) with `assets/starters/motion-store.ts` (client). Add `suppressHydrationWarning` to `<html>`.
+  Never put a function the server must call in a `"use client"` module: `next build` fails at
+  prerender ("Attempted to call … from the server").
 
 Whoever changes an attribute dispatches one event on `<html>` (`site:state`). Components subscribe
 through `useSyncExternalStore` (`useMotion()`), imperative code through `addEventListener`.
@@ -77,6 +80,7 @@ function, or `null` for "cannot draw here" so the caller shows a message.
 - An intro (cover, opening animation) is decided by the pre-paint script, which must know which
   routes have the component that ends it. A 404, or any route without that component, must never
   get the intro attributes, or its screen stays covered. Pass the intro route list to `prePaintScript`.
+  Deep links (`/#section`) get no intro either; the script checks `location.hash`.
 - The 404 page is a real designed page: capture and build it. In Next.js, `app/not-found.tsx`
   serves every unknown path with status 404; a special path that the design sends visitors to
   (e.g. `/the-last-copy/`) can simply be an unknown path, so it needs no route of its own.

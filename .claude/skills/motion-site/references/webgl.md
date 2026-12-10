@@ -40,8 +40,13 @@ back as the flat page — with no visible jump at either end.
   (`facingDistance`). Then 1 world unit = 1 CSS pixel and the plane exactly covers the viewport.
 - First and last camera keys sit at `facing`, looking straight at the plane. In between, move along
   a Catmull-Rom path (`assets/starters/camera-path.ts`).
+- Hold the camera on those end keys over a short range of progress with `held(p, 0.04, 0.96)`.
+  Duplicating a key is not a hold: Catmull-Rom still drifts toward the next key.
+- Swap canvas ↔ DOM **inside** the holds (e.g. at p = 0.02 and 0.98), never at p = 0 or 1. Layout
+  is sub-pixel, so scroll progress can stop at 0.9993 and an end-threshold swap never fires.
 - At the ends, fade in a "flat" uniform that disables lighting, blur and grain so the rendered
-  frame is pixel-identical to the DOM; then swap canvas ↔ DOM in the same frame.
+  frame is pixel-identical to the DOM; then swap canvas ↔ DOM in the same frame. Check it with
+  `scripts/motion-shots.mjs --diff 0:0.03,1:0.97`: a handful of differing pixels is right.
 - Snapshot the DOM into the plane's texture (next section) just before the canvas appears.
 
 ## DOM → texture
@@ -120,6 +125,9 @@ Render the scene into an offscreen target whose alpha channel stores normalised 
   almost always a compile/link failure or a framebuffer that isn't complete.
 - Headless Chromium has no GPU: launch with `--use-gl=angle --use-angle=swiftshader
   --enable-unsafe-swiftshader` (in `scripts/lib.mjs` as `WEBGL_ARGS`) or every scene returns null.
+  SwiftShader is for pixels only; for timing use `scripts/perf.mjs` (real GPU).
+- `gl2-stage` creates and removes its own canvas. After `loseContext()` a canvas can never get a
+  WebGL context again, so never reuse one across starts (motion off → on would show nothing).
 - Read back a pixel (`readPixels`) in tests to assert colour, e.g. that page colour `#eeeae3` comes
   out as (238, 234, 227) — this catches colour-space mistakes immediately.
 

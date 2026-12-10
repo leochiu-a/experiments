@@ -19,6 +19,15 @@
 | Text on a tilted plane is mush | No mipmaps/anisotropy on the page texture | Mipmaps + anisotropy ≤ 8 |
 | Next scene fails on iPhone after several page visits | WebGL contexts leaked | `loseContext()` / `forceContextLoss()` on destroy |
 | Motion switch off leaves half-animated state | Module only checked motion at load | Every module stops and restores its still state on `site:state` |
-| Picture drawn in the fallback font | Canvas painted before fonts loaded | Redraw after `document.fonts.ready` |
+| Picture drawn in the fallback font | Canvas painted before its face loaded; canvas text never triggers a download | `document.fonts.load(face)` for each canvas face, then redraw (plate.ts) |
 | Black canvas, no error | Shader compile failure not logged | Log `getShaderInfoLog` with numbered source; return null |
 | Scroll-mapped animation jumps on mobile when toolbar hides | Heights in `vh` | `lvh` for scene heights |
+| `next build` fails: "Attempted to call prePaintScript() from the server" | Server layout imports from a `"use client"` module | Keep server-called code in a module without the directive (`pre-paint.ts`) |
+| Intro cover on a deep link (`/#section`) | Pre-paint ran before the hash jump, saw scrollY 0 | Skip the intro when `location.hash` is set |
+| Scene replays its last stretch when scrolled back into view | Eased value froze when the element left view mid-ease | Snap to the target when leaving view (scroll-drive does) |
+| Hand-off "at the hold" is a few % of pixels off | Duplicated camera keys still drift in Catmull-Rom | Clamp the parameter: `held(p, start, end)` |
+| Canvas never hands back to the DOM at the end of a scene | Swap at p = 0.999; sub-pixel layout stops at 0.9993 | Swap inside the hold (0.02 / 0.98) |
+| No scene after motion off → on | Same canvas reused after `loseContext()` | New canvas per start (gl2-stage creates its own) |
+| Straight seams in a procedural hillshade | Value noise | Gradient noise (`simplex-noise`) |
+| Screenshots of a scene mid-ease, or "at rest" while still moving | Fixed waits; SwiftShader frames longer than the wait | Wait for the eased value to hold for time **and** frames (`waitForStill`) |
+| Preview pane shows the wrong project | Desktop preview reads only the workspace root's launch.json | Add a named entry there for the subfolder project |

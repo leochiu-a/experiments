@@ -30,6 +30,57 @@ export function parseArgs(argv) {
   return { positional, options };
 }
 
+/** Launch args that make every WebGL request fail, to check the no-WebGL fallbacks. */
+export const NO_WEBGL_ARGS = ["--disable-webgl", "--disable-3d-apis"];
+
+/**
+ * Real-GPU launch for frame-time measurements. SwiftShader (WEBGL_ARGS) is for pixels only: it is
+ * far too slow for timing. Needs Playwright's full Chromium (`npx playwright install chromium`).
+ */
+export const GPU_LAUNCH = { channel: "chromium", args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] };
+
+/**
+ * Resolves once `expression` (evaluated in the page) returns the same JSON for `stableMs` AND for
+ * `frames` animation frames. Counting frames matters under SwiftShader, where one frame can take
+ * longer than stableMs and a value that is still easing looks "still" between two frames.
+ * Default: the scroll position, so smooth scroll (Lenis) has finished easing. For a scroll scene,
+ * pass its eased value, e.g. 'document.querySelector("[data-progress]")?.dataset.progress'.
+ */
+export async function waitForStill(page, expression = "Math.round(scrollY)", { stableMs = 500, frames = 12, maxMs = 15000 } = {}) {
+  await page.evaluate(() => {
+    window.__stillValue = undefined;
+  });
+  return page
+    .waitForFunction(
+      ({ expression, stableMs, frames }) => {
+        const now = JSON.stringify((0, eval)(expression) ?? null);
+        if (now !== window.__stillValue) {
+          window.__stillValue = now;
+          window.__stillSince = performance.now();
+          window.__stillFrames = 0;
+        }
+        window.__stillFrames += 1;
+        return window.__stillFrames >= frames && performance.now() - window.__stillSince >= stableMs;
+      },
+      { expression, stableMs, frames },
+      { polling: "raf", timeout: maxMs },
+    )
+    .then(() => true, () => false);
+}
+
+/** Scrolls to the bottom with real wheel input (smooth-scroll libraries own scrolling; scrollTo can bypass them). */
+export async function wheelThrough(page, { step = 400, pause = 30 } = {}) {
+  const { width, height } = page.viewportSize();
+  await page.mouse.move(width / 2, height / 2);
+  for (let guard = 0; guard < 2000; guard += 1) {
+    const atEnd = await page.evaluate(() => Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight - 2);
+    if (atEnd) break;
+    await page.mouse.wheel(0, step);
+    await page.waitForTimeout(pause);
+  }
+  await waitForStill(page);
+}
+
 /**
  * Waits for a page whose content arrives after "load" (sections fetched and stitched in by JS):
  * network idle if it comes within `idleMs` (a stuck request must not hang us), then until the

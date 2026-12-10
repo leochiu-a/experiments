@@ -1,11 +1,14 @@
-// Motion-on smoke test of every route: loads each with WebGL available, scrolls to the bottom and
-// reports HTTP status, page errors, console errors, requests still open after load, and where the
-// page ended up. Run after every merge or integration step, not only at the end.
+// Motion-on smoke test of every route: loads each with WebGL available, scrolls to the bottom with
+// real wheel input and waits for scrolling to settle, then reports HTTP status, page errors, console
+// errors, requests still open after load, and where the page ended up. Run after every merge or
+// integration step, not only at the end.
 //
 // Usage: node <skill>/scripts/smoke.mjs <baseUrl> <path> [path...] [--width 1440] [--reduced]
 //          [--state "document.documentElement.dataset"]   (an expression to print per route)
-//          [--allow "api/weather|/no-such-page/"]          (regex of URLs whose HTTP errors are expected)
-import { load, parseArgs, WEBGL_ARGS } from "./lib.mjs";
+//          [--expect-404 /no-such-page/,/gone/]            (routes whose document must be a 404)
+//          [--allow "api/weather"]                         (regex of URLs whose HTTP errors are expected;
+//                                                            matched against every URL in a redirect chain)
+import { load, parseArgs, wheelThrough, WEBGL_ARGS } from "./lib.mjs";
 
 const { positional, options } = parseArgs(process.argv.slice(2));
 const [base, ...paths] = positional;
@@ -13,7 +16,15 @@ if (!base || !paths.length) {
   console.error("Usage: smoke.mjs <baseUrl> <path> [path...] [--width 1440] [--reduced] [--state <js expression>]");
   process.exit(1);
 }
-const allow = typeof options.allow === "string" ? new RegExp(options.allow) : null;
+const allowPattern = typeof options.allow === "string" ? new RegExp(options.allow) : null;
+const expect404 = new Set(typeof options["expect-404"] === "string" ? options["expect-404"].split(",") : []);
+// Next.js and others redirect /x/ → /x: test every URL the request passed through.
+const chain = (request) => {
+  const urls = [];
+  for (let at = request; at; at = at.redirectedFrom()) urls.push(at.url());
+  return urls;
+};
+const allowed = (request) => !!allowPattern && chain(request).some((url) => allowPattern.test(url));
 const { chromium } = load("playwright");
 const browser = await chromium.launch({ args: WEBGL_ARGS });
 let failed = false;
@@ -34,23 +45,22 @@ for (const route of paths) {
   page.on("request", (request) => open.set(request, request.url()));
   page.on("requestfinished", (request) => open.delete(request));
   page.on("requestfailed", (request) => {
-    if (!allow?.test(request.url())) problems.push(`requestfailed: ${request.url()} ${request.failure()?.errorText ?? ""}`);
+    if (!allowed(request)) problems.push(`requestfailed: ${request.url()} ${request.failure()?.errorText ?? ""}`);
     open.delete(request);
   });
+  const wants404 = expect404.has(route);
   page.on("response", (response) => {
-    if (response.status() >= 400 && !allow?.test(response.url())) problems.push(`HTTP ${response.status()}: ${response.url()}`);
+    const request = response.request();
+    const isDocument = request.isNavigationRequest() && request.frame() === page.mainFrame();
+    if (isDocument && wants404 && response.status() === 404) return;
+    if (response.status() >= 400 && !allowed(request)) problems.push(`HTTP ${response.status()}: ${response.url()}`);
   });
 
   const response = await page.goto(base.replace(/\/$/, "") + route, { waitUntil: "load" });
+  if (wants404 && response?.status() !== 404) problems.push(`expected a 404 document, got HTTP ${response?.status()}`);
   await page.waitForTimeout(2500);
   const openedAt = await page.evaluate(() => Math.round(window.scrollY));
-  await page.evaluate(async () => {
-    for (let y = window.scrollY; y < document.documentElement.scrollHeight; y += 500) {
-      window.scrollTo(0, y);
-      await new Promise((resolve) => setTimeout(resolve, 40));
-    }
-  });
-  await page.waitForTimeout(1200);
+  await wheelThrough(page);
   const state = await page.evaluate((expression) => {
     const out = { title: document.title, path: location.pathname, canvases: document.querySelectorAll("canvas").length };
     if (expression) {

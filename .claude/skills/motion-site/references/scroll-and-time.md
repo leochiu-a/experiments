@@ -50,10 +50,22 @@ A section that stays on screen while the scroll moves through a tall gap:
 A tall empty block between sections (`height: 300lvh`) whose scroll progress drives a WebGL
 camera. Rules:
 
-- The gap exists only with motion on. When motion turns off, hide it and shift `scrollY` by the
-  removed height **if the gap was above the reader**, so they keep their line.
+- The gap exists only with motion on and WebGL available. Its height comes from CSS keyed on root
+  attributes, so it is right from the first paint with no hydration mismatch and no layout jump:
+  ```css
+  .flight-gap { height: 0 }
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion="off"]):not([data-flight="none"]) .flight-gap { height: 300lvh }
+  }
+  ```
+  The pre-paint script sets `data-motion`; the scene sets `data-flight="none"` when it cannot start
+  (no WebGL2, shader failure).
+- Removing the gap (motion switched off, scene unavailable) goes through `keepLine(change)`
+  (`assets/starters/keep-line.ts`): it records how far the reader is into the section they are in,
+  applies the change and restores that position, so they keep their line.
 - While the gap is on screen, the section reported as "being read" is the one before it.
-- Reduced motion from the start: never render the gap.
+- Expose the scene's eased value as a data attribute (`data-progress`) so tests can wait until it
+  is at rest (`drive`'s `onRest`).
 
 ## Loops
 

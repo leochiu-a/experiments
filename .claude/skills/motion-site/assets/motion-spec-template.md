@@ -9,6 +9,15 @@ Every number here is a decision; nothing is left for the builder to guess.
 - Mood in three words:
 - Device priority (desktop-first / phone-first):
 
+## Page, top to bottom
+
+Every element the effects point at is defined here, so builder and spec use the same names.
+
+| Section | id / selector | Content | Height (desktop / phone) | Motion it carries |
+|---|---|---|---|---|
+| Cover | `#cover` | title, map canvas | 100lvh / 100lvh | intro |
+| Route flight | `#ridge`, gap `.ridge-gap` | sticky sheet + WebGL | 300lvh gap (motion on only) | effect 2 |
+
 ## Effects
 
 | # | Element | Trigger | Property / what moves | From → To | Timing | Easing | Motion off shows |
@@ -20,6 +29,17 @@ Every number here is a decision; nothing is left for the builder to guess.
 
 Triggers: load · scroll-mapped (give the range) · enters viewport (give the threshold) · hover ·
 click · rest at bottom. Timing for scroll-mapped effects is a scroll range, never a duration.
+
+## Scene phases
+
+For every scroll-mapped scene with more than one phase. Hand-offs happen inside holds, never at
+p = 0 or 1 (scroll may stop at 0.999).
+
+| Scene | p range | What happens |
+|---|---|---|
+| Route flight | 0 – 0.04 | hold on the flat DOM view; canvas swaps in at 0.02 |
+| Route flight | 0.04 – 0.96 | camera along keys K1–K4 |
+| Route flight | 0.96 – 1 | hold; DOM swaps back at 0.98 |
 
 ## Key frames (storyboard)
 

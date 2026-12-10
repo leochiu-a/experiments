@@ -4,7 +4,10 @@
 // - Backing store at min(2, devicePixelRatio): sharp on retina, 4x cheaper than dpr 3 on phones.
 // - Two-pass: draw the scene into an offscreen target (colour texture + depth), then a full-screen
 //   triangle post pass (lens blur, grading, grain) to the canvas.
-// - destroy() frees GPU memory now (loseContext) instead of waiting for GC, and zeroes the canvas.
+// - The stage creates its own canvas inside `host` and removes it on destroy(): loseContext() makes
+//   a canvas unable to get a WebGL context ever again, so a canvas must never be reused across
+//   starts (motion off → on would silently give no scene).
+// - destroy() frees GPU memory now (loseContext) instead of waiting for GC.
 
 export type Program = { program: WebGLProgram; at: (uniform: string) => WebGLUniformLocation | null };
 export type Target = { framebuffer: WebGLFramebuffer; colour: WebGLTexture; resize: (w: number, h: number) => void };
@@ -33,14 +36,18 @@ layout(location = 0) in vec2 aCorner;
 void main() { gl_Position = vec4(aCorner, 0.0, 1.0); }`;
 
 export function createStage(
-  canvas: HTMLCanvasElement,
+  host: HTMLElement,
   width: number,
   height: number,
   attributes: WebGLContextAttributes = { antialias: false, alpha: false, powerPreference: "high-performance" },
   onLost?: () => void,
 ): Stage | null {
+  const canvas = document.createElement("canvas");
+  canvas.setAttribute("aria-hidden", "true");
+  canvas.style.display = "block";
   const gl = canvas.getContext("webgl2", attributes);
   if (!gl) return null;
+  host.append(canvas);
   const ratio = Math.min(2, window.devicePixelRatio || 1);
   const stage: Partial<Stage> = { gl, canvas, ratio };
   const targets = new Set<Target>();
@@ -165,6 +172,7 @@ export function createStage(
       gl.getExtension("WEBGL_lose_context")?.loseContext();
       canvas.width = 0;
       canvas.height = 0;
+      canvas.remove();
     },
   }) as Stage;
 }

@@ -18,10 +18,15 @@ Pick the path, then follow every step. Skipping step 1 is how work ends up "not 
 - **Cloning a reference**: the reference is the spec. Capture it first (step 2A); ask the user only
   about scope (which pages, which interactions) and licensed assets (fonts: default to free
   near-matches; never download licensed font files).
-- **Original design**: fill `assets/motion-spec-template.md` with the user: every effect's trigger,
-  property, from→to, timing (a scroll range for scroll-mapped effects, never a duration), easing,
-  and what motion-off shows; plus 3–5 key frames per scroll scene. Get explicit agreement. If the
-  user has a reference site or video, treat it as the reference and capture it.
+- **Original design**: fill `assets/motion-spec-template.md` with the user (save it as
+  `docs/motion-spec.md`): the page top to bottom, every effect's trigger, property, from→to, timing
+  (a scroll range for scroll-mapped effects, never a duration), easing and what motion-off shows,
+  the phases of each scroll scene, and 3–5 key frames per scene. Get explicit agreement. If the user
+  has a reference site or video, treat it as the reference and capture it.
+- **No theme yet**: offer 2–3 concrete concepts, each naming which section carries which effect
+  (smooth scroll, a scroll-mapped WebGL scene with a DOM ↔ 3D hand-off, canvas illustration, loops,
+  an intro). Recommend the one where one data source drives both the 2D and the 3D view: the
+  hand-off then lines up by construction. Then fill the spec for the chosen one.
 
 ### 2A. Clone: capture, map, convert
 
@@ -33,7 +38,20 @@ Follow `references/clone-workflow.md`:
 3. Map the bundle by **reading module bodies** (selectors, strings, shaders), with line ranges.
 4. Use the original stylesheet verbatim; convert markup with `scripts/html-to-jsx.mjs`.
 
-### 2B. Original: build static first
+### 2B. Original: scaffold, then build static first
+
+Scaffold into a new folder (it is checked at create-next-app 16; check `--help` for later versions):
+
+```bash
+npx create-next-app@latest <dir> --ts --app --src-dir --no-tailwind --no-react-compiler --no-cache-components --eslint --import-alias "@/*" --use-npm --yes
+```
+
+- `--no-tailwind`: write the design's own stylesheet (utilities collide with hand-named classes).
+  `--no-cache-components`: `--yes` turns Cache Components on, which changes rendering rules the
+  starters don't need. Scaffold before writing `docs/`, so the folder starts empty.
+- The generated `AGENTS.md` tells agents to read `node_modules/next/dist/docs/` before writing
+  Next.js code. Do that for any Next API you are not sure of.
+- Add the project's production server to the workspace's `.claude/launch.json` (see `references/qa.md`).
 
 Lay out every section as static, accessible HTML/CSS that already looks right with motion off.
 Motion is a layer on a page that works.
@@ -42,7 +60,9 @@ Motion is a layer on a page that works.
 
 Read `references/architecture.md`. Set up, in this order:
 
-1. Root state on `<html>` + pre-paint script + `useMotion()` — copy `assets/starters/motion-store.ts`.
+1. Root state on `<html>` + pre-paint script + `useMotion()` — copy `assets/starters/pre-paint.ts`
+   (server-safe: the root layout calls `prePaintScript()`) and `assets/starters/motion-store.ts`
+   (`"use client"`). Set `PREFIX` in `pre-paint.ts`; every event and storage key derives from it.
 2. Smooth scroll gated on motion — copy `assets/starters/smooth-scroll.ts`.
 3. The shared shell that mounts global modules once.
 4. Ownership table and cross-module contracts (events on `<html>`, typed hand-off functions).
@@ -53,22 +73,25 @@ Read `references/architecture.md`. Set up, in this order:
 |---|---|---|---|
 | Value follows scroll (unfold, parallax, progress) | rAF + eased follow | `references/scroll-and-time.md` | `assets/starters/scroll-drive.ts` |
 | Many small loops | one shared clock | `references/scroll-and-time.md` | `assets/starters/shared-clock.ts` |
-| Illustration drawn in code, halftone, loupe | 2D canvas | `references/canvas-2d.md` | — |
+| Illustration drawn in code, halftone, loupe | 2D canvas | `references/canvas-2d.md` | `assets/starters/plate.ts` |
+| Layout changes under the reader (motion off, no WebGL) | keep the line | `references/scroll-and-time.md` | `assets/starters/keep-line.ts` |
 | Page becomes a 3D sheet / camera flies | WebGL, page-as-plane | `references/webgl.md` | `assets/starters/camera-path.ts` |
 | Custom shaders, generated meshes, passes | raw WebGL2 | `references/webgl.md` | `assets/starters/gl2-stage.ts` |
 | Models, lights, many objects, addons | three.js | `references/webgl.md` | `assets/starters/three-stage.ts` |
 | Fonts, fitted headlines, animated text | CSS + measurement | `references/type-and-fonts.md` | `scripts/font-width.mjs` |
 
-Copy a starter into the project (`src/lib/…`), rename the event prefix, and build on it — do not
-rewrite its lifecycle. The starters are type-checked (strict) against three 0.187 / lenis 1.3 and
-run in a browser.
+Copy the starters you need into the project (`src/lib/…`, keeping their file names: they import
+each other) and build on them — do not rewrite their lifecycle. They are type-checked (strict)
+against three 0.187 / lenis 1.3, built in a Next 16 app (`next build`), and run in a browser.
 
 ### 5. Verify continuously
 
 Read `references/qa.md`. After every merge or fix: `scripts/smoke.mjs` on all routes (motion on).
-At milestones: section shots of reference and build, `scripts/compare-shots.mjs`, then **open the
-pair images and look**. Exercise every interaction end to end with real wheel/pointer input.
-Check motion off, reduced motion, phone, night theme, 404, no-WebGL, deep links.
+At milestones: section shots of reference and build and `scripts/compare-shots.mjs`; motion-on key
+frames with `scripts/motion-shots.mjs`; then **open the images and look**, against the spec's key
+frames. `scripts/states.mjs` covers motion off, reduced motion, no WebGL, deep links and switching
+motion mid-page; check phone width and night theme too. Measure frame times with `scripts/perf.mjs`
+on the real GPU. Exercise every interaction end to end with real wheel/pointer input.
 
 ## Non-negotiable rules
 
@@ -99,9 +122,12 @@ whenever something behaves strangely.
 |---|---|
 | `scripts/capture.mjs <origin> <outDir> <paths…>` | Save a reference site's HTML, CSS, JS (prettified), inline blocks |
 | `scripts/html-to-jsx.mjs <in.html> <out.tsx> <Name>` | Captured fragment → static React component |
-| `scripts/section-shots.mjs <url> <outDir> [--width] [--selector] [--motion]` | Per-section screenshots + heights |
+| `scripts/section-shots.mjs <url> <outDir> [--width] [--selector] [--motion] [--hide]` | Per-section screenshots + heights (fixed bars hidden) |
 | `scripts/compare-shots.mjs <refDir> <buildDir> <outDir>` | Height table + side-by-side images |
-| `scripts/smoke.mjs <base> <paths…> [--state expr]` | Motion-on smoke test: errors, open requests, final state |
+| `scripts/smoke.mjs <base> <paths…> [--expect-404 …] [--allow …] [--state expr]` | Motion-on smoke test: errors, open requests, final state |
+| `scripts/motion-shots.mjs <url> <outDir> [--intro-ms …] [--scene sel --at …] [--diff 0:0.03]` | Intro and scroll-scene key frames at rest, hand-off pixel diff, colour sample |
+| `scripts/states.mjs <base> <paths…> [--toggle js] [--deep …]` | Motion on / off / reduced / no WebGL / deep links / runtime toggle report |
+| `scripts/perf.mjs <url>` | Frame times on the real GPU (intro + full scroll) |
 | `scripts/font-width.mjs <refUrl> <buildUrl> --fonts="--font-hed,…"` | Width ratios → `size-adjust` / `font-stretch` values |
 
 Setup once per project: `npm i -D playwright htmlparser2 prettier && npx playwright install chromium`.

@@ -33,21 +33,30 @@ type DriveOptions = {
   ease?: number;
   /** A frame of apply() slower than this (ms) makes the next one skip, halving the cost. */
   budget?: number;
+  /** Called once each time the value comes to rest (tests wait on this before screenshots). */
+  onRest?: (value: number) => void;
 };
 
-export function drive(element: Element, { target, apply, ease = 0.25, budget = 9 }: DriveOptions): () => void {
+export function drive(element: Element, { target, apply, ease = 0.25, budget = 9, onRest }: DriveOptions): () => void {
   let current = target();
   let frame = 0;
   let seen = false;
   let slow = false;
   let skip = false;
+  let moving = false;
   apply(current);
+
+  const rest = () => {
+    if (moving) onRest?.(current);
+    moving = false;
+  };
 
   const step = () => {
     frame = 0;
     if (!seen) return;
     const goal = target();
-    if (Math.abs(goal - current) < 0.0005) return; // at rest: stop asking for frames
+    if (Math.abs(goal - current) < 0.0005) return rest(); // at rest: stop asking for frames
+    moving = true;
     current += (goal - current) * ease;
     skip = slow && !skip;
     if (!skip) {
@@ -62,6 +71,12 @@ export function drive(element: Element, { target, apply, ease = 0.25, budget = 9
   };
   const sight = new IntersectionObserver(([entry]) => {
     seen = entry.isIntersecting;
+    // Left the viewport mid-ease (a fast scroll, a glide past it): settle at the target now, or
+    // coming back later replays the rest of the range on screen from the stale value.
+    if (!seen && Math.abs(target() - current) >= 0.0005) {
+      apply((current = target()));
+      rest();
+    }
     schedule();
   });
   sight.observe(element);

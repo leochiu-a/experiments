@@ -3,6 +3,10 @@
 //
 // Usage: node <skill>/scripts/section-shots.mjs <url> <outDir> [--width 1440] [--height 900]
 //          [--selector "main > *"] [--name-attr data-path] [--motion] [--wait 1500]
+//          [--hide "header.nav,.toast"] [--keep-fixed]
+//
+// Fixed elements outside the captured sections (a nav bar, a HUD) would be painted over every element
+// screenshot, so they are hidden during the shots; --keep-fixed keeps them, --hide adds more.
 //
 // Defaults to reduced motion so shots are deterministic; pass --motion to shoot with motion on.
 // Each file is <outDir>/<name>-<width>.png, the name taken from --name-attr, then id, then index.
@@ -36,6 +40,19 @@ await waitForContent(page, selector);
 await settle(page);
 await waitForContent(page, selector);
 await page.waitForTimeout(Number(options.wait ?? 1500));
+
+await page.evaluate(
+  ({ selector, hide, keepFixed }) => {
+    const sections = [...document.querySelectorAll(selector)];
+    const inside = (element) => sections.some((section) => section.contains(element));
+    const hidden = hide ? [...document.querySelectorAll(hide)] : [];
+    if (!keepFixed)
+      for (const element of document.querySelectorAll("body *"))
+        if (getComputedStyle(element).position === "fixed" && !inside(element)) hidden.push(element);
+    for (const element of hidden) element.style.setProperty("visibility", "hidden", "important");
+  },
+  { selector, hide: typeof options.hide === "string" ? options.hide : "", keepFixed: !!options["keep-fixed"] },
+);
 
 const sections = await page.$$(selector);
 const report = [];

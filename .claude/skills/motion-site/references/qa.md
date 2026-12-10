@@ -4,20 +4,37 @@ Run these from the project root (scripts resolve Playwright from it: `npm i -D p
 npx playwright install chromium`). Serve a production build (`next build && next start -p 3123`);
 dev servers add overlays and timing noise.
 
+In the Claude desktop app, the preview tool reads only the workspace root's `.claude/launch.json`.
+For a project in a subfolder, add a named entry there:
+`{ "name": "site", "runtimeExecutable": "npx", "runtimeArgs": ["--prefix", "<dir>", "next", "start", "<dir>", "-p", "3123"], "port": 3123 }`.
+A hidden preview pane throttles animation frames to about 1 fps: judge motion from Playwright
+shots, not from the pane.
+
 ## The loop
 
 1. **Smoke, motion on** (after every merge and every fix):
-   `node <skill>/scripts/smoke.mjs http://localhost:3123 / /a/ /b/ /no-such-page/ --state "document.documentElement.dataset"`
-   Fails on page errors, console errors, failed requests, HTTP ≥ 400 and requests still open after load.
+   `node <skill>/scripts/smoke.mjs http://localhost:3123 / /a/ /b/ /no-such-page/ --expect-404 /no-such-page/ --state "document.documentElement.dataset"`
+   Fails on page errors, console errors, failed requests, HTTP ≥ 400 and requests still open after
+   load. `--expect-404` routes must return 404; `--allow <regex>` silences expected failing
+   requests (matched against the whole redirect chain).
 2. **Section shots, reduced motion**, at 1440 and 390, for reference and build into separate dirs:
    `node <skill>/scripts/section-shots.mjs <url> qa/ref --width 1440` (and `--width 390`; then the build into `qa/build`).
-   Pick `--selector` for the top-level sections and `--name-attr` for stable names.
+   Pick `--selector` for the top-level sections and `--name-attr` for stable names. Fixed bars
+   outside the sections are hidden during the shots (`--keep-fixed` to keep, `--hide` for more).
 3. **Compare**: `node <skill>/scripts/compare-shots.mjs qa/ref qa/build qa/pairs` prints a height
    table and writes side-by-side images. **Open the pair images with the Read tool and look.**
    Heights catch reflow; only eyes catch wrong fonts, missing pictures, broken stacking, colour.
-4. **Motion shots**: screenshot key moments with motion on (intro at 1.5 s and after it ends, a
-   scene mid-scroll, the end state) on both reference and build.
-5. **Interactions end to end**, scripted with Playwright: real wheel input (`page.mouse.wheel`) for
+4. **Motion shots**: the spec's key frames with motion on, each scene shot taken at rest:
+   `node <skill>/scripts/motion-shots.mjs <url> qa/motion --intro-ms 900,2000 --scene .flight-gap --at 0,0.03,0.5,0.97,1 --rest 'document.querySelector("[data-progress]")?.dataset.progress' --diff 0:0.03,1:0.97 --sample 0.5,0.08`
+   Open every PNG and compare with the key frames. The diff pairs must be near zero (hand-off);
+   the sample must equal the page colour. Under SwiftShader intro shots land late at 1440 (the
+   report's `lateMs`); 390 is usually on time.
+5. **States**: `node <skill>/scripts/states.mjs <base> / --toggle '<js that flips the motion switch>' --deep "/#section"`.
+   Expect 0 WebGL contexts and no intro under reduced motion and motion off; no errors without
+   WebGL; the same canvas count after toggling; deep links opening at their section without intro.
+6. **Frame times on the real GPU**: `node <skill>/scripts/perf.mjs <url>` (p95 ≤ 16.7 ms on a laptop).
+   Never judge timing under SwiftShader.
+7. **Interactions end to end**, scripted with Playwright: real wheel input (`page.mouse.wheel`) for
    scroll-driven effects (some effects wait for the reader to come to rest; `scrollTo` may not
    trigger them), clicks, keyboard. Assert root attributes and the URL after each step.
 

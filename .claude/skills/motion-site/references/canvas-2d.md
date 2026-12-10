@@ -12,9 +12,11 @@ keeps page markup static and lets one builder own all drawing.
 
 ## Plating (draw only what can be seen)
 
+Use `assets/starters/plate.ts`: `plate(canvas, paint, faces) → { redraw, stop }`.
+
 - `IntersectionObserver` with `rootMargin: "150% 0px"`: draw when within 1.5 viewports, free
   (`width = height = 0`) when farther. Redraw on resize (`ResizeObserver`), on theme/state change,
-  once `document.fonts.ready` resolves, and on the "draw now" event whose `detail` contains the canvas.
+  once the faces the canvas draws with have loaded (`fontsReady(faces)`), and on the "draw now" event whose `detail` contains the canvas.
 - Backing store: CSS size × `min(2, devicePixelRatio)`.
 - Expose `plate(canvas)`, `unplate(canvas)`, `pose(canvas, { turn, open, tilt, seed })` so other
   modules (snapshots, page turns) can draw pictures outside React.
@@ -42,7 +44,11 @@ loupe's pointer mapping through it (a `setLoupeRedirect({ element, onPage(x, y) 
 
 ## Pitfalls
 
-- Fonts in canvas: wait for `document.fonts.ready` (or `document.fonts.load("700 12px Face")`) before
-  drawing text, then redraw; otherwise the fallback font is baked in.
+- Procedural terrain and hillshade: use gradient noise (`simplex-noise`, `createNoise2D(seededRandom)`),
+  never value noise. Value noise has zero slope along every lattice line, and hillshade turns those
+  into straight seams at close zoom. Changing the noise moves every summit, so tune hand-placed
+  routes and labels last.
+- Canvas text never triggers a font download, and `document.fonts.ready` can resolve before a face
+  only canvases use has loaded: load those faces with `document.fonts.load` (plate's `faces`).
 - Do not read layout (`getBoundingClientRect`) inside the paint loop for every primitive; read once per frame.
 - `ctx.filter` blur is slow on Safari; pre-blur into an offscreen canvas once.

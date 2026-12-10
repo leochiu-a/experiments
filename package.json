@@ -12,6 +12,7 @@
     "lint": "turbo run lint"
   },
   "devDependencies": {
+    "cf": "^1.0.0",
     "turbo": "^2.11.14"
   }
 }

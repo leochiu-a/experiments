@@ -1,7 +1,9 @@
-import Image from "next/image";
+import { createFileRoute } from "@tanstack/react-router";
 import { EXPERIMENTS } from "@/experiments";
 
-export default function Home() {
+export const Route = createFileRoute("/")({ component: Home });
+
+function Home() {
   return (
     <main className="home">
       <header className="home-head">
@@ -11,9 +13,9 @@ export default function Home() {
       <ol className="home-list">
         {EXPERIMENTS.map((experiment) => (
           <li key={experiment.path}>
-            {/* Another zone: a plain link, so the browser loads that app afresh. */}
+            {/* Another Worker: a plain link, so the browser loads that app afresh. */}
             <a className="card" href={experiment.path}>
-              <Image className="card-poster" src={experiment.poster} alt="" width={1440} height={900} sizes="(min-width: 900px) 50vw, 100vw" />
+              <img className="card-poster" src={experiment.poster} alt="" width={1440} height={900} loading="lazy" decoding="async" />
               <span className="card-title">{experiment.title}</span>
               <span className="card-summary">{experiment.summary}</span>
               <span className="card-tools">{experiment.tools}</span>

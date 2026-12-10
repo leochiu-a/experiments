@@ -10,3 +10,10 @@ next-env.d.ts
 .vercel
 npm-debug.log*
 /.claude/
+
+# Cloudflare / Vite
+dist
+.wrangler
+worker-configuration.d.ts
+routeTree.gen.ts
+.cloudflare

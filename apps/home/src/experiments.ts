@@ -1,5 +1,5 @@
-// The experiments on the site, newest first. `path` must match a zone in src/proxy.ts and the
-// app's `basePath`; `poster` is a still of the experiment in public/posters.
+// The experiments on the site, newest first. `path` must match a zone in src/zones.ts and the
+// app's Vite `base`; `poster` is a still of the experiment in public/posters.
 export type Experiment = {
   path: string;
   title: string;
@@ -10,7 +10,7 @@ export type Experiment = {
 
 export const EXPERIMENTS: Experiment[] = [
   {
-    path: "/contour",
+    path: "/contour/",
     title: "Contour",
     summary: "A trail atlas of an invented range. The map lifts into relief and the camera walks the Ridge Route as you scroll.",
     tools: "Canvas 2D · WebGL2 · Lenis",

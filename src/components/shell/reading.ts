@@ -19,10 +19,11 @@ function subscribe(listener: () => void) {
   };
 }
 
-export function useReading(at: RollPath): RollPath {
+/** The page being read, or null off the roll (the spiked page). */
+export function useReading(at: RollPath | null): RollPath | null {
   return useSyncExternalStore(
     subscribe,
-    () => reading ?? at,
+    () => (at === null ? null : (reading ?? at)),
     () => at,
   );
 }

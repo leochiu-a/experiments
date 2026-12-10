@@ -11,8 +11,10 @@ type Drag = { id: number; y: number; by: number; at: number; speed: number; move
 
 // The slug bar along the foot of the screen: the paper's name, the page being read (a button
 // that brings the contents up from behind the bar), where on the page, and the switches.
-export function SlugBar({ at }: { at: RollPath }) {
-  const reading = contentsEntry(useReading(at));
+// `at` is null off the roll, on the spiked page, where the bar reads "Spiked".
+export function SlugBar({ at }: { at: RollPath | null }) {
+  const path = useReading(at);
+  const reading = path ? contentsEntry(path) : null;
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
@@ -158,18 +160,28 @@ export function SlugBar({ at }: { at: RollPath }) {
           data-contents-toggle=""
           aria-expanded={open}
           aria-controls="contents"
-          aria-label={`Contents. Now reading: ${reading.no}, ${reading.word}`}
+          aria-label={`Contents. Now reading: ${reading ? `${reading.no}, ${reading.word}` : "Spiked"}`}
           onClick={() => (open ? close() : setOpen(true))}
         >
-          <span className={`patch patch--solid patch--${reading.plate}`} data-slug-patch="" />
+          <span
+            className={`patch patch--solid${reading ? ` patch--${reading.plate}` : ""}`}
+            data-slug-patch=""
+            hidden={!reading}
+          />
           <b className="slug__contents">Contents</b>
-          <span className="slug__name" data-slug-page="" data-long={reading.word.length > 9 ? "" : undefined}>
-            <span className="slug__no">{reading.no}</span>
-            <span className="slug__dot" aria-hidden="true">
-              ·
+          {reading ? (
+            <span className="slug__name" data-slug-page="" data-long={reading.word.length > 9 ? "" : undefined}>
+              <span className="slug__no">{reading.no}</span>
+              <span className="slug__dot" aria-hidden="true">
+                ·
+              </span>
+              <span>{reading.word}</span>
             </span>
-            <span>{reading.word}</span>
-          </span>
+          ) : (
+            <span className="slug__name" data-slug-page="">
+              <span>Spiked</span>
+            </span>
+          )}
           <span className="slug__sign" aria-hidden="true" />
         </button>
         <SlugWhere />
@@ -204,7 +216,7 @@ export function SlugBar({ at }: { at: RollPath }) {
                     href={entry.path}
                     data-path={entry.path}
                     data-plate={entry.plate}
-                    aria-current={entry.path === reading.path ? "page" : undefined}
+                    aria-current={entry.path === reading?.path ? "page" : undefined}
                   >
                     <span className={`patch patch--${entry.plate}`} />
                     <span className="label contents__no contents__mask">

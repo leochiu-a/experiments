@@ -21,8 +21,9 @@ const withSlash = (path: string) => (path.endsWith("/") ? path : `${path}/`);
 const pressMargin = (view: HTMLElement) => view.querySelector<HTMLElement>(":scope > .press-margin") ?? view;
 const pressRun = (view: HTMLElement) => view.querySelector<HTMLElement>(":scope > [data-pressrun]");
 
-export function useRoll(at: RollPath) {
+export function useRoll(at: RollPath | null) {
   useEffect(() => {
+    if (at === null) return;
     const root = document.documentElement;
     const views = [...document.querySelectorAll<HTMLElement>("#stories > [data-taxi-view]")];
     const paths = views.map((view) => withSlash(view.dataset.path ?? ""));

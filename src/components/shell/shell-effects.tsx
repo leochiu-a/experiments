@@ -28,7 +28,7 @@ function useDeviceEdition() {
 
 // What the paper does as a whole, not any one page: smooth scroll, the roll, headline fitting.
 // The smooth scroll comes first so the roll opens with it in place.
-export function ShellEffects({ at }: { at: RollPath }) {
+export function ShellEffects({ at }: { at: RollPath | null }) {
   useSmoothScroll();
   useRoll(at);
   useFitText();

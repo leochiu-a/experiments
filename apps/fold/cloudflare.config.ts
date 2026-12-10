@@ -9,5 +9,7 @@ export default defineConfig({
     entrypoint: "@tanstack/react-start/server-entry",
     // Vite emits assets for base /fold/ at the root of the output; serve them under it.
     assets: { basePath: "/fold" },
+    // Only reachable through home (experiments.leochiu.com/fold/), not on its own workers.dev address.
+    workersDev: false,
   },
 });

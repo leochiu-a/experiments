@@ -9,5 +9,7 @@ export default defineConfig({
     entrypoint: "@tanstack/react-start/server-entry",
     // Vite emits assets for base /contour/ at the root of the output; serve them under it.
     assets: { basePath: "/contour" },
+    // Only reachable through home (experiments.leochiu.com/contour/), not on its own workers.dev address.
+    workersDev: false,
   },
 });

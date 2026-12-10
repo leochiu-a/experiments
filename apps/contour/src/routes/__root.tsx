@@ -6,7 +6,6 @@ import "@fontsource-variable/source-serif-4/opsz-italic.css";
 import "@fontsource/ibm-plex-mono/400.css";
 import "@fontsource/ibm-plex-mono/500.css";
 import { Nav } from "@/components/Nav";
-import { Shell } from "@/components/Shell";
 import { BASE_PATH } from "@/lib/base-path";
 import { prePaintScript } from "@/lib/pre-paint";
 import "@/styles/globals.css";
@@ -34,7 +33,6 @@ function RootDocument() {
       </head>
       <body>
         <Nav />
-        <Shell />
         <Outlet />
         <Scripts />
       </body>

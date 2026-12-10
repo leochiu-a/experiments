@@ -29,7 +29,7 @@ function revealHeadings() {
   };
 }
 
-/** Global motion modules, mounted once by the root layout. */
+/** The page's motion modules: smooth scroll and heading reveals. Mounted by the atlas page. */
 export function Shell() {
   useSmoothScroll();
   const motion = useMotion();

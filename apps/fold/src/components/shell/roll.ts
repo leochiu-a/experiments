@@ -1,3 +1,4 @@
+import { routeOf, withBase } from "@/lib/base-path";
 import { useEffect } from "react";
 import { setReading } from "@/components/shell/reading";
 import { glideTo, jumpTo } from "@/components/shell/smooth-scroll";
@@ -71,7 +72,7 @@ export function useRoll(at: RollPath | null) {
       setReading(path);
       if (rewrite && changed) {
         try {
-          history.replaceState(null, "", path);
+          history.replaceState(null, "", withBase(path));
         } catch {}
       }
       if (changed) root.dispatchEvent(new CustomEvent("fold:page", { detail: views[index] }));
@@ -106,8 +107,8 @@ export function useRoll(at: RollPath | null) {
       releaseHold();
       const url = paths[index] + hash;
       // After this click has run its course, so a same-page anchor handler does not also take it.
-      if (push && withSlash(location.pathname) + location.hash !== url) {
-        window.setTimeout(() => alive && history.pushState(null, "", url));
+      if (push && withSlash(routeOf(location.pathname)) + location.hash !== url) {
+        window.setTimeout(() => alive && history.pushState(null, "", withBase(url)));
       }
       try {
         await glideTo(scrollTarget(index, hash), ms);
@@ -149,7 +150,7 @@ export function useRoll(at: RollPath | null) {
         if (link.getAttribute("href")?.startsWith("#")) return;
         const url = new URL(link.href, location.href);
         if (url.origin !== location.origin || url.search) return;
-        const index = indexOf(url.pathname);
+        const index = indexOf(routeOf(url.pathname));
         if (index < 0) return;
 
         // On to the next page over a press run: glide down the run at the press's pace.
@@ -177,7 +178,7 @@ export function useRoll(at: RollPath | null) {
     window.addEventListener(
       "popstate",
       () => {
-        const index = indexOf(location.pathname);
+        const index = indexOf(routeOf(location.pathname));
         if (index < 0) return location.reload();
         if (index === current && location.hash.length <= 1) return;
         void go(index, location.hash, false, GLIDE_MS);

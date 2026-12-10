@@ -1,5 +1,6 @@
 "use client";
 
+import { withBase } from "@/lib/base-path";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { CONTENTS, contentsEntry } from "@/components/shell/contents-data";
 import { useReading } from "@/components/shell/reading";
@@ -150,7 +151,7 @@ export function SlugBar({ at }: { at: RollPath | null }) {
   return (
     <footer className="slug agate">
       <div className="slug__group slug__group--lead">
-        <a className="slug__home" href="/" title="To the front page">
+        <a className="slug__home" href={withBase("/")} title="To the front page">
           <b>The Fold</b>
         </a>
         <button
@@ -213,7 +214,7 @@ export function SlugBar({ at }: { at: RollPath | null }) {
               {CONTENTS.map((entry, index) => (
                 <li key={entry.path} style={{ "--i": String(index) }}>
                   <a
-                    href={entry.path}
+                    href={withBase(entry.path)}
                     data-path={entry.path}
                     data-plate={entry.plate}
                     aria-current={entry.path === reading?.path ? "page" : undefined}

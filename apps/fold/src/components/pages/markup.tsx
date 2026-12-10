@@ -1,3 +1,4 @@
+import { withBase } from "@/lib/base-path";
 // Converted from the original page markup by scripts/html-to-jsx.mjs.
 import { Halftone } from "@/components/halftone";
 import { MarkupDesk } from "@/components/markup/markup-desk";
@@ -25,7 +26,7 @@ export function MarkupPage() {
         <nav className="colour-bar" aria-label="Pages">
           <ul>
             <li>
-              <a href="/" data-story="fold">
+              <a href={withBase("/")} data-story="fold">
                 <span className="patch patch--k" />
                 <span className="label">
                   Fold
@@ -33,7 +34,7 @@ export function MarkupPage() {
               </a>
             </li>
             <li>
-              <a href="/web/" data-story="web">
+              <a href={withBase("/web/")} data-story="web">
                 <span className="patch patch--c" />
                 <span className="label">
                   Web
@@ -41,7 +42,7 @@ export function MarkupPage() {
               </a>
             </li>
             <li>
-              <a href="/markup/" aria-current="page" data-story="markup">
+              <a href={withBase("/markup/")} aria-current="page" data-story="markup">
                 <span className="patch patch--m" />
                 <span className="label">
                   Markup
@@ -49,7 +50,7 @@ export function MarkupPage() {
               </a>
             </li>
             <li>
-              <a href="/leading/" data-story="leading">
+              <a href={withBase("/leading/")} data-story="leading">
                 <span className="patch patch--y" />
                 <span className="label">
                   Leading
@@ -57,7 +58,7 @@ export function MarkupPage() {
               </a>
             </li>
             <li>
-              <a href="/cut-and-paste/" data-story="cut-and-paste">
+              <a href={withBase("/cut-and-paste/")} data-story="cut-and-paste">
                 <span className="patch patch--cm" />
                 <span className="label">
                   Cut and paste
@@ -65,7 +66,7 @@ export function MarkupPage() {
               </a>
             </li>
             <li>
-              <a href="/puzzles/" data-story="puzzles">
+              <a href={withBase("/puzzles/")} data-story="puzzles">
                 <span className="patch patch--cy" />
                 <span className="label">
                   Puzzles
@@ -73,7 +74,7 @@ export function MarkupPage() {
               </a>
             </li>
             <li>
-              <a href="/colophon/" data-story="colophon">
+              <a href={withBase("/colophon/")} data-story="colophon">
                 <span className="patch patch--my" />
                 <span className="label">
                   Colophon
@@ -94,13 +95,13 @@ export function MarkupPage() {
           <use href="#crop" />
         </svg>
         <header className="folio agate">
-          <a className="folio__name" href="/">
+          <a className="folio__name" href={withBase("/")}>
             The Fold
           </a>
           <span>
             Page 3 · Markup
           </span>
-          <a href="/">
+          <a href={withBase("/")}>
             <span className="manicule" aria-hidden="true">
               ☜
             </span>
@@ -261,13 +262,13 @@ export function MarkupPage() {
         <hr className="rule-cutoff" />
         <nav className="band" aria-label="Other pages">
           <div className="span-6 turns agate">
-            <a href="/web/">
+            <a href={withBase("/web/")}>
               <span className="manicule" aria-hidden="true">
                 ☜
               </span>
               {" Page 2: Web"}
             </a>
-            <a href="/leading/" data-next="page 4, Leading">
+            <a href={withBase("/leading/")} data-next="page 4, Leading">
               {"Page 4: Leading "}
               <span className="manicule" aria-hidden="true">
                 ☞

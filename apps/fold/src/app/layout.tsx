@@ -1,3 +1,4 @@
+import { withBase } from "@/lib/base-path";
 import type { Metadata } from "next";
 import { Instrument_Sans, Instrument_Serif, Newsreader } from "next/font/google";
 import localFont from "next/font/local";
@@ -11,7 +12,8 @@ const hed = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["norma
 // Gloock is about a quarter wider than Pavilion; scaled down so the mastheads and folios keep the
 // original's measure (and the folio stays on one line on a phone).
 const mast = localFont({
-  src: "../../node_modules/@fontsource/gloock/files/gloock-latin-400-normal.woff2",
+  // Vendored from @fontsource/gloock (OFL, see fonts/gloock-OFL.txt): a workspace hoists node_modules.
+  src: "./fonts/gloock-latin-400-normal.woff2",
   weight: "400",
   variable: "--ff-mast",
   declarations: [{ prop: "size-adjust", value: "81%" }],
@@ -19,7 +21,7 @@ const mast = localFont({
 const agate = Instrument_Sans({ subsets: ["latin"], axes: ["wdth"], style: ["normal", "italic"], variable: "--ff-agate" });
 
 export const metadata: Metadata = {
-  icons: { icon: { url: "/favicon.svg", type: "image/svg+xml" } },
+  icons: { icon: { url: withBase("/favicon.svg"), type: "image/svg+xml" } },
   robots: { index: false, follow: false },
 };
 
@@ -49,7 +51,7 @@ const proofSettings = `(function () {
     var still = matchMedia('(prefers-reduced-motion: reduce)').matches || root.getAttribute('data-motion') === 'off';
     var again = /[?&](intro|at)\\b/.test(location.search);
     // The press opens the paper only on a page of the roll, not on the spiked page.
-    var onRoll = ${JSON.stringify(ROLL.map((page) => page.path))}.indexOf(location.pathname.replace(/\\/?$/, '/')) >= 0;
+    var onRoll = ${JSON.stringify(ROLL.map((page) => withBase(page.path)))}.indexOf(location.pathname.replace(/\\/?$/, '/')) >= 0;
     if (onRoll && !still && (again || window.scrollY <= 4)) {
       root.setAttribute('data-press', '');
       root.setAttribute('data-hold', '');

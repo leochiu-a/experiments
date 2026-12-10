@@ -1,5 +1,6 @@
 "use client";
 
+import { withBase } from "@/lib/base-path";
 import { useRef, type ReactNode } from "react";
 import { useEndRoll } from "./use-end-roll";
 
@@ -14,7 +15,7 @@ export function LastCopy({ children }: { children: ReactNode }) {
     <section ref={section} className="lastcopy" data-lastcopy="">
       {children}
       <div ref={panel} className="endroll__panel" data-endroll-panel="" inert>
-        <a className="spike__key spike__key--go" href="/" data-taxi-ignore="">
+        <a className="spike__key spike__key--go" href={withBase("/")} data-taxi-ignore="">
           {"Read it again "}
           <span className="manicule" aria-hidden="true">
             ☞

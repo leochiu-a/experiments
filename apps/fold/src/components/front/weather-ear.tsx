@@ -1,5 +1,6 @@
 "use client";
 
+import { withBase } from "@/lib/base-path";
 import { useEffect, useState } from "react";
 import type { Forecast } from "./forecast";
 
@@ -20,7 +21,7 @@ async function askForForecast(): Promise<Forecast | null> {
     if (kept && Date.now() - kept.at < FRESH_FOR_MS) return kept.forecast;
   } catch {}
   try {
-    const response = await fetch("/api/weather", { headers: { Accept: "application/json" } });
+    const response = await fetch(withBase("/api/weather"), { headers: { Accept: "application/json" } });
     // Read the body even when there is no forecast, so the response is not left open.
     const forecast: unknown = await response.json();
     if (!response.ok || !isForecast(forecast)) return null;

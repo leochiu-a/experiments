@@ -1,3 +1,4 @@
+import { withBase } from "@/lib/base-path";
 // Converted from the original 404 page markup by scripts/html-to-jsx.mjs: "This page was spiked".
 // The stage and basket, which script brings alive, are the client island SpikeAndBasket.
 import { SpikeAndBasket, type SpikedPageLink } from "@/components/front/spike-and-basket";
@@ -33,7 +34,7 @@ export function SpikedPage() {
         <nav className="colour-bar colour-bar--all" aria-label="Pages">
           <ul>
             <li>
-              <a href="/" data-story="fold">
+              <a href={withBase("/")} data-story="fold">
                 <span className="patch patch--k" />
                 <span className="label">
                   Fold
@@ -41,7 +42,7 @@ export function SpikedPage() {
               </a>
             </li>
             <li>
-              <a href="/web/" data-story="web">
+              <a href={withBase("/web/")} data-story="web">
                 <span className="patch patch--c" />
                 <span className="label">
                   Web
@@ -49,7 +50,7 @@ export function SpikedPage() {
               </a>
             </li>
             <li>
-              <a href="/markup/" data-story="markup">
+              <a href={withBase("/markup/")} data-story="markup">
                 <span className="patch patch--m" />
                 <span className="label">
                   Markup
@@ -57,7 +58,7 @@ export function SpikedPage() {
               </a>
             </li>
             <li>
-              <a href="/leading/" data-story="leading">
+              <a href={withBase("/leading/")} data-story="leading">
                 <span className="patch patch--y" />
                 <span className="label">
                   Leading
@@ -65,7 +66,7 @@ export function SpikedPage() {
               </a>
             </li>
             <li>
-              <a href="/cut-and-paste/" data-story="cut-and-paste">
+              <a href={withBase("/cut-and-paste/")} data-story="cut-and-paste">
                 <span className="patch patch--cm" />
                 <span className="label">
                   Cut and paste
@@ -73,7 +74,7 @@ export function SpikedPage() {
               </a>
             </li>
             <li>
-              <a href="/puzzles/" data-story="puzzles">
+              <a href={withBase("/puzzles/")} data-story="puzzles">
                 <span className="patch patch--cy" />
                 <span className="label">
                   Puzzles
@@ -81,7 +82,7 @@ export function SpikedPage() {
               </a>
             </li>
             <li>
-              <a href="/colophon/" data-story="colophon">
+              <a href={withBase("/colophon/")} data-story="colophon">
                 <span className="patch patch--my" />
                 <span className="label">
                   Colophon
@@ -102,13 +103,13 @@ export function SpikedPage() {
           <use href="#crop" />
         </svg>
         <header className="folio agate">
-          <a className="folio__name" href="/">
+          <a className="folio__name" href={withBase("/")}>
             The Fold
           </a>
           <span>
             No such page
           </span>
-          <a href="/">
+          <a href={withBase("/")}>
             <span className="manicule" aria-hidden="true">
               ☜
             </span>

@@ -1,3 +1,4 @@
+import { withBase } from "@/lib/base-path";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, type RefObject } from "react";
 import { LAST_COPY_PATH } from "@/components/front/last-copy";
@@ -29,7 +30,7 @@ const smoother = (value: number) => {
  * False when nothing on the roll links there.
  */
 async function goToPage(path: string): Promise<boolean> {
-  const link = [...document.querySelectorAll<HTMLAnchorElement>(`#stories a[href="${CSS.escape(path)}"]`)].find(
+  const link = [...document.querySelectorAll<HTMLAnchorElement>(`#stories a[href="${CSS.escape(withBase(path))}"]`)].find(
     (anchor) => !anchor.hasAttribute("data-taxi-ignore"),
   );
   if (!link) return false;

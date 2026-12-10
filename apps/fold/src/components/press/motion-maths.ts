@@ -1,3 +1,4 @@
+import { routeOf } from "@/lib/base-path";
 // Small shared helpers for the press: easing, camera paths, CSS values, timing (bundle 2824–3001).
 
 export type Vec3 = [number, number, number];
@@ -83,4 +84,7 @@ export function fadeOut(element: Element, duration = cssTime("--t-snap") || 120)
 export const rollElement = () => document.querySelector<HTMLElement>("[data-taxi]") ?? document.querySelector<HTMLElement>("#stories");
 
 /** The page path in view, with a trailing slash. */
-export const currentPath = () => (location.pathname.endsWith("/") ? location.pathname : `${location.pathname}/`);
+export const currentPath = () => {
+  const route = routeOf(location.pathname);
+  return route.endsWith("/") ? route : `${route}/`;
+};

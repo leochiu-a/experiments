@@ -1,3 +1,4 @@
+import { withBase } from "@/lib/base-path";
 // The review panel, shown only with html[data-review] (?review in the address): what is new to
 // judge, settings to try, and the proof sheet. Converted from the original markup.
 import { ProofControls, ProoferPanel } from "@/components/shell/proof-controls";
@@ -17,7 +18,7 @@ export function Proofer() {
           </legend>
           <ol className="proofer__list">
             <li>
-              <a href="/markup/">
+              <a href={withBase("/markup/")}>
                 <span>
                   <b>
                     Contents
@@ -34,7 +35,7 @@ export function Proofer() {
               </a>
             </li>
             <li>
-              <a href="/" data-taxi-ignore="">
+              <a href={withBase("/")} data-taxi-ignore="">
                 <span>
                   <b>
                     One roll
@@ -51,7 +52,7 @@ export function Proofer() {
               </a>
             </li>
             <li>
-              <a href="/leading/">
+              <a href={withBase("/leading/")}>
                 <span>
                   <b>
                     Lead between the lines
@@ -68,7 +69,7 @@ export function Proofer() {
               </a>
             </li>
             <li>
-              <a href="/markup/">
+              <a href={withBase("/markup/")}>
                 <span>
                   <b>
                     Markup to Leading, down the press
@@ -85,7 +86,7 @@ export function Proofer() {
               </a>
             </li>
             <li>
-              <a href="/puzzles/">
+              <a href={withBase("/puzzles/")}>
                 <span>
                   <b>
                     The end of the paper
@@ -102,7 +103,7 @@ export function Proofer() {
               </a>
             </li>
             <li>
-              <a href="/?intro" data-taxi-ignore="">
+              <a href={withBase("/?intro")} data-taxi-ignore="">
                 <span>
                   <b>
                     The intro
@@ -119,7 +120,7 @@ export function Proofer() {
               </a>
             </li>
             <li>
-              <a href="/?intro=folded" data-taxi-ignore="">
+              <a href={withBase("/?intro=folded")} data-taxi-ignore="">
                 <span>
                   <b>
                     The intro, cut and folded
@@ -153,7 +154,7 @@ export function Proofer() {
               </a>
             </li>
             <li>
-              <a href="/?fold">
+              <a href={withBase("/?fold")}>
                 <span>
                   <b>
                     The hero, in the round
@@ -170,7 +171,7 @@ export function Proofer() {
               </a>
             </li>
             <li>
-              <a href="/web/">
+              <a href={withBase("/web/")}>
                 <span>
                   <b>
                     Web story: the reels
@@ -187,7 +188,7 @@ export function Proofer() {
               </a>
             </li>
             <li>
-              <a href="/#puzzles">
+              <a href={withBase("/#puzzles")}>
                 <span>
                   <b>
                     Section pictures
@@ -204,7 +205,7 @@ export function Proofer() {
               </a>
             </li>
             <li>
-              <a href="/" data-taxi-ignore="">
+              <a href={withBase("/")} data-taxi-ignore="">
                 <span>
                   <b>
                     Over the fold
@@ -221,7 +222,7 @@ export function Proofer() {
               </a>
             </li>
             <li>
-              <a href="/?fold=plain" data-taxi-ignore="">
+              <a href={withBase("/?fold=plain")} data-taxi-ignore="">
                 <span>
                   <b>
                     The unfold, as it was
@@ -238,7 +239,7 @@ export function Proofer() {
               </a>
             </li>
             <li>
-              <a href="/markup/">
+              <a href={withBase("/markup/")}>
                 <span>
                   <b>
                     Markup story
@@ -255,7 +256,7 @@ export function Proofer() {
               </a>
             </li>
             <li>
-              <a href="/">
+              <a href={withBase("/")}>
                 <span>
                   <b>
                     Colour bar
@@ -272,7 +273,7 @@ export function Proofer() {
               </a>
             </li>
             <li>
-              <a href="/leading/#leading-title">
+              <a href={withBase("/leading/#leading-title")}>
                 <span>
                   <b>
                     Leading story
@@ -289,7 +290,7 @@ export function Proofer() {
               </a>
             </li>
             <li>
-              <a href="/#puzzles">
+              <a href={withBase("/#puzzles")}>
                 <span>
                   <b>
                     Content printing in
@@ -306,7 +307,7 @@ export function Proofer() {
               </a>
             </li>
             <li>
-              <a href="/markup/">
+              <a href={withBase("/markup/")}>
                 <span>
                   <b>
                     Pictures that move
@@ -323,7 +324,7 @@ export function Proofer() {
               </a>
             </li>
             <li>
-              <a href="/leading/#leading-title">
+              <a href={withBase("/leading/#leading-title")}>
                 <span>
                   <b>
                     The cut
@@ -340,7 +341,7 @@ export function Proofer() {
               </a>
             </li>
             <li>
-              <a href="/cut-and-paste/#cut-title">
+              <a href={withBase("/cut-and-paste/#cut-title")}>
                 <span>
                   <b>
                     Cut and paste story
@@ -357,7 +358,7 @@ export function Proofer() {
               </a>
             </li>
             <li>
-              <a href="/no-such-page" data-taxi-ignore="">
+              <a href={withBase("/no-such-page")} data-taxi-ignore="">
                 <span>
                   <b>
                     The 404 page
@@ -374,7 +375,7 @@ export function Proofer() {
               </a>
             </li>
             <li>
-              <a href="/markup/" data-taxi-ignore="">
+              <a href={withBase("/markup/")} data-taxi-ignore="">
                 <span>
                   <b>
                     The intro on any page
@@ -391,7 +392,7 @@ export function Proofer() {
               </a>
             </li>
             <li>
-              <a href="/colophon/" data-taxi-ignore="">
+              <a href={withBase("/colophon/")} data-taxi-ignore="">
                 <span>
                   <b>
                     Colophon: the last page
@@ -408,7 +409,7 @@ export function Proofer() {
               </a>
             </li>
             <li>
-              <a href="/" data-taxi-ignore="">
+              <a href={withBase("/")} data-taxi-ignore="">
                 <span>
                   <b>
                     Weather
@@ -425,7 +426,7 @@ export function Proofer() {
               </a>
             </li>
             <li>
-              <a href="/puzzles/#typo-title">
+              <a href={withBase("/puzzles/#typo-title")}>
                 <span>
                   <b>
                     Spot the typo
@@ -442,7 +443,7 @@ export function Proofer() {
               </a>
             </li>
             <li>
-              <a href="/puzzles/">
+              <a href={withBase("/puzzles/")}>
                 <span>
                   <b>
                     Puzzles
@@ -459,7 +460,7 @@ export function Proofer() {
               </a>
             </li>
             <li>
-              <a href="/design/#motion">
+              <a href={withBase("/design/#motion")}>
                 <span>
                   <b>
                     Press motion
@@ -476,7 +477,7 @@ export function Proofer() {
               </a>
             </li>
             <li>
-              <a href="/#puzzles">
+              <a href={withBase("/#puzzles")}>
                 <span>
                   <b>
                     Puzzles box
@@ -493,7 +494,7 @@ export function Proofer() {
               </a>
             </li>
             <li>
-              <a href="/design/#type">
+              <a href={withBase("/design/#type")}>
                 <span>
                   <b>
                     Type
@@ -510,7 +511,7 @@ export function Proofer() {
               </a>
             </li>
             <li>
-              <a href="/design/#decisions">
+              <a href={withBase("/design/#decisions")}>
                 <span>
                   <b>
                     Still to decide
@@ -536,13 +537,13 @@ export function Proofer() {
                   The press runs the web on by one page. To see the other way of doing it, set Page change to “Along the press line” under To try, then go to the other page
                 </span>
                 <span className="proofer__pair">
-                  <a href="/" className="proofer__go">
+                  <a href={withBase("/")} className="proofer__go">
                     {"Front page "}
                     <span aria-hidden="true">
                       ☞
                     </span>
                   </a>
-                  <a href="/design/" className="proofer__go">
+                  <a href={withBase("/design/")} className="proofer__go">
                     {"Proof sheet "}
                     <span aria-hidden="true">
                       ☞
@@ -559,31 +560,31 @@ export function Proofer() {
             Proof sheet, by section
           </legend>
           <div className="proofer__sections">
-            <a href="/design/#colour">
+            <a href={withBase("/design/#colour")}>
               Colour
             </a>
-            <a href="/design/#type">
+            <a href={withBase("/design/#type")}>
               Type
             </a>
-            <a href="/design/#grid">
+            <a href={withBase("/design/#grid")}>
               Grid
             </a>
-            <a href="/design/#marks">
+            <a href={withBase("/design/#marks")}>
               Marks
             </a>
-            <a href="/design/#pictures">
+            <a href={withBase("/design/#pictures")}>
               Pictures
             </a>
-            <a href="/design/#components">
+            <a href={withBase("/design/#components")}>
               Components
             </a>
-            <a href="/design/#motion">
+            <a href={withBase("/design/#motion")}>
               Motion
             </a>
-            <a href="/design/#printed">
+            <a href={withBase("/design/#printed")}>
               How it is printed
             </a>
-            <a href="/design/#decisions">
+            <a href={withBase("/design/#decisions")}>
               Decisions
             </a>
           </div>

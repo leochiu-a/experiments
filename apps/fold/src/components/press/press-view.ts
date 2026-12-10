@@ -1,3 +1,4 @@
+import { routeOf, withBase } from "@/lib/base-path";
 // Press view (bundle 8166–8524). The slug's PRESS view button steps back from the page to the press:
 // every page of the paper is on the web, one after another. Drag, wheel or arrow keys run the press;
 // tapping the page in front (or Read) goes to it.
@@ -29,7 +30,7 @@ function goTo(path: string) {
     const timer = window.setTimeout(done, 2500);
     root.addEventListener("fold:landed", done);
     const link = document.createElement("a");
-    link.href = path;
+    link.href = withBase(path);
     link.hidden = true;
     link.setAttribute("aria-hidden", "true");
     document.body.append(link);
@@ -343,7 +344,7 @@ export function runPressView(): () => void {
     if (!link) return;
     event.preventDefault();
     event.stopPropagation();
-    const path = new URL(link.href, location.href).pathname;
+    const path = routeOf(new URL(link.href, location.href).pathname);
     const index = pages.findIndex((page) => page.path === path);
     if (index >= 0) enter(index);
     else leaveFor(path);

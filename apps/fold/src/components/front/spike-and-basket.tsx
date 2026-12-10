@@ -1,5 +1,6 @@
 "use client";
 
+import { withBase } from "@/lib/base-path";
 import { useEffect, useRef, useState } from "react";
 import { Halftone } from "@/components/halftone";
 import { pose, unpose } from "@/lib/halftone/plate";
@@ -153,7 +154,7 @@ export function SpikeAndBasket({ pages }: { pages: SpikedPageLink[] }) {
           <p className="agate" data-spike-page="">
             {reading?.label}
           </p>
-          <a className="spike__hed" data-spike-link="" href={reading?.href ?? "/"} ref={linkRef}>
+          <a className="spike__hed" data-spike-link="" href={withBase(reading?.href ?? "/")} ref={linkRef}>
             {reading?.hed}
           </a>
           <p className="spike__keys">
@@ -208,7 +209,7 @@ export function SpikeAndBasket({ pages }: { pages: SpikedPageLink[] }) {
                 </button>
                 <p className="basket__hed">
                   <span className="basket__line">
-                    <a href={page.href}>{page.hed}</a>
+                    <a href={withBase(page.href)}>{page.hed}</a>
                     <span className="agate">
                       {`Page ${page.page} `}
                       <span className="manicule" aria-hidden="true">

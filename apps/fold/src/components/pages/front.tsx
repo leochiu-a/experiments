@@ -1,3 +1,4 @@
+import { withBase } from "@/lib/base-path";
 // Converted from the original page markup by scripts/html-to-jsx.mjs.
 import { Today } from "@/components/front/today";
 import { WeatherEar } from "@/components/front/weather-ear";
@@ -25,7 +26,7 @@ export function FrontPage() {
         <nav className="colour-bar colour-bar--all" aria-label="Pages">
           <ul>
             <li>
-              <a href="/" data-story="fold">
+              <a href={withBase("/")} data-story="fold">
                 <span className="patch patch--k" />
                 <span className="label">
                   Fold
@@ -33,7 +34,7 @@ export function FrontPage() {
               </a>
             </li>
             <li>
-              <a href="/web/" data-story="web">
+              <a href={withBase("/web/")} data-story="web">
                 <span className="patch patch--c" />
                 <span className="label">
                   Web
@@ -41,7 +42,7 @@ export function FrontPage() {
               </a>
             </li>
             <li>
-              <a href="/markup/" data-story="markup">
+              <a href={withBase("/markup/")} data-story="markup">
                 <span className="patch patch--m" />
                 <span className="label">
                   Markup
@@ -49,7 +50,7 @@ export function FrontPage() {
               </a>
             </li>
             <li>
-              <a href="/leading/" data-story="leading">
+              <a href={withBase("/leading/")} data-story="leading">
                 <span className="patch patch--y" />
                 <span className="label">
                   Leading
@@ -57,7 +58,7 @@ export function FrontPage() {
               </a>
             </li>
             <li>
-              <a href="/cut-and-paste/" data-story="cut-and-paste">
+              <a href={withBase("/cut-and-paste/")} data-story="cut-and-paste">
                 <span className="patch patch--cm" />
                 <span className="label">
                   Cut and paste
@@ -65,7 +66,7 @@ export function FrontPage() {
               </a>
             </li>
             <li>
-              <a href="/puzzles/" data-story="puzzles">
+              <a href={withBase("/puzzles/")} data-story="puzzles">
                 <span className="patch patch--cy" />
                 <span className="label">
                   Puzzles
@@ -73,7 +74,7 @@ export function FrontPage() {
               </a>
             </li>
             <li>
-              <a href="/colophon/" data-story="colophon">
+              <a href={withBase("/colophon/")} data-story="colophon">
                 <span className="patch patch--my" />
                 <span className="label">
                   Colophon
@@ -104,7 +105,7 @@ export function FrontPage() {
           <header className="flag">
             <WeatherEar />
             <h1 className="masthead">
-              <a href="/">
+              <a href={withBase("/")}>
                 <span className="visually-hidden">
                   The Fold
                 </span>
@@ -198,7 +199,7 @@ export function FrontPage() {
             </article>
             <div className="span-2 berliner-wide front__side">
               <article className="story quick quick--web" id="web">
-                <a className="mini mini--web slab" href="/web/" aria-hidden="true" tabIndex={-1}>
+                <a className="mini mini--web slab" href={withBase("/web/")} aria-hidden="true" tabIndex={-1}>
                   <span className="mini__word" style={{ "--w": "1.439", "--a": "0.765", "--d": "0.02", "--l": "-0.01", "--r": "1.441" }}>
                     Web
                   </span>
@@ -208,7 +209,7 @@ export function FrontPage() {
                   </span>
                 </a>
                 <h2 className="hed-2" data-fit="2">
-                  <a href="/web/">
+                  <a href={withBase("/web/")}>
                     Paper now arrives on the web
                   </a>
                 </h2>
@@ -219,7 +220,7 @@ export function FrontPage() {
                   {" William Bullock has built a press that does not take its paper by the sheet. It is fed from one continuous roll, which printers call a web, and it prints both sides as the paper passes."}
                 </p>
                 <p className="agate jump">
-                  <a href="/web/">
+                  <a href={withBase("/web/")}>
                     {"Continued on page 2 "}
                     <span className="manicule" aria-hidden="true">
                       ☞
@@ -241,7 +242,7 @@ export function FrontPage() {
                     </span>
                   </li>
                   <li>
-                    <a href="/web/">
+                    <a href={withBase("/web/")}>
                       Web
                     </a>
                     <span className="page">
@@ -249,7 +250,7 @@ export function FrontPage() {
                     </span>
                   </li>
                   <li>
-                    <a href="/markup/">
+                    <a href={withBase("/markup/")}>
                       Markup
                     </a>
                     <span className="page">
@@ -257,7 +258,7 @@ export function FrontPage() {
                     </span>
                   </li>
                   <li>
-                    <a href="/leading/">
+                    <a href={withBase("/leading/")}>
                       Leading
                     </a>
                     <span className="page">
@@ -265,7 +266,7 @@ export function FrontPage() {
                     </span>
                   </li>
                   <li>
-                    <a href="/cut-and-paste/">
+                    <a href={withBase("/cut-and-paste/")}>
                       Cut and paste
                     </a>
                     <span className="page">
@@ -297,7 +298,7 @@ export function FrontPage() {
                     </span>
                   </li>
                   <li>
-                    <a href="/puzzles/">
+                    <a href={withBase("/puzzles/")}>
                       Puzzles
                     </a>
                     <span className="page">
@@ -305,7 +306,7 @@ export function FrontPage() {
                     </span>
                   </li>
                   <li>
-                    <a href="/colophon/">
+                    <a href={withBase("/colophon/")}>
                       Colophon
                     </a>
                     <span className="page">
@@ -345,7 +346,7 @@ export function FrontPage() {
               The phrase has outlived the newsstand. Web designers use it for whatever a visitor sees before scrolling. In 2018 the usability firm Nielsen Norman Group found readers spending 57% of their viewing time above the fold. A screen has no fold. This one has been given one.
             </p>
             <p className="agate jump">
-              <a href="/web/">
+              <a href={withBase("/web/")}>
                 {"Turn to page 2 "}
                 <span className="manicule" aria-hidden="true">
                   ☞
@@ -402,7 +403,7 @@ export function FrontPage() {
                 {"\n          Pick up the pencil and mark the story.\n        "}
               </figcaption>
             </figure>
-            <a className="mini mini--markup" href="/markup/" aria-hidden="true" tabIndex={-1}>
+            <a className="mini mini--markup" href={withBase("/markup/")} aria-hidden="true" tabIndex={-1}>
               <span className="mini__word" style={{ "--w": "2.866", "--a": "0.766", "--d": "0.225", "--l": "-0.01", "--r": "2.863" }}>
                 Markup
               </span>
@@ -412,7 +413,7 @@ export function FrontPage() {
               </span>
             </a>
             <h2 className="hed-2" data-fit="2">
-              <a href="/markup/">
+              <a href={withBase("/markup/")}>
                 Editor takes blue pencil to manuscript
               </a>
             </h2>
@@ -423,7 +424,7 @@ export function FrontPage() {
               {" One straight line under a word means italic. Three mean capitals. A wavy one means bold. The University of Chicago Press has printed the marks an editor is to use, and the compositor is to obey them."}
             </p>
             <p className="agate jump">
-              <a href="/markup/">
+              <a href={withBase("/markup/")}>
                 {"Continued on page 3 "}
                 <span className="manicule" aria-hidden="true">
                   ☞
@@ -440,7 +441,7 @@ export function FrontPage() {
                 {"\n          Put a strip of lead between the lines, or take one out.\n        "}
               </figcaption>
             </figure>
-            <a className="mini mini--leading" href="/leading/" aria-hidden="true" tabIndex={-1}>
+            <a className="mini mini--leading" href={withBase("/leading/")} aria-hidden="true" tabIndex={-1}>
               <i className="leadbar">
                 <i />
               </i>
@@ -458,7 +459,7 @@ export function FrontPage() {
               </i>
             </a>
             <h2 className="hed-2" data-fit="2">
-              <a href="/leading/">
+              <a href={withBase("/leading/")}>
                 Printers put lead between the lines
               </a>
             </h2>
@@ -469,7 +470,7 @@ export function FrontPage() {
               {" A compositor who wants more room between two lines of type puts a strip of metal between them. The strip is called a lead. Type with none is said to be set solid."}
             </p>
             <p className="agate jump">
-              <a href="/leading/">
+              <a href={withBase("/leading/")}>
                 {"Continued on page 4 "}
                 <span className="manicule" aria-hidden="true">
                   ☞
@@ -486,7 +487,7 @@ export function FrontPage() {
                 {"\n          Cut words out of this paper and paste up a note.\n        "}
               </figcaption>
             </figure>
-            <a className="mini mini--cut" href="/cut-and-paste/" aria-hidden="true" tabIndex={-1}>
+            <a className="mini mini--cut" href={withBase("/cut-and-paste/")} aria-hidden="true" tabIndex={-1}>
               <span className="pieces">
                 <span className="piece piece--cut" style={{ "--w": "1.145", "--a": "0.661", "--d": "0.016", "--l": "-0.01", "--r": "1.151" }}>
                   Cut
@@ -504,7 +505,7 @@ export function FrontPage() {
               </span>
             </a>
             <h2 className="hed-2" data-fit="2">
-              <a href="/cut-and-paste/">
+              <a href={withBase("/cut-and-paste/")}>
                 Editors’ scissors reach the screen
               </a>
             </h2>
@@ -515,7 +516,7 @@ export function FrontPage() {
               {" Two researchers at Xerox have finished an editor in which text is moved in two steps, called cut and paste. The words come from publishing, where the work is done with blades and glue."}
             </p>
             <p className="agate jump">
-              <a href="/cut-and-paste/">
+              <a href={withBase("/cut-and-paste/")}>
                 {"Continued on page 5 "}
                 <span className="manicule" aria-hidden="true">
                   ☞
@@ -565,7 +566,7 @@ export function FrontPage() {
             <h2 className="label bx__bar">
               Puzzles
             </h2>
-            <a className="puzzles__go" href="/puzzles/">
+            <a className="puzzles__go" href={withBase("/puzzles/")}>
               <p className="agate puzzles__today">
                 <b>
                   Crossword, sudoku, Spot the typo.
@@ -650,7 +651,7 @@ export function FrontPage() {
               </li>
             </ul>
             <p className="agate jump">
-              <a href="/puzzles/">
+              <a href={withBase("/puzzles/")}>
                 {"Play them on the back page "}
                 <span className="manicule" aria-hidden="true">
                   ☞
@@ -791,7 +792,7 @@ export function FrontPage() {
                   How it was made.
                 </b>
                 {" The type, the pictures and the press are set out on the last page. "}
-                <a href="/colophon/">
+                <a href={withBase("/colophon/")}>
                   {"Colophon "}
                   <span className="manicule" aria-hidden="true">
                     ☞
@@ -833,7 +834,7 @@ export function FrontPage() {
                   Press run.
                 </b>
                 {" This page came off the press as you arrived. "}
-                <a href="/?intro" data-taxi-ignore="">
+                <a href={withBase("/?intro")} data-taxi-ignore="">
                   {"Run it again "}
                   <span className="manicule" aria-hidden="true">
                     ☞
@@ -845,7 +846,7 @@ export function FrontPage() {
                   Proof sheet.
                 </b>
                 {" The colours, type and marks of this paper are set out for inspection. "}
-                <a href="/design/">
+                <a href={withBase("/design/")}>
                   {"See the proof sheet "}
                   <span className="manicule" aria-hidden="true">
                     ☞
@@ -857,10 +858,10 @@ export function FrontPage() {
         </section>
         <nav className="band" aria-label="Other pages">
           <div className="span-6 turns agate">
-            <a href="/colophon/">
+            <a href={withBase("/colophon/")}>
               Last page: Colophon
             </a>
-            <a href="/web/" data-next="page 2, Web">
+            <a href={withBase("/web/")} data-next="page 2, Web">
               {"Page 2: Web "}
               <span className="manicule" aria-hidden="true">
                 ☞

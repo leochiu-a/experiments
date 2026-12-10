@@ -2,12 +2,11 @@
 // Links between pages stay plain anchors, as on the original: the roll moves the reader along the paper.
 import { Halftone } from "@/components/halftone";
 import { LeadingDesk } from "@/components/leading/leading-desk";
-import { PressRun } from "@/components/leading/press-run";
 
 export function LeadingPage() {
   return (
     <div data-taxi-view="" data-page="Page 4 Leading" data-path="/leading/" data-order="4">
-      <PressRun kind="over" />
+      <div className="pressrun" data-pressrun="over" aria-hidden="true" />
       {/* Where this page is cut from the one before it on the roll. The first page on the roll has none (global.css). */}
       <div className="cutline agate" aria-hidden="true">
         <span>

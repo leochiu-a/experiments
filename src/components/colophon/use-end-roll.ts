@@ -1,4 +1,6 @@
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, type RefObject } from "react";
+import { LAST_COPY_PATH } from "@/components/front/last-copy";
 import { motionOn } from "@/lib/proof";
 import { endRollPress, type EndRollPress, type PressCamera, type PressStage } from "./end-roll-press";
 
@@ -13,8 +15,6 @@ const SHUTTER = 0.03;
 const REST_MS = 380;
 /** The thrown copy's press fades out over this long once the spike has it. */
 const FADE_MS = 520;
-/** Where a thrown copy goes. */
-const LAST_COPY_PATH = "/the-last-copy/";
 /** Past this much folded, the copy counts as folded and the panel is up. */
 const FOLDED = 0.86;
 
@@ -174,9 +174,8 @@ function foldTheLastCopy(
   const throwItAway = async () => {
     if (throwing) return;
     if (!press || !stage || !print || !camera || folded < FOLDED) {
-      // A full load: the last copy is not a page on the roll.
-      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-      location.href = LAST_COPY_PATH;
+      // Nothing folded to hand over: just go to the basket.
+      void navigate(LAST_COPY_PATH);
       return;
     }
     throwing = true;
@@ -212,12 +211,8 @@ function foldTheLastCopy(
       },
     });
 
-    if (!(await navigate(LAST_COPY_PATH))) {
-      // A full load: the last copy is not a page on the roll.
-      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-      location.href = LAST_COPY_PATH;
-      return;
-    }
+    // Off the roll, so the router takes it there; a full load would lose the copy in hand.
+    await navigate(LAST_COPY_PATH);
     await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
     thrown.canvas.style.pointerEvents = "none";
     await thrown.canvas
@@ -284,14 +279,20 @@ export function useEndRoll(
   panel: RefObject<HTMLElement | null>,
 ): RefObject<EndRollControls | null> {
   const controls = useRef<EndRollControls | null>(null);
+  const router = useRouter();
   useEffect(() => {
     if (!section.current || !panel.current) return;
-    const endRoll = foldTheLastCopy(section.current, panel.current, endRollPress, goToPage);
+    // Pages on the roll are glided to; anywhere else (the spiked page) is a client-side visit.
+    const navigate = async (path: string) => {
+      if (!(await goToPage(path))) router.push(path);
+      return true;
+    };
+    const endRoll = foldTheLastCopy(section.current, panel.current, endRollPress, navigate);
     controls.current = endRoll;
     return () => {
       controls.current = null;
       endRoll.dispose();
     };
-  }, [section, panel]);
+  }, [section, panel, router]);
   return controls;
 }

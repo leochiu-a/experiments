@@ -6,6 +6,7 @@ import { MarkupPage } from "@/components/pages/markup";
 import { PuzzlesPage } from "@/components/pages/puzzles";
 import { WebPage } from "@/components/pages/web";
 import { OpenAt } from "@/components/shell/open-at";
+import { Press } from "@/components/press/press";
 import { PrinterMarks } from "@/components/shell/printer-marks";
 import { ShellEffects } from "@/components/shell/shell-effects";
 import { SlugAndProofer } from "@/components/shell/slug-and-proofer";
@@ -31,6 +32,7 @@ export function Paper({ at }: { at: RollPath }) {
       <SlugAndProofer at={at} />
       <ShellEffects at={at} />
       <Legs />
+      <Press />
     </>
   );
 }

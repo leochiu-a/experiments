@@ -1,9 +1,9 @@
 // Frame times on the machine's GPU (not SwiftShader): during the intro and while scrolling
-// through the flight. Usage: node scripts/perf.mjs [base=http://localhost:3124]
+// through the flight. Usage: node scripts/perf.mjs [base=http://localhost:3201/contour]
 import { createRequire } from "node:module";
 
 const { chromium } = createRequire(`${process.cwd()}/`)("playwright");
-const base = process.argv[2] ?? "http://localhost:3124";
+const base = process.argv[2] ?? "http://localhost:3201/contour";
 const browser = await chromium.launch({ channel: "chromium", args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] });
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
 await page.goto(base, { waitUntil: "load" });

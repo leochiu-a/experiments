@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, IBM_Plex_Mono, Source_Serif_4 } from "next/font/google";
 import { Nav } from "@/components/Nav";
 import { Shell } from "@/components/Shell";
+import { BASE_PATH } from "@/lib/base-path";
 import { prePaintScript } from "@/lib/pre-paint";
 import "./globals.css";
 
@@ -18,7 +19,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${display.variable} ${text.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: prePaintScript(["/"]) }} />
+        <script dangerouslySetInnerHTML={{ __html: prePaintScript([`${BASE_PATH}/`]) }} />
       </head>
       <body>
         <Nav />

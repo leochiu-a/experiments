@@ -2,16 +2,16 @@
 // no WebGL, motion switched off mid-flight (and toggled 3×), reduced motion from first paint,
 // deep link, nav glide, loops ticking and holding on hover. Prints one JSON report.
 //
-// Usage: node scripts/states.mjs [base=http://localhost:3124]
+// Usage: node scripts/states.mjs [base=http://localhost:3201/contour]
 import { createRequire } from "node:module";
 
 const { chromium } = createRequire(`${process.cwd()}/`)("playwright");
-const base = process.argv[2] ?? "http://localhost:3124";
+const base = process.argv[2] ?? "http://localhost:3201/contour";
 const GL = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"];
 const report = {};
 
 // Counts WebGL contexts the page asks for, and records errors.
-async function open(browser, options = {}, path = "/") {
+async function open(browser, options = {}, path = "") {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, ...options });
   const errors = [];
   page.on("pageerror", (error) => errors.push(String(error)));
@@ -128,12 +128,12 @@ const browser = await chromium.launch({ args: GL });
 
 // 4. Deep link and nav glide.
 {
-  const { page, errors } = await open(browser, {}, "/#trails");
+  const { page, errors } = await open(browser, {}, "#trails");
   await page.waitForTimeout(2500);
   const deep = await page.evaluate(() => ({ y: Math.round(scrollY), trailsTop: Math.round(document.querySelector("#trails").getBoundingClientRect().top), intro: document.documentElement.dataset.intro ?? null }));
-  await page.goto(base + "/", { waitUntil: "load" });
+  await page.goto(base, { waitUntil: "load" });
   await page.waitForFunction(() => !document.documentElement.hasAttribute("data-intro"), null, { timeout: 15000 });
-  await page.click('.nav-links a[href="/#conditions"]');
+  await page.click('.nav-links a[href$="#conditions"]');
   await page.waitForTimeout(4000);
   const glide = await page.evaluate(() => ({ y: Math.round(scrollY), conditionsTop: Math.round(document.querySelector("#conditions").getBoundingClientRect().top), url: location.pathname + location.hash }));
   report.navigation = { deepLink: deep, glideToConditions: glide, errors };

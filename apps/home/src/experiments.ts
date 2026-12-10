@@ -1,5 +1,5 @@
-// The experiments on the site, newest first. `path` must match a zone in src/zones.ts and the
-// app's Vite `base`; `poster` is a still of the experiment in public/posters.
+// The experiments on the site, newest first. `path` must match the app's Vite `base`; `poster` is a
+// still of the experiment in public/posters.
 export type Experiment = {
   path: string;
   title: string;

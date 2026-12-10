@@ -4,7 +4,7 @@ import viteReact from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
 export default defineConfig(({ isPreview }) => ({
-  // Served under /crumb on the experiments site (apps/home/src/zones.ts).
+  // Served under /crumb on the experiments site (apps/site mounts it at assets.basePath).
   base: "/crumb/",
   server: { port: 3203, strictPort: true },
   preview: { port: 3203, strictPort: true },

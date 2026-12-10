@@ -1,20 +1,20 @@
 # Experiments
 
-Motion and WebGL experiments in one repository, served as one site on Cloudflare Workers. Each
-experiment is its own [TanStack Start](https://tanstack.com/start) app and its own Worker, built
-and deployed on its own. The `home` Worker is the front door: it serves the index and hands each
-experiment's path to that experiment's Worker over a
-[service binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/).
+Motion and WebGL experiments in one repository, served as one site by one Cloudflare Worker,
+`experiments`. Each experiment is its own [TanStack Start](https://tanstack.com/start) app, built on
+its own; `apps/site` assembles the builds into the one Worker: every app's static assets under its
+path, and an entry that hands each path the static assets do not answer to the app that owns it.
 Live at [experiments.leochiu.com](https://experiments.leochiu.com).
 
 ![The index at experiments.leochiu.com](docs/screenshots/home.jpg)
 
-| App | Worker | Path | Port |
-|---|---|---|---|
-| `apps/home` | `experiments-home` | `/`: the list of experiments; routes each experiment's path to its Worker | 3200 |
-| `apps/contour` | `experiments-contour` | `/contour/`: trail atlas with a WebGL flight | 3201 |
-| `apps/fold` | `experiments-fold` | `/fold/`: newspaper on one continuous roll | 3202 |
-| `apps/crumb` | `experiments-crumb` | `/crumb/`: a croissant baked in one scroll | 3203 |
+| App | Path | Dev port |
+|---|---|---|
+| `apps/home` | `/`: the list of experiments | 3200 |
+| `apps/contour` | `/contour/`: trail atlas with a WebGL flight | 3201 |
+| `apps/fold` | `/fold/`: newspaper on one continuous roll | 3202 |
+| `apps/crumb` | `/crumb/`: a croissant baked in one scroll | 3203 |
+| `apps/site` | all of the above, as the one Worker | 3200 (preview) |
 
 | [Contour](https://experiments.leochiu.com/contour/) | [The Fold](https://experiments.leochiu.com/fold/) |
 |---|---|
@@ -23,37 +23,36 @@ Live at [experiments.leochiu.com](https://experiments.leochiu.com).
 Every experiment carries the same bar at the bottom of the page (`packages/site-bar`): back to
 the index, its source on GitHub, and for a clone, a link to the original site.
 
-Every page is prerendered at build time and served as a static asset. The Workers render only
+Every page is prerendered at build time and served as a static asset. The Worker renders only
 what is not prerendered (404 pages) and server routes (`/fold/api/weather`).
 
 ## Run
 
 ```bash
 npm install
-npm run dev       # all the apps in workerd; open http://localhost:3200
-npm run build     # Turborepo builds only what changed since its last build
-npm run preview   # the builds of all of them, in workerd
+npm run dev       # every app on its own port, in workerd (table above)
+npm run build     # Turborepo builds only what changed since its last build, then assembles the site
+npm run preview   # the assembled Worker in workerd; open http://localhost:3200
 ```
 
-Locally, the home Worker reaches the others through Miniflare's dev registry, so the apps it
-forwards to must be running too (`npm run dev` and `npm run preview` start all of them). One app on
-its own: `npx turbo run dev --filter=contour`, then open http://localhost:3201/contour/.
+In dev each app runs on its own, so links between them (the index to an experiment, the site bar
+back to the index) only work in `npm run preview`. One app on its own:
+`npx turbo run dev --filter=contour`, then open http://localhost:3201/contour/.
 
 ## Deploy
 
 Log in once with `npx cf auth login`. Then:
 
 ```bash
-npx turbo run deploy --filter=fold   # build (cached if unchanged) and deploy one Worker
-npm run deploy                       # all of them
+npm run deploy    # build what changed, assemble, and deploy the one Worker
 ```
 
-Deploy `contour`, `fold` and `crumb` before the first `home` deploy: home's bindings name their Workers.
-To deploy only what a branch changed: `npx turbo run deploy --filter="...[origin/main]"`.
-`npx cf deploy --prebuilt --dry-run` in an app checks its build without uploading.
+Every deploy is the whole site as one new version; Cloudflare uploads only the asset files that
+changed. `npx cf deploy --prebuilt --dry-run` in `apps/site` checks the assembled build without
+uploading.
 
-The site is served at https://experiments.leochiu.com, home's custom domain (`domains` in
-`apps/home/cloudflare.config.ts`); Cloudflare manages its DNS record and certificate.
+The site is served at https://experiments.leochiu.com, the Worker's custom domain (`domains` in
+`apps/site/assemble.ts`); Cloudflare manages its DNS record and certificate.
 
 ## Skills
 
@@ -64,12 +63,12 @@ when working in this repository.
 ## Add an experiment
 
 1. Create `apps/<name>` like `apps/contour`: Vite `base: "/<name>/"` in `vite.config.ts`, and in
-   `cloudflare.config.ts` a Worker named `experiments-<name>` with `assets: { basePath: "/<name>" }`.
+   `cloudflare.config.ts` a Worker named `experiments-<name>` (for Vite only) with `assets: { basePath: "/<name>" }`.
 2. The router and `<Link>` get the base path from Vite's `base`. Raw `<a href>`, `fetch`,
    `history.pushState` and `location.pathname` need it added or stripped: see
    `apps/fold/src/lib/base-path.ts`.
-3. In `apps/home`, add a binding to `cloudflare.config.ts`, the path to `ZONES` in
-   `src/zones.ts`, and an entry with a poster to `src/experiments.ts`.
+3. Add the app to `dependencies` in `apps/site/package.json` (that mounts it at its `basePath`),
+   and an entry with a poster to `apps/home/src/experiments.ts`.
 4. Links between experiments are plain `<a>` (a full page load), never `<Link>`.
 5. Add `@experiments/site-bar` as a dependency and render `<SiteBar>` in the root route, with
    `original` for a clone and `hideWhile` naming the attributes on `<html>` that mark an intro or a

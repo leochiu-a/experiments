@@ -1,0 +1,10 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "build": {
+      // The wrangler config for `npm run preview` sits beside the Build Output.
+      "outputs": [".cloudflare/output/**", ".cloudflare/wrangler.json"]
+    }
+  }
+}

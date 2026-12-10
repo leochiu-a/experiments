@@ -5,7 +5,7 @@ import { FontaineTransform } from "fontaine";
 import { defineConfig } from "vite";
 
 export default defineConfig(({ isPreview }) => ({
-  // Served under /contour on the experiments site (apps/home/src/zones.ts).
+  // Served under /contour on the experiments site (apps/site mounts it at assets.basePath).
   base: "/contour/",
   server: { port: 3201, strictPort: true },
   preview: { port: 3201, strictPort: true },

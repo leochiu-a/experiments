@@ -1,6 +1,6 @@
 import { defineConfig } from "cf/config";
 
-// Reached through the experiments-home Worker's FOLD service binding.
+// For Vite in dev and build. Deployed as part of the one site Worker, mounted at /fold (apps/site).
 export default defineConfig({
   worker: {
     name: "experiments-fold",
@@ -9,7 +9,5 @@ export default defineConfig({
     entrypoint: "@tanstack/react-start/server-entry",
     // Vite emits assets for base /fold/ at the root of the output; serve them under it.
     assets: { basePath: "/fold" },
-    // Only reachable through home (experiments.leochiu.com/fold/), not on its own workers.dev address.
-    workersDev: false,
   },
 });

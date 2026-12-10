@@ -1,20 +1,11 @@
-import { bindings, defineConfig } from "cf/config";
-import * as entrypoint from "./src/server.ts" with { type: "cf-worker" };
+import { defineConfig } from "cf/config";
 
-// The site's front door. Each experiment is its own Worker (apps/<name>/cloudflare.config.ts),
-// reached over a service binding; src/zones.ts maps their paths to these bindings.
+// For Vite in dev and build. Deployed as part of the one site Worker, at the root (apps/site).
 export default defineConfig({
   worker: {
     name: "experiments-home",
     compatibilityDate: "2026-12-09",
     compatibilityFlags: ["nodejs_compat"],
-    entrypoint,
-    // The site's address. Cloudflare creates the DNS record and certificate on deploy.
-    domains: ["experiments.leochiu.com"],
-    env: {
-      CONTOUR: bindings.worker({ worker: "experiments-contour" }),
-      FOLD: bindings.worker({ worker: "experiments-fold" }),
-      CRUMB: bindings.worker({ worker: "experiments-crumb" }),
-    },
+    entrypoint: "@tanstack/react-start/server-entry",
   },
 });

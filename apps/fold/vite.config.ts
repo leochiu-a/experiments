@@ -6,7 +6,7 @@ import { defineConfig } from "vite";
 import { ROLL } from "./src/lib/pages.ts";
 
 export default defineConfig(({ isPreview }) => ({
-  // Served under /fold on the experiments site (apps/home/src/zones.ts).
+  // Served under /fold on the experiments site (apps/site mounts it at assets.basePath).
   base: "/fold/",
   server: { port: 3202, strictPort: true },
   preview: { port: 3202, strictPort: true },

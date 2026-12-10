@@ -1,6 +1,6 @@
 import { defineConfig } from "cf/config";
 
-// Reached through the experiments-home Worker's CRUMB service binding.
+// For Vite in dev and build. Deployed as part of the one site Worker, mounted at /crumb (apps/site).
 export default defineConfig({
   worker: {
     name: "experiments-crumb",
@@ -9,7 +9,5 @@ export default defineConfig({
     entrypoint: "@tanstack/react-start/server-entry",
     // Vite emits assets for base /crumb/ at the root of the output; serve them under it.
     assets: { basePath: "/crumb" },
-    // Only reachable through home (experiments.leochiu.com/crumb/), not on its own workers.dev address.
-    workersDev: false,
   },
 });

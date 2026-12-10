@@ -23,7 +23,7 @@ export default defineConfig(({ isPreview }) => ({
       // the build's prerender starts one too, and a taken port there fails the build.
       inspectorPort: isPreview ? false : 9300,
     }),
-    // Only this app's own routes: the experiments' links point at other Workers.
+    // Only this app's own routes: the experiments' links point at other apps.
     tanstackStart({ prerender: { enabled: true, crawlLinks: false } }),
     viteReact(),
   ],

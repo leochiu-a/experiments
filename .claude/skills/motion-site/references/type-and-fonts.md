@@ -1,0 +1,46 @@
+# Type and fonts
+
+## Licensed fonts on a reference site
+
+Never download or ship a reference site's licensed font files (check the `@font-face` comments for
+licence notices). Ask the user; the default is free near-matches. Keep free fonts the site already uses.
+
+## Picking a substitute
+
+1. Identify the role (masthead, headline, text, small caps/agate) and the original's character
+   (contrast, width, x-height, terminals).
+2. Render 6–12 candidates on the real page at the real size and compare screenshots side by side
+   with the original (`scripts/compare-shots.mjs`). Look first, then measure.
+3. Measure width against the original with `scripts/font-width.mjs`: width decides line breaks,
+   and line breaks decide every section height below. Measure with the real strings each role
+   sets (`--text="The Fold"` for a masthead, nav labels for the agate face): per-glyph widths differ,
+   so a pangram can be off by 5% for a short display word. Re-measure after each change; the
+   suggested factor is relative to the build's current setting.
+4. Correct width, not just look:
+   - Variable font with a `wdth` axis: `font-stretch: 92%` on `html` (only fonts declaring a
+     stretch range react; the others ignore it). Load the axis (next/font: `axes: ["wdth"]`).
+   - Otherwise scale the face: `size-adjust: 81%` in its `@font-face`. With next/font use
+     `next/font/local` and `declarations: [{ prop: "size-adjust", value: "81%" }]`, loading the file
+     from an npm package such as `@fontsource/<family>` (OFL fonts) — Google-hosted next/font has
+     no `size-adjust` option.
+5. Re-run the section-height comparison at 1440 and 390. Target: within a few px at desktop; at
+   phone width any remaining gap should come from wrapping, not overflow.
+
+## Fitting headlines
+
+Headlines that must fill a column exactly (`data-fit`): measure at a reference size, scale
+`font-size` by `columnWidth / measuredWidth`, re-run after `document.fonts.ready` and on resize.
+A substitute font changes how many lines a fitted headline takes; check fitted headlines visually.
+
+## Text that animates
+
+- Splitting text into letters/words for animation: keep the original text node for screen readers
+  (`aria-label` on the wrapper, split spans `aria-hidden`), or animate CSS properties on whole words.
+- Reserve the final width before animating (measure the end state, set `width`/`letter-spacing`)
+  so lines don't reflow mid-animation.
+- First client render must equal the server's still markup; go live after mount.
+
+## Dates and other client-only values
+
+Server renders a stable placeholder; the client replaces it after mount (no hydration mismatch).
+Never compute "today" during render.

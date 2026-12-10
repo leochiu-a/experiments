@@ -9,7 +9,9 @@ next-env.d.ts
 .env*
 .vercel
 npm-debug.log*
-/.claude/
+# Local Claude Code settings; the project's skills are shared.
+/.claude/*
+!/.claude/skills/
 
 # Cloudflare / Vite
 dist

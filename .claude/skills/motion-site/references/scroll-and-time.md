@@ -1,0 +1,97 @@
+# Scroll and time
+
+Contents: smooth scroll · scroll → value · easing toward a target · pinned ("held") sections ·
+press-run gaps · loops · timelines and intros · navigation glides · viewport units · CSS-first options
+
+## Smooth scroll (Lenis)
+
+- `new Lenis({ autoRaf: true, anchors: true, lerp: 0.14 })`, created only while motion is on,
+  destroyed when it goes off (`assets/starters/smooth-scroll.ts`). Versions 1.3.x: options include
+  `lerp`, `duration`, `smoothWheel`, `syncTouch`, `prevent(node)`, `autoRaf`, `anchors`.
+- Scrollable panels inside the page: `data-lenis-prevent` on the panel.
+- Programmatic moves go through Lenis (`scrollTo(y, { immediate, force, duration, easing, onComplete })`),
+  otherwise Lenis animates back to its own target. Call `lenis.resize()` before scrolling after
+  layout changes (fonts, removed spacers).
+- Read positions with `getBoundingClientRect()` inside rAF; never cache layout across frames.
+
+## Scroll → a value in 0..1
+
+```ts
+// 0 when the element's top enters at the bottom; 1 when its bottom leaves at the top.
+const p = clamp01((innerHeight - box.top) / (innerHeight + box.height));
+// Use a sub-range so the motion happens while the element is comfortably on screen:
+const s = clamp01((p - 0.12) / 0.7);
+```
+
+Other common anchors: "top passes 78% of the viewport" (`box.top < innerHeight * 0.78`) to trigger a
+one-shot; "share of the section read" `clamp01(-top / (height - innerHeight))` for progress bars.
+
+## Easing toward the target (not jumping to it)
+
+Every frame: `current += (target - current) * 0.2…0.25`. This smooths wheel steps and Lenis lag
+alike, and naturally stops: when `|target - current| < ε`, stop requesting frames. Pair with a
+frame budget: if applying a pose took > 9 ms, skip every other frame. All of this is in
+`assets/starters/scroll-drive.ts` (`drive(element, { target, apply })`).
+
+Shape progress with `smoothstep` / `smootherstep` (in the same file), never linear, unless the
+motion must track the finger exactly.
+
+## Pinned ("held") sections
+
+A section that stays on screen while the scroll moves through a tall gap:
+
+- Keep a spacer of the section's height in the flow, make the section `position: fixed` (class
+  `held`) while within ~2.5 viewports, and translate it by the scroll delta. Measure the spacer on
+  resize and font load. Motion off → remove `held`, transform and spacer extras.
+- `position: sticky` is enough when nothing needs to move outside the section's box; prefer it.
+
+## Gaps that the scene fills ("press runs")
+
+A tall empty block between sections (`height: 300lvh`) whose scroll progress drives a WebGL
+camera. Rules:
+
+- The gap exists only with motion on. When motion turns off, hide it and shift `scrollY` by the
+  removed height **if the gap was above the reader**, so they keep their line.
+- While the gap is on screen, the section reported as "being read" is the one before it.
+- Reduced motion from the start: never render the gap.
+
+## Loops
+
+Many small looping animations on one page share **one** clock (`assets/starters/shared-clock.ts`):
+ticks only while at least one loop is on screen and the tab is visible; fixed frame rate (12.6 fps
+gives a printed, stop-motion feel; use full rate for fluid motion). Hovering holds a loop still.
+Pause the clock during page changes (`html[data-turning]`).
+
+## Timelines and intros
+
+- Write intros as a timeline of named phases with absolute times
+  (`{ at: 0, cover }, { at: 700, mark }, { at: 2400, run }, { at: 6800, lift }`), driven by one rAF
+  loop reading `performance.now() - start`. Easy to tune and to skip.
+- Skippable: any wheel/touch/key ends it at the final state.
+- Safety net: the pre-paint script removes the cover after a fixed timeout even if JS never loads.
+- While it runs, set `data-intro` on `<html>` so other modules (nav progress text) stand aside; when it
+  ends, dispatch the "section changed" event so they refresh.
+- `?intro` in the URL replays it for review.
+
+## Navigation glides
+
+Links between sections on one continuous page: intercept clicks on same-origin `a[href]` (skip
+`target`, `download`, modified clicks, query-only links, hash-only same-section links), glide 1.1 s
+with easeInOutQuad, `history.pushState` at start, set `data-turning` during, dispatch `site:landed`
+on arrival. Back/forward (`popstate`) glides too. A long glide across a scene gap may take longer
+(≈ 5 s per 4 viewports) so the scene is seen, not skipped.
+
+## Viewport units
+
+- Use `lvh` for scene-driven heights (does not change as mobile toolbars show/hide; `vh` does and
+  makes scroll-mapped animations jump). `dvh` only for things that must fit the visible area now.
+- In JS, measure 100lvh with a fixed probe element; `innerHeight` is the small viewport on mobile.
+
+## CSS-first options
+
+Before writing JS, check whether CSS does it:
+
+- Scroll-linked: `animation-timeline: view()` / `scroll()` with `animation-range`. Feature-detect
+  (`CSS.supports("animation-timeline: view()")`) and fall back to the JS driver.
+- Entrance one-shots: an `IntersectionObserver` that toggles a class; the transition lives in CSS.
+- Web Animations API (`element.animate(...)`) for imperative one-shots that need `finished` promises.

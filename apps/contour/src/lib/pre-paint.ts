@@ -5,7 +5,7 @@ export const REDUCED = "(prefers-reduced-motion: reduce)";
 export const STORAGE_KEY = "contour-state";
 
 /**
- * Inline in <head> (the root route's head `scripts`, with <html suppressHydrationWarning>). It applies saved state before the first paint so nothing
+ * Inline in <head> (the root route's <ScriptOnce>, with <html suppressHydrationWarning>). It applies saved state before the first paint so nothing
  * flashes, and decides whether the intro runs. `introPaths` lists the routes that have an intro:
  * a 404 or any route without the component that clears the intro attributes must not get them,
  * or its screen stays covered.

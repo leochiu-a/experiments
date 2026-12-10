@@ -1,4 +1,5 @@
-import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
+import { SiteBar } from "@experiments/site-bar";
+import { createRootRoute, HeadContent, Outlet, ScriptOnce, Scripts } from "@tanstack/react-router";
 import "@fontsource-variable/newsreader/opsz.css";
 import "@fontsource-variable/newsreader/opsz-italic.css";
 import "@fontsource/instrument-serif/400.css";
@@ -57,7 +58,6 @@ export const Route = createRootRoute({
       { name: "robots", content: "noindex, nofollow" },
     ],
     links: [{ rel: "icon", href: withBase("/favicon.svg"), type: "image/svg+xml" }],
-    scripts: [{ children: proofSettings }],
   }),
   component: RootDocument,
   notFoundComponent: Spiked,
@@ -67,10 +67,20 @@ function RootDocument() {
   return (
     <html lang="en-GB" suppressHydrationWarning>
       <head>
+        {/* Once, before the first paint. Not a head `scripts` entry: those run again on client navigation. */}
+        <ScriptOnce>{proofSettings}</ScriptOnce>
         <HeadContent />
       </head>
       <body>
         <Outlet />
+        <SiteBar
+          name="The Fold"
+          source="apps/fold"
+          original={{ name: "thefold.news", url: "https://thefold.news" }}
+          // Above the slug, and out of the way while the press runs or a full-page view is open.
+          bottom="calc(var(--slug-height) + 12px)"
+          hideWhile="[data-press], [data-run], [data-pressview], [data-stone], [data-endroll-folded], [data-contents-open]"
+        />
         <Scripts />
       </body>
     </html>

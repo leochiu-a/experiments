@@ -1,4 +1,5 @@
-import { createRootRoute, HeadContent, Link, Outlet, Scripts } from "@tanstack/react-router";
+import { SiteBar } from "@experiments/site-bar";
+import { createRootRoute, HeadContent, Link, Outlet, ScriptOnce, Scripts } from "@tanstack/react-router";
 import "@fontsource-variable/fraunces/full.css";
 import "@fontsource-variable/fraunces/full-italic.css";
 import "@fontsource-variable/source-serif-4/opsz.css";
@@ -19,7 +20,6 @@ export const Route = createRootRoute({
       { name: "description", content: "A trail atlas of the Varden Range: maps, the Ridge Route in relief, trail profiles and conditions." },
     ],
     links: [{ rel: "icon", href: `${BASE_PATH}/favicon.ico` }],
-    scripts: [{ children: prePaintScript([`${BASE_PATH}/`]) }],
   }),
   component: RootDocument,
   notFoundComponent: NotFound,
@@ -29,11 +29,14 @@ function RootDocument() {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Once, before the first paint. Not a head `scripts` entry: those run again on client navigation. */}
+        <ScriptOnce>{prePaintScript([`${BASE_PATH}/`])}</ScriptOnce>
         <HeadContent />
       </head>
       <body>
         <Nav />
         <Outlet />
+        <SiteBar name="Contour" source="apps/contour" hideWhile="[data-intro]" />
         <Scripts />
       </body>
     </html>

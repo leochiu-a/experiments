@@ -12,6 +12,9 @@ experiment's path to that experiment's Worker over a
 | `apps/contour` | `experiments-contour` | `/contour/`: trail atlas with a WebGL flight | 3201 |
 | `apps/fold` | `experiments-fold` | `/fold/`: newspaper on one continuous roll | 3202 |
 
+Every experiment carries the same bar at the bottom of the page (`packages/site-bar`): back to
+the index, its source on GitHub, and for a clone, a link to the original site.
+
 Every page is prerendered at build time and served as a static asset. The Workers render only
 what is not prerendered (404 pages) and server routes (`/fold/api/weather`).
 
@@ -60,3 +63,6 @@ when working in this repository.
 3. In `apps/home`, add a binding to `cloudflare.config.ts`, the path to `ZONES` in
    `src/zones.ts`, and an entry with a poster to `src/experiments.ts`.
 4. Links between experiments are plain `<a>` (a full page load), never `<Link>`.
+5. Add `@experiments/site-bar` as a dependency and render `<SiteBar>` in the root route, with
+   `original` for a clone and `hideWhile` naming the attributes on `<html>` that mark an intro or a
+   full-screen view.

@@ -1,5 +1,6 @@
 // Converted from the original page markup by scripts/html-to-jsx.mjs.
 import { Halftone } from "@/components/halftone";
+import { CutDesk } from "@/components/cut/cut-desk";
 
 export function CutAndPastePage() {
   return (
@@ -225,7 +226,7 @@ export function CutAndPastePage() {
         </section>
         <section className="band">
           <div className="span-6">
-            <section className="cut desk" data-cut="" aria-labelledby="cut-title">
+            <CutDesk>
               <header className="markup__head">
                 <h2 className="label" id="cut-title">
                   The desk · Take the scissors
@@ -237,82 +238,7 @@ export function CutAndPastePage() {
                   Draw the scissors along a line to cut its words out, or tap one word. They are pasted on the note in the order you cut. Tap a word on the note, or its hole, to put it back. Then send the note.
                 </p>
               </header>
-              <div className="cut__sheet" data-cut-sheet="" tabIndex={0} role="group" aria-label="Clippings from this paper. Each word can be cut out" aria-describedby="cut-keys">
-                <div className="cut__clipping">
-                  <p className="label">
-                    Headlines
-                  </p>
-                  <p className="cut__line hed-3" data-cut-line="hed-3">
-                    Best stories move to the top half
-                  </p>
-                  <p className="cut__line hed-3" data-cut-line="hed-3">
-                    Paper now arrives on the web
-                  </p>
-                  <p className="cut__line hed-3" data-cut-line="hed-3">
-                    Editor takes blue pencil to manuscript
-                  </p>
-                  <p className="cut__line hed-3" data-cut-line="hed-3">
-                    Printers put lead between the lines
-                  </p>
-                  <p className="cut__line hed-3" data-cut-line="hed-3">
-                    Editors’ scissors reach the screen
-                  </p>
-                  <p className="cut__line hed-3" data-cut-line="hed-3">
-                    Capitals move upstairs
-                  </p>
-                  <p className="cut__line hed-3" data-cut-line="hed-3">
-                    One letter, two readers
-                  </p>
-                  <p className="cut__line hed-3" data-cut-line="hed-3">
-                    Printers coin new word, everyone repeats it
-                  </p>
-                </div>
-                <div className="cut__clipping">
-                  <p className="label">
-                    From page 5
-                  </p>
-                  <p className="cut__line cut__text" data-cut-line="cut__text">
-                    Two researchers at Xerox have finished an editor in which text is moved in two steps, called cut and paste. The words come from publishing, where the work is done with blades and glue.
-                  </p>
-                </div>
-                <div className="cut__clipping">
-                  <p className="label">
-                    Under the masthead
-                  </p>
-                  <p className="cut__line agate" data-cut-line="agate">
-                    Every story true. None of it new.
-                  </p>
-                </div>
-              </div>
-              <p className="agate visually-hidden" id="cut-keys">
-                With a keyboard: the left and right arrows move the scissors from word to word. Enter cuts the word out, or puts it back.
-              </p>
-              <div className="cut__board" data-cut-board="">
-                <div className="cut__bar">
-                  <p className="label">
-                    The note
-                  </p>
-                  <button type="button" className="markup__tool markup__tool--reset cut__button" data-cut-reset="">
-                    Start again
-                  </button>
-                  <button type="button" className="markup__tool cut__button cut__button--send" data-cut-send="">
-                    Send the note
-                  </button>
-                </div>
-                <div className="cut__note" data-cut-note="" role="group" aria-label="The note. Each word can be put back" />
-                <p className="agate cut__said" data-cut-said="" aria-live="polite">
-                  Nothing is cut yet.
-                </p>
-              </div>
-              <div className="markup__source">
-                <p className="label">
-                  What the keys would be
-                </p>
-                <pre>
-                  <code data-cut-source="" />
-                </pre>
-              </div>
-            </section>
+            </CutDesk>
           </div>
         </section>
         <hr className="rule-cutoff" />

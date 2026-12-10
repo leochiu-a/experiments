@@ -1,4 +1,3 @@
-"use client";
 // Lenis smooth scroll, alive only while motion is on, plus the two moves every motion site needs:
 // jump (instant, e.g. restoring a position) and glide (eased, e.g. a link to another section).
 // Verified against lenis 1.3.x types: options lerp, autoRaf, anchors, prevent; scrollTo(target,

@@ -1,4 +1,3 @@
-"use client";
 import { useEffect, useRef } from "react";
 import { buildMap, drawMap, readPalette, type MapModel, type MapState } from "@/lib/map-draw";
 import { motionOn, useMotion } from "@/lib/motion-store";

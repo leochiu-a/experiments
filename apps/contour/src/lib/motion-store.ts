@@ -1,4 +1,3 @@
-"use client";
 // One source of truth for "is motion on", readable outside React (by imperative scene code) and
 // inside it (by components that must tear their effects down when motion goes off).
 //

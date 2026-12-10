@@ -2,7 +2,7 @@
 // intro at 0.9 / 2.0 / 3.6 s after it starts, the flight at p = 0, 0.2, 0.45, 0.75, 1, and the
 // DOM ↔ WebGL handoff measured as a pixel diff at both ends, plus a paper-colour check.
 //
-// Usage: node scripts/motion-shots.mjs [base=http://localhost:3201/contour] [outDir=qa/motion] [--no-webgl]
+// Usage: node scripts/motion-shots.mjs [base=http://localhost:3201/contour/] [outDir=qa/motion] [--no-webgl]
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
@@ -10,7 +10,7 @@ import { createRequire } from "node:module";
 const { chromium } = createRequire(`${process.cwd()}/`)("playwright");
 const args = process.argv.slice(2);
 const webgl = !args.includes("--no-webgl");
-const [base = "http://localhost:3201/contour", outDir = "qa/motion"] = args.filter((arg) => !arg.startsWith("--"));
+const [base = "http://localhost:3201/contour/", outDir = "qa/motion"] = args.filter((arg) => !arg.startsWith("--"));
 fs.mkdirSync(outDir, { recursive: true });
 const browser = await chromium.launch({ args: webgl ? ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] : ["--disable-webgl", "--disable-3d-apis"] });
 const report = { webgl };

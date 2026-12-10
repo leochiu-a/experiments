@@ -1,12 +1,11 @@
-// Server-safe half of the motion store: the keys and the inline <head> script. Kept out of
-// motion-store.ts because that module is "use client", and a server layout cannot call its exports.
+// The motion store's keys and its inline <head> script, kept apart from motion-store.ts so the
+// root route's head can import them without the store's browser code.
 export const STATE_EVENT = "contour:state";
 export const REDUCED = "(prefers-reduced-motion: reduce)";
 export const STORAGE_KEY = "contour-state";
 
 /**
- * Inline in <head> (root layout: <script dangerouslySetInnerHTML={{ __html: PRE_PAINT_SCRIPT }} />,
- * and <html suppressHydrationWarning>). It applies saved state before the first paint so nothing
+ * Inline in <head> (the root route's head `scripts`, with <html suppressHydrationWarning>). It applies saved state before the first paint so nothing
  * flashes, and decides whether the intro runs. `introPaths` lists the routes that have an intro:
  * a 404 or any route without the component that clears the intro attributes must not get them,
  * or its screen stays covered.

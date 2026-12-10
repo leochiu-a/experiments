@@ -11,12 +11,12 @@ const LINKS = [
 export function Nav() {
   return (
     <header className="nav">
-      <a className="nav-mark" href={`${BASE_PATH}#cover`}>
+      <a className="nav-mark" href={`${BASE_PATH}/#cover`}>
         Contour
       </a>
       <nav className="nav-links" aria-label="Sections">
         {LINKS.map(([href, label]) => (
-          <a key={href} href={`${BASE_PATH}${href}`}>
+          <a key={href} href={`${BASE_PATH}/${href}`}>
             {label}
           </a>
         ))}

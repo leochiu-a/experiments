@@ -1,4 +1,3 @@
-"use client";
 import { keepLine } from "@/lib/keep-line";
 import { setMotion, useMotion } from "@/lib/motion-store";
 

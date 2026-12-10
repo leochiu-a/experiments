@@ -2,11 +2,11 @@
 // no WebGL, motion switched off mid-flight (and toggled 3×), reduced motion from first paint,
 // deep link, nav glide, loops ticking and holding on hover. Prints one JSON report.
 //
-// Usage: node scripts/states.mjs [base=http://localhost:3201/contour]
+// Usage: node scripts/states.mjs [base=http://localhost:3201/contour/]
 import { createRequire } from "node:module";
 
 const { chromium } = createRequire(`${process.cwd()}/`)("playwright");
-const base = process.argv[2] ?? "http://localhost:3201/contour";
+const base = process.argv[2] ?? "http://localhost:3201/contour/";
 const GL = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"];
 const report = {};
 

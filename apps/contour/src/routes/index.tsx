@@ -3,6 +3,9 @@ import { CoverMap } from "@/components/CoverMap";
 import { Profile } from "@/components/Profile";
 import { RidgeScene } from "@/components/RidgeScene";
 import { km, metres, PEAKS, RIDGE_ROUTE, TRAILS, elevation } from "@/lib/terrain";
+import { createFileRoute } from "@tanstack/react-router";
+
+export const Route = createFileRoute("/")({ component: Home });
 
 const MASTHEAD = "Contour";
 
@@ -18,7 +21,7 @@ const CONDITIONS = [
   { kind: "cloud", title: "Cloud shadow", text: "Cumulus builds over Kessel Horn by noon; its shadow is a fair clock." },
 ] as const;
 
-export default function Home() {
+function Home() {
   const top = RIDGE_ROUTE.heights[0];
   const summit = RIDGE_ROUTE.heights[RIDGE_ROUTE.heights.length - 1];
   const summary = `${km(RIDGE_ROUTE.length)} · ${metres(top)} → ${metres(summit)}`;

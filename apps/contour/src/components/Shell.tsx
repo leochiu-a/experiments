@@ -1,4 +1,3 @@
-"use client";
 import { useEffect } from "react";
 import { motionOn, useMotion } from "@/lib/motion-store";
 import { useSmoothScroll } from "@/lib/smooth-scroll";

@@ -1,4 +1,3 @@
-"use client";
 import { useEffect, useRef, useState } from "react";
 import { createFlight, hudAt } from "@/lib/flight";
 import { keepLine } from "@/lib/keep-line";

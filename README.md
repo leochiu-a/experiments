@@ -14,6 +14,7 @@ Live at [experiments.leochiu.com](https://experiments.leochiu.com).
 | `apps/home` | `experiments-home` | `/`: the list of experiments; routes each experiment's path to its Worker | 3200 |
 | `apps/contour` | `experiments-contour` | `/contour/`: trail atlas with a WebGL flight | 3201 |
 | `apps/fold` | `experiments-fold` | `/fold/`: newspaper on one continuous roll | 3202 |
+| `apps/crumb` | `experiments-crumb` | `/crumb/`: a croissant baked in one scroll | 3203 |
 
 | [Contour](https://experiments.leochiu.com/contour/) | [The Fold](https://experiments.leochiu.com/fold/) |
 |---|---|
@@ -29,13 +30,13 @@ what is not prerendered (404 pages) and server routes (`/fold/api/weather`).
 
 ```bash
 npm install
-npm run dev       # all three apps in workerd; open http://localhost:3200
+npm run dev       # all the apps in workerd; open http://localhost:3200
 npm run build     # Turborepo builds only what changed since its last build
-npm run preview   # the builds of all three, in workerd
+npm run preview   # the builds of all of them, in workerd
 ```
 
 Locally, the home Worker reaches the others through Miniflare's dev registry, so the apps it
-forwards to must be running too (`npm run dev` and `npm run preview` start all three). One app on
+forwards to must be running too (`npm run dev` and `npm run preview` start all of them). One app on
 its own: `npx turbo run dev --filter=contour`, then open http://localhost:3201/contour/.
 
 ## Deploy
@@ -47,7 +48,7 @@ npx turbo run deploy --filter=fold   # build (cached if unchanged) and deploy on
 npm run deploy                       # all of them
 ```
 
-Deploy `contour` and `fold` before the first `home` deploy: home's bindings name their Workers.
+Deploy `contour`, `fold` and `crumb` before the first `home` deploy: home's bindings name their Workers.
 To deploy only what a branch changed: `npx turbo run deploy --filter="...[origin/main]"`.
 `npx cf deploy --prebuilt --dry-run` in an app checks its build without uploading.
 

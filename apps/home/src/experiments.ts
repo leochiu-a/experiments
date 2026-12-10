@@ -10,6 +10,13 @@ export type Experiment = {
 
 export const EXPERIMENTS: Experiment[] = [
   {
+    path: "/crumb/",
+    title: "Maison Crumb",
+    summary: "A croissant from cracked egg to plate in one scroll: AI video cut into frames and scrubbed on a canvas.",
+    tools: "Canvas 2D image sequence · GSAP ScrollTrigger · Lenis",
+    poster: "/posters/crumb.jpg",
+  },
+  {
     path: "/contour/",
     title: "Contour",
     summary: "A trail atlas of an invented range. The map lifts into relief and the camera walks the Ridge Route as you scroll.",

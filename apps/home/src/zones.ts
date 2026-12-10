@@ -1,5 +1,5 @@
 // The experiments' paths and the service bindings (wrangler.jsonc) that serve them.
-const ZONES = { "/contour": "CONTOUR", "/fold": "FOLD" } as const;
+const ZONES = { "/contour": "CONTOUR", "/fold": "FOLD", "/crumb": "CRUMB" } as const;
 
 export type ZoneBinding = (typeof ZONES)[keyof typeof ZONES];
 

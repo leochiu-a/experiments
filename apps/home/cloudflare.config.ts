@@ -14,6 +14,7 @@ export default defineConfig({
     env: {
       CONTOUR: bindings.worker({ worker: "experiments-contour" }),
       FOLD: bindings.worker({ worker: "experiments-fold" }),
+      CRUMB: bindings.worker({ worker: "experiments-crumb" }),
     },
   },
 });

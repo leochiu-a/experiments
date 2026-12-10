@@ -1,0 +1,100 @@
+:root {
+  --paper: #f3f1ec;
+  --ink: #1b1d1f;
+  --ink-soft: #5d6266;
+  --rule: #d6d2c8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-text), Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+.home {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(32px, 6vw, 88px) clamp(20px, 4vw, 48px);
+}
+
+.home-head {
+  max-width: 40rem;
+  margin-bottom: clamp(32px, 5vw, 64px);
+}
+
+.home-head h1 {
+  margin: 0 0 12px;
+  font-size: clamp(40px, 6vw, 72px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.home-head p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+.home-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr));
+  gap: clamp(24px, 3vw, 40px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: grid;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.card-poster {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  margin-bottom: 8px;
+  border: 1px solid var(--rule);
+  transition: border-color 200ms ease;
+}
+
+.card:hover .card-poster,
+.card:focus-visible .card-poster {
+  border-color: var(--ink);
+}
+
+.card-title {
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.card-summary {
+  color: var(--ink-soft);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.card-tools {
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}

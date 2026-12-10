@@ -1,0 +1,26 @@
+// The experiments on the site, newest first. `path` must match a zone in src/proxy.ts and the
+// app's `basePath`; `poster` is a still of the experiment in public/posters.
+export type Experiment = {
+  path: string;
+  title: string;
+  summary: string;
+  tools: string;
+  poster: string;
+};
+
+export const EXPERIMENTS: Experiment[] = [
+  {
+    path: "/contour",
+    title: "Contour",
+    summary: "A trail atlas of an invented range. The map lifts into relief and the camera walks the Ridge Route as you scroll.",
+    tools: "Canvas 2D · WebGL2 · Lenis",
+    poster: "/posters/contour.jpg",
+  },
+  {
+    path: "/fold/",
+    title: "The Fold",
+    summary: "A newspaper about the words the web took from print, set on one continuous roll with a working press.",
+    tools: "WebGL2 halftone · Canvas 2D · Lenis",
+    poster: "/posters/fold.jpg",
+  },
+];

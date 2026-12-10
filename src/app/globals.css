@@ -1,5 +1,3 @@
-/* Tailwind without its preflight: the paper's own stylesheet (fold.css) sets the base. */
-@import "tailwindcss/theme.css" layer(theme);
-@import "tailwindcss/utilities.css" layer(utilities);
-
+/* The paper is styled by its own stylesheet, as served by the original. No Tailwind utilities:
+   generated ones collide with the paper's class names (`.contents`, `.hidden`, `.grid`, ...). */
 @import "./fold.css";

@@ -9,6 +9,7 @@ import { OpenAt } from "@/components/shell/open-at";
 import { PrinterMarks } from "@/components/shell/printer-marks";
 import { ShellEffects } from "@/components/shell/shell-effects";
 import { SlugAndProofer } from "@/components/shell/slug-and-proofer";
+import { Legs } from "@/components/web/legs";
 import type { RollPath } from "@/lib/pages";
 
 // The whole paper, every page on one roll. Each route renders the same roll; `at` is the page the
@@ -29,6 +30,7 @@ export function Paper({ at }: { at: RollPath }) {
       <OpenAt />
       <SlugAndProofer at={at} />
       <ShellEffects at={at} />
+      <Legs />
     </>
   );
 }

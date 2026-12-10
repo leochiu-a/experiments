@@ -1,7 +1,7 @@
 # Integration checklist (lead)
 
-Branches merged into main: leading, cut-and-paste, colophon, puzzles.
-Still building: shell, press, halftone, front, web, markup, stone.
+Branches merged into main: leading, cut-and-paste, colophon, puzzles, web.
+Still building: shell, press, halftone, front, markup, stone.
 
 ## To wire at merge
 - [ ] **Press:** mount `<Press />` (src/components/press/press.tsx) in `paper.tsx`.
@@ -9,7 +9,8 @@ Still building: shell, press, halftone, front, web, markup, stone.
 - [ ] **End roll:** fill `src/components/colophon/end-roll-press.ts` (`endRollPress`) from press exports (`createStage(height)` = `B(false,h)`, `printViews` = `E(...).canvas`, `viewProjection` = `I`) and front's `handToSpike` (`di`).
 - [ ] **`/the-last-copy/`:** front builds `SpikedPage` + `src/app/not-found.tsx`; add the explicit route `src/app/the-last-copy/page.tsx` rendering the spiked page (original returns 404 status for it).
 - [ ] **Stone:** `openStone(game, desk, onClose)` replaces the stub; the stone builder updates `grid-puzzle.tsx` itself (it merges main first).
-- [ ] **Legs:** web builder's `src/components/web/legs.tsx`, mounted once in Paper (see the web report).
+- [ ] **Legs:** mount `<Legs />` (`@/components/web/legs`) once in Paper, e.g. after `<SlugAndProofer />` (acts only on the Leading view, as the original).
+- [ ] **fold:slip:** confirm press's Gi dispatches `fold:slip` on <html> (reels listen).
 - [ ] **Halftone:** scroll-driven `open` pose for markup/leading/cut scenes (`vn`), inside halftone itself.
 - [ ] **Dev server in worktrees:** Turbopack needs a real node_modules (APFS clone) or `--webpack`.
 

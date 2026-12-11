@@ -1,0 +1,48 @@
+name: Deploy
+
+# Every push to main deploys the site Worker, but only when the push changed something the site is
+# built from: one of the apps, a package they use, or their dependencies. Docs and screenshots don't.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# One deploy at a time; a later push waits for the one before it rather than cancelling it.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # --affected compares against the commit before this push, so it needs the history.
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      # A push compares against the commit before it, so every commit in the push counts. A manual
+      # run has no such commit: it deploys whatever main is now.
+      - name: Deploy if the site is affected
+        run: |
+          if [ "$EVENT" = "push" ]; then
+            export TURBO_SCM_BASE="$BEFORE"
+            AFFECTED=--affected
+          fi
+          npx turbo run deploy $AFFECTED -- --message "$GITHUB_SHA"
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          TURBO_SCM_HEAD: ${{ github.sha }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

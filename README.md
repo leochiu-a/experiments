@@ -41,7 +41,14 @@ back to the index) only work in `npm run preview`. One app on its own:
 
 ## Deploy
 
-Log in once with `npx cf auth login`. Then:
+A push to `main` deploys on its own (`.github/workflows/deploy.yml`), but only when the push changed
+something the site is built from: an app, a package they use, their dependencies or `turbo.json`.
+A push of docs, screenshots or this README deploys nothing. Turborepo decides
+(`turbo run deploy --affected`, against the commit before the push). The workflow needs two
+repository secrets: `CLOUDFLARE_API_TOKEN` (an API token from the "Edit Cloudflare Workers"
+template) and `CLOUDFLARE_ACCOUNT_ID`. Run it by hand from the Actions tab to deploy `main` as it is.
+
+To deploy from your machine, log in once with `npx cf auth login`. Then:
 
 ```bash
 npm run deploy    # build what changed, assemble, and deploy the one Worker

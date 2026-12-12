@@ -10,11 +10,11 @@
     "lint": "tsc --noEmit"
   },
   "dependencies": {
-    "contour": "*",
-    "crumb": "*",
-    "fold": "*",
-    "home": "*",
-    "orbit": "*"
+    "contour": "workspace:*",
+    "crumb": "workspace:*",
+    "fold": "workspace:*",
+    "home": "workspace:*",
+    "orbit": "workspace:*"
   },
   "devDependencies": {
     "@cloudflare/build-output-utils": "^1.0.0",

@@ -6,9 +6,9 @@ code and copy. Built with TanStack Start on Cloudflare Workers, served under `/c
 experiments site (see the repository README).
 
 ```bash
-npm run dev       # http://localhost:3203/crumb/
-npm run build     # the page prerendered + Worker in .cloudflare/output
-npm run preview   # the build in workerd
+pnpm dev      # http://localhost:3203/crumb/
+pnpm build    # the page prerendered + Worker in .cloudflare/output
+pnpm preview  # the build in workerd
 ```
 
 ## How it works

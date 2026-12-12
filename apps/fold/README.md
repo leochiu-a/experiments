@@ -5,9 +5,9 @@ press. Built with TanStack Start on Cloudflare Workers, served under `/fold/` on
 site (see the repository README).
 
 ```bash
-npm run dev       # http://localhost:3202/fold/
-npm run build     # the seven pages prerendered + Worker in .cloudflare/output
-npm run preview   # the build in workerd
+pnpm dev      # http://localhost:3202/fold/
+pnpm build    # the seven pages prerendered + Worker in .cloudflare/output
+pnpm preview  # the build in workerd
 ```
 
 Every page renders the same roll (`src/routes/_roll.tsx`); the roll moves the URL itself as the

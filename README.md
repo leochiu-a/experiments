@@ -32,15 +32,15 @@ what is not prerendered (404 pages) and server routes (`/fold/api/weather`).
 ## Run
 
 ```bash
-npm install
-npm run dev       # every app on its own port, in workerd (table above)
-npm run build     # Turborepo builds only what changed since its last build, then assembles the site
-npm run preview   # the assembled Worker in workerd; open http://localhost:3200
+pnpm install
+pnpm dev       # every app on its own port, in workerd (table above)
+pnpm build     # Turborepo builds only what changed since its last build, then assembles the site
+pnpm preview   # the assembled Worker in workerd; open http://localhost:3200
 ```
 
 In dev each app runs on its own, so links between them (the index to an experiment, the site bar
-back to the index) only work in `npm run preview`. One app on its own:
-`npx turbo run dev --filter=contour`, then open http://localhost:3201/contour/.
+back to the index) only work in `pnpm preview`. One app on its own:
+`pnpm turbo run dev --filter=contour`, then open http://localhost:3201/contour/.
 
 ## Deploy
 
@@ -51,14 +51,14 @@ A push of docs, screenshots or this README deploys nothing. Turborepo decides
 repository secrets: `CLOUDFLARE_API_TOKEN` (an API token from the "Edit Cloudflare Workers"
 template) and `CLOUDFLARE_ACCOUNT_ID`. Run it by hand from the Actions tab to deploy `main` as it is.
 
-To deploy from your machine, log in once with `npx cf auth login`. Then:
+To deploy from your machine, log in once with `pnpm cf auth login`. Then:
 
 ```bash
-npm run deploy    # build what changed, assemble, and deploy the one Worker
+pnpm run deploy   # build what changed, assemble, and deploy the one Worker
 ```
 
 Every deploy is the whole site as one new version; Cloudflare uploads only the asset files that
-changed. `npx cf deploy --prebuilt --dry-run` in `apps/site` checks the assembled build without
+changed. `pnpm cf deploy --prebuilt --dry-run` in `apps/site` checks the assembled build without
 uploading.
 
 The site is served at https://experiments.leochiu.com, the Worker's custom domain (`domains` in
@@ -77,9 +77,10 @@ when working in this repository.
 2. The router and `<Link>` get the base path from Vite's `base`. Raw `<a href>`, `fetch`,
    `history.pushState` and `location.pathname` need it added or stripped: see
    `apps/fold/src/lib/base-path.ts`.
-3. Add the app to `dependencies` in `apps/site/package.json` (that mounts it at its `basePath`),
+3. Add the app to `dependencies` in `apps/site/package.json` as `"<name>": "workspace:*"` (that
+   mounts it at its `basePath`),
    and an entry with a poster to `apps/home/src/experiments.ts`.
 4. Links between experiments are plain `<a>` (a full page load), never `<Link>`.
-5. Add `@experiments/site-bar` as a dependency and render `<SiteBar>` in the root route, with
+5. Add `"@experiments/site-bar": "workspace:*"` as a dependency and render `<SiteBar>` in the root route, with
    `original` for a clone and `hideWhile` naming the attributes on `<html>` that mark an intro or a
    full-screen view.

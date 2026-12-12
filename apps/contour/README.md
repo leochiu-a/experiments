@@ -5,9 +5,9 @@ Route as you scroll. Built with TanStack Start on Cloudflare Workers, served und
 experiments site (see the repository README).
 
 ```bash
-npm run dev       # http://localhost:3201/contour/
-npm run build     # prerendered page + Worker in .cloudflare/output
-npm run preview   # the build in workerd
+pnpm dev      # http://localhost:3201/contour/
+pnpm build    # prerendered page + Worker in .cloudflare/output
+pnpm preview  # the build in workerd
 ```
 
 Motion spec and QA: `docs/motion-spec.md`, `scripts/states.mjs`, `scripts/motion-shots.mjs`,

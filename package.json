@@ -1,11 +1,7 @@
 {
   "name": "experiments",
   "private": true,
-  "packageManager": "npm@11.21.3",
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ],
+  "packageManager": "pnpm@12.29.0",
   "scripts": {
     "dev": "turbo run dev",
     "build": "turbo run build",

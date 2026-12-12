@@ -82,7 +82,7 @@ await writeRootConfig({
   producer: { name: pkg.name, version: pkg.version },
 });
 
-// The same Worker for `wrangler dev` (npm run preview): Build Output has no local runner.
+// The same Worker for `wrangler dev` (pnpm preview): Build Output has no local runner.
 await writeFile(
   join(root, ".cloudflare", "wrangler.json"),
   JSON.stringify(

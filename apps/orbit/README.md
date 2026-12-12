@@ -7,8 +7,8 @@ picture, a preloader wall, and a veil between pages. Built with TanStack Start o
 Workers, served under `/orbit/` on the experiments site (see the repository README).
 
 ```bash
-npm run dev       # http://localhost:3204/orbit/
-npm run build     # the three pages prerendered + Worker in .cloudflare/output
+pnpm dev      # http://localhost:3204/orbit/
+pnpm build    # the three pages prerendered + Worker in .cloudflare/output
 ```
 
 ## How it is put together

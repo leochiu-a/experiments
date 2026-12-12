@@ -8,7 +8,7 @@
     "lint": "tsc --noEmit"
   },
   "dependencies": {
-    "@experiments/site-bar": "^0.1.0",
+    "@experiments/site-bar": "workspace:*",
     "@fontsource-variable/bodoni-moda": "^5.3.1",
     "@fontsource-variable/dm-sans": "^5.3.1",
     "@tanstack/react-router": "^1.171.0",

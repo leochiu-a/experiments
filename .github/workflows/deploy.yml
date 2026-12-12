@@ -24,12 +24,15 @@ jobs:
           # --affected compares against the commit before this push, so it needs the history.
           fetch-depth: 0
 
+      # The pnpm version comes from packageManager in package.json.
+      - uses: pnpm/action-setup@v6
+
       - uses: actions/setup-node@v7
         with:
           node-version: 26
-          cache: npm
+          cache: pnpm
 
-      - run: npm ci
+      - run: pnpm install --frozen-lockfile
 
       # A push compares against the commit before it, so every commit in the push counts. A manual
       # run has no such commit: it deploys whatever main is now.
@@ -39,7 +42,7 @@ jobs:
             export TURBO_SCM_BASE="$BEFORE"
             AFFECTED=--affected
           fi
-          npx turbo run deploy $AFFECTED -- --message "$GITHUB_SHA"
+          pnpm turbo run deploy $AFFECTED -- --message "$GITHUB_SHA"
         env:
           EVENT: ${{ github.event_name }}
           BEFORE: ${{ github.event.before }}

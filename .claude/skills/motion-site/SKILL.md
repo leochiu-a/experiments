@@ -36,7 +36,9 @@ Follow `references/clone-workflow.md`:
 2. Reference screenshots now: `scripts/section-shots.mjs` at 1440 and 390 (reduced motion), plus
    motion-on shots of intros and scenes.
 3. Map the bundle by **reading module bodies** (selectors, strings, shaders), with line ranges.
+   If the original ships readable ES modules, port them nearly as they are instead (section 2b).
 4. Use the original stylesheet verbatim; convert markup with `scripts/html-to-jsx.mjs`.
+5. Replace the original's content and licensed assets before publishing anything (section 7).
 
 ### 2B. Original: scaffold, then build static first
 
@@ -120,7 +122,7 @@ whenever something behaves strangely.
 
 | Script | Purpose |
 |---|---|
-| `scripts/capture.mjs <origin> <outDir> <paths…>` | Save a reference site's HTML, CSS, JS (prettified), inline blocks |
+| `scripts/capture.mjs <origin> <outDir> <paths…>` | Save a reference site's HTML, CSS, JS (prettified), inline blocks, and its ES module tree |
 | `scripts/html-to-jsx.mjs <in.html> <out.tsx> <Name>` | Captured fragment → static React component |
 | `scripts/section-shots.mjs <url> <outDir> [--width] [--selector] [--motion] [--hide]` | Per-section screenshots + heights (fixed bars hidden) |
 | `scripts/compare-shots.mjs <refDir> <buildDir> <outDir>` | Height table + side-by-side images |
@@ -130,7 +132,8 @@ whenever something behaves strangely.
 | `scripts/perf.mjs <url>` | Frame times on the real GPU (intro + full scroll) |
 | `scripts/font-width.mjs <refUrl> <buildUrl> --fonts="--font-hed,…"` | Width ratios → `size-adjust` / `font-stretch` values |
 
-Setup once per project: `npm i -D playwright htmlparser2 prettier && npx playwright install chromium`.
+Setup once per project: add `playwright htmlparser2 prettier` as dev dependencies with the
+project's package manager, then `npx playwright install chromium`. Run the scripts from that package.
 
 ## Definition of done
 

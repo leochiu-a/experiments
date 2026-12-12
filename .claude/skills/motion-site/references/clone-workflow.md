@@ -1,7 +1,7 @@
 # Cloning a motion site from a reference
 
-Contents: capture · map the bundle · convert markup · plan builders · brief a builder ·
-integrate · what to tell the user
+Contents: capture · map the bundle · port readable source · convert markup · plan builders ·
+brief a builder · integrate · content and assets · what to tell the user
 
 ## 1. Capture (never re-type what can be copied)
 
@@ -26,6 +26,29 @@ data attributes it touches, which events it fires`. Rules learned the hard way:
   usually global state set by JS.
 - Note what runs before paint (inline head scripts) separately; it is part of the design.
 - Note which routes each module runs on (e.g. only the view whose `data-page` contains "Leading").
+
+## 2b. Port readable source instead of rewriting it
+
+When the original ships unminified ES modules (`<script type="module" src="js/main.js">` and a
+readable `js/` tree), porting them beats re-implementing from screenshots: behaviour then matches
+by construction. `capture.mjs` follows every relative `import` and saves the tree under `modules/`.
+
+- Copy the tree into `src/engine/` almost unchanged and set `"allowJs": true`. Edit only what must
+  change: asset paths (prefix the app's base path), the content data module, and the hooks below.
+- A library the original loads as a global (`<script src="gsap.min.js">`) comes from npm instead.
+  One `engine/globals.js` sets it (`import { gsap } from "gsap"; window.gsap = gsap;`) and every
+  entry imports it first, so the modules keep reading `gsap` as a global.
+- One entry per page (`entry-main.js`: `import "./globals.js"; import "./main.js";`). The route
+  renders the original markup and loads its entry with a dynamic `import()` in an effect, only when
+  motion is on. With motion off nothing is imported and the still CSS shows the page.
+- A multi-page original (each page a full document): keep plain `<a>` links between pages and port
+  its page-transition head script into the pre-paint script, rather than turning it into
+  client-side routing that the modules were never written for.
+- Add small hooks where shared UI must follow the module's state: e.g. set `html[data-view]`,
+  `html[data-case]` or clear `html[data-loading]` where the module switches view, opens a case or
+  ends the preloader, so a shared bar can hide (`hideWhile`) without knowing the module.
+- Bare imports (`three`, `lenis`) that `capture.mjs` lists become npm dependencies at the version
+  the original used, or the current one if its API is unchanged (check the types).
 
 ## 3. Convert markup mechanically
 
@@ -60,8 +83,26 @@ Ask for a report with: files, what matches, what differs and why, what the lead 
 - After the last merge: run `smoke.mjs` on every route with motion on, compare screenshots at both
   widths, then exercise each interaction end to end (intro, every desk/game, the final hand-off).
 
-## 7. What to tell the user
+## 7. Content and licensed assets
 
-A cloned third-party site is for learning or internal reference only; do not publish it. List
-known differences honestly (substitute fonts, server features that need the host such as
-geolocation headers, effects not ported).
+Copy layout, code and motion; never the original's own content or licensed files. When the clone
+will be published (with a visible "clone of" credit), replace each of these:
+
+| Original | Replacement |
+|---|---|
+| Licensed fonts | Free near-matches (`@fontsource`); measure widths with font-width.mjs |
+| Names, bio, client work, photos | The user's own content: their projects, name, city, clock time zone |
+| Work pictures and covers | Screenshots of the user's own pages, cut by a script to the original's sizes and formats (avif/webp at the exact pixel sizes the modules expect); no cover shared by two slides |
+| Displacement / noise textures | Generated tiling value noise (a few octaves), written as jpg |
+| UI sounds | A short synthesized click written as wav |
+| Monogram or logo glyph | The outline of a letter from an OFL font via `opentype.js` (`font.getPath`), centred and scaled to the original's size; flip y for 3D (see pitfalls) |
+
+Keep these generators in `scripts/` (one for media cut from screenshots and clips, one for the
+generated assets) so the media can be rebuilt.
+
+## 8. What to tell the user
+
+A cloned third-party site with the original's content is for learning or internal reference only;
+do not publish it. Publish only with content replaced as in section 7 and the original credited.
+List known differences honestly (substitute fonts, server features that need the host such as
+geolocation headers, effects not ported), and list any personal text you wrote for the user to check.

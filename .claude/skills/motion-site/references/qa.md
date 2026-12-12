@@ -1,7 +1,8 @@
 # Verifying a motion site
 
-Run these from the project root (scripts resolve Playwright from it: `npm i -D playwright &&
-npx playwright install chromium`). Serve a production build (`next build && next start -p 3123`);
+Run these from the project root (scripts resolve Playwright from the current folder: add
+`playwright` as a dev dependency with the project's package manager, then
+`npx playwright install chromium`; in a pnpm or npm workspace, run from the package that has it). Serve a production build (`next build && next start -p 3123`);
 dev servers add overlays and timing noise.
 
 In the Claude desktop app, the preview tool reads only the workspace root's `.claude/launch.json`.

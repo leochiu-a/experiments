@@ -1,5 +1,5 @@
 // Shared helpers for the motion-site scripts. Dependencies (playwright, htmlparser2) are resolved
-// from the project in the current working directory, so run the scripts from the project root.
+// from the project in the current working directory, so run the scripts from the package that has them.
 import { createRequire } from "node:module";
 
 const fromProject = createRequire(`${process.cwd()}/`);
@@ -8,7 +8,7 @@ export function load(name) {
   try {
     return fromProject(name);
   } catch {
-    console.error(`Cannot find "${name}" from ${process.cwd()}. Run from the project root after: npm i -D ${name}`);
+    console.error(`Cannot find "${name}" from ${process.cwd()}. Add it as a dev dependency (npm i -D / pnpm add -D ${name}) and run from that package.`);
     process.exit(1);
   }
 }

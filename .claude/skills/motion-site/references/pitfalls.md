@@ -31,3 +31,11 @@
 | Straight seams in a procedural hillshade | Value noise | Gradient noise (`simplex-noise`) |
 | Screenshots of a scene mid-ease, or "at rest" while still moving | Fixed waits; SwiftShader frames longer than the wait | Wait for the eased value to hold for time **and** frames (`waitForStill`) |
 | Preview pane shows the wrong project | Desktop preview reads only the workspace root's launch.json | Add a named entry there for the subfolder project |
+| Hydration error on the inline pre-paint script | Script built with `fn.toString()`: the bundler emits different source on server and client | Render it once on the server with the framework's once-only inline script (TanStack `ScriptOnce`) |
+| Hydration error on a clock or counter | `{place}_{time}` in JSX is several text nodes | One template string (`{`${place}_${time}`}`) plus `suppressHydrationWarning` |
+| Canvas title drawn lowercase, letters misplaced | Letters taken from `textContent`, which ignores CSS `text-transform` | Apply the computed `textTransform` before `fillText` |
+| 3D letter renders upside down | Font paths are y-down; three.js shapes are y-up | Negate y on the path commands before building the shape |
+| Every page link costs a 307 | Prerendered `/profile` is written as `profile/index.html` | Link (and prefetch) the trailing-slash URL |
+| Page cannot scroll with motion off | Module moves a `position: fixed` page and sets `body` height itself | Still CSS: `position: relative` on that page |
+| Shared bottom bar covers the clone's own bottom-centre UI | Fixed offset for every page | Per-page CSS variable for the bar's offset; check every page at 1440 and 390 |
+| Skill script "Cannot find playwright" at a pnpm repo root | pnpm installs into each package, not the root | Run from the package that depends on Playwright |

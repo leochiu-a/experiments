@@ -87,7 +87,7 @@ export function SiteBar({ name, source, original, bottom, hideWhile }: SiteBarPr
           Home
         </a>
         <a className="site-bar__button" href={`${REPO}/tree/main/${source}`} target="_blank" rel="noreferrer">
-          Source
+          Code
         </a>
       </div>
       {original && (

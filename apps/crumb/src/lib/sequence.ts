@@ -1,11 +1,11 @@
-// The story's picture: AI video clips cut into 12fps webp frames (public/frames, see the app README),
+// The story's picture: AI video clips cut into webp frames (public/frames, see the app README),
 // drawn onto one canvas, cover-fit, at whatever frame the scroll timeline asks for.
 import { BASE_PATH } from "./base-path";
 
 const CLIPS = [
   { dir: "01", count: 120 }, // an egg cracks, butter and flour fall into the bowl
   { dir: "02", count: 120 }, // mixed into dough
-  { dir: "03", count: 116 }, // rolled out, rolled up, the croissant floats
+  { dir: "03", count: 232 }, // rolled out, rolled up, the croissant floats
   { dir: "04", count: 211 }, // into the oven, baked golden, a white flash, plated
 ];
 
@@ -16,7 +16,7 @@ export const FRAME_COUNT = FRAME_URLS.length;
 
 // From this frame on the plate sits left of centre, to leave room for the closing copy. On a
 // portrait screen the cover crop keeps that part instead of the middle.
-const PLATE_FROM = 482;
+const PLATE_FROM = 598;
 const PLATE_FOCUS_X = 0.3;
 
 /** Loads coarse-to-fine so any scroll position soon has a close frame; draws the nearest loaded one. */

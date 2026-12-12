@@ -16,7 +16,7 @@ npm run preview   # the build in workerd
 - `.story` is 1100vh tall with a sticky stage inside. One GSAP timeline, scrubbed by
   ScrollTrigger over `.story`, places the picture and all the copy (`src/components/Story.tsx`).
   Lenis smooths the scroll and runs on GSAP's ticker.
-- The picture is an image sequence on one canvas (`src/lib/sequence.ts`): 567 webp frames in
+- The picture is an image sequence on one canvas (`src/lib/sequence.ts`): 683 webp frames in
   `public/frames`. The first frame is preloaded; the rest load coarse to fine (every 16th, then
   every 8th, …) on six workers, and the canvas draws the nearest frame that has arrived.
 - `KEYS` maps timeline positions to frames, keyed to what happens in the clips. `SECTIONS` sets
@@ -33,15 +33,16 @@ Every clip is AI video, each generated from the last frame of the one before so 
 | `public/frames/03` | `media/clip-03.mp4` | rolled out, rolled up, the croissant floats | Gemini Veo |
 | `public/frames/04` | `media/clip-04.mp4` | into the oven, baked golden, a white flash, plated | Muse |
 
-`media/muse-inputs` holds the start and end stills given to Muse. Frames are cut at 12fps; below
-quality 90 the edges go soft:
+`media/muse-inputs` holds the start and end stills given to Muse. Frames are cut at 12fps, except
+clip-03 at its full 24fps: the scroll lingers on the rolling, so at 12fps each frame stayed on
+screen long enough to see it step. Below quality 90 the edges go soft:
 
 ```bash
 ffmpeg -i media/clip-01.mp4 -vf "fps=12" -c:v libwebp -quality 90 -compression_level 6 public/frames/01/%03d.webp
 ```
 
 Veo dissolved clip-03 from the folded dough to the flat dough over a quarter second, which left a
-double-exposed rolling pin on screen. Those four frames (031–034 at 12fps) are dropped and the rest
+double-exposed rolling pin on screen. Those eight frames (061–068 at 24fps) are dropped and the rest
 renumbered, so the picture cuts straight from the folded dough to the flat one.
 
 ### clip-04
@@ -63,4 +64,4 @@ ffmpeg -i 05.mp4 -ss 1.8 -i 06.mp4 -filter_complex \
 ```
 
 The clips are 720p, so the picture is a little soft on large high-density screens. The frames
-weigh about 19 MB in all, streamed in behind the first.
+weigh about 22 MB in all, streamed in behind the first.

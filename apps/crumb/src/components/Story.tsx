@@ -24,8 +24,8 @@ const NUM_VISIBLE: Record<string, [number, number]> = { "01": [0, 0.9], "03": [3
 // 0 the egg cracks / 1.6 flour falls / 3.4 the rolling pin / 5.6 rolled into a croissant / 6.9 it floats
 // 7.0 flies to the oven / 7.35 lands on the tray / 8.45 baked / 8.7 white flash / 9.0 on the plate / 9.8 end
 const KEYS: [number, number][] = [
-  [0, 0], [1.6, 60], [3.4, 240], [5.6, 301], [6.9, 355],
-  [7.0, 356], [7.35, 374], [8.45, 469], [8.7, 483], [9.0, 500], [9.8, FRAME_COUNT - 1],
+  [0, 0], [1.6, 60], [3.4, 240], [5.6, 362], [6.9, 471],
+  [7.0, 472], [7.35, 490], [8.45, 585], [8.7, 599], [9.0, 616], [9.8, FRAME_COUNT - 1],
 ];
 
 const Squiggle = ({ d }: { d: string }) => (

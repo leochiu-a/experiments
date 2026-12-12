@@ -1,0 +1,24 @@
+/*
+ * Where the shared site bar sits (routes/__root.tsx passes this variable as its `bottom`): clear of
+ * what the original puts at the bottom centre of each page.
+ */
+:root {
+  --site-bar-bottom: 16px;
+}
+
+/* Connect: the globe and its two lines. */
+.connect {
+  --site-bar-bottom: calc(150 * var(--px));
+}
+
+/* 404: "Take me back". */
+.not-found {
+  --site-bar-bottom: calc(52 * var(--px));
+}
+
+/* Phones: the menu pills sit at the bottom. */
+@media (max-width: 600px) {
+  :root {
+    --site-bar-bottom: 64px;
+  }
+}

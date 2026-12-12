@@ -10,6 +10,13 @@ export type Experiment = {
 
 export const EXPERIMENTS: Experiment[] = [
   {
+    path: "/orbit/",
+    title: "Orbit",
+    summary: "A portfolio of these experiments on a slider, a gallery and a sphere, each view handing its pictures to the next.",
+    tools: "WebGL · three.js · GSAP",
+    poster: "/posters/orbit.jpg",
+  },
+  {
     path: "/crumb/",
     title: "Maison Crumb",
     summary: "A croissant from cracked egg to plate in one scroll: AI video cut into frames and scrubbed on a canvas.",

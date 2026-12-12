@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" class="not-found" data-not-found>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <base href="/" />
+    <title>Yehor Herasymenko — Digital Designer</title>
+    <link rel="icon" href="favicon.svg?v=7" type="image/svg+xml" />
+    <link rel="preload" href="fonts/PPNeueMontreal-Bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/PPNeueMontrealMono-Medium.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/FHPhemister-Light.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/not-found.css" />
+    <script src="js/transition.js"></script>
+  </head>
+  <body>
+    <h1 class="nf-title">
+      <span class="nf-line nf-sorry" data-reveal="0"><span class="nf-s">s</span><span class="nf-o">o</span><span class="nf-r nf-r1">r</span><span class="nf-r nf-r2">r</span><span class="nf-y">y</span>,</span>
+      <span class="nf-line nf-page" data-reveal="1">page not</span>
+      <span class="nf-line nf-found" data-reveal="2">found</span>
+    </h1>
+    <canvas class="nf-gl" data-gl></canvas>
+
+    <p class="blend h3 nf-note" data-reveal="3">This page isn’t available anymore or an error occurred.</p>
+
+    <div class="veil" data-veil></div>
+
+    <p class="blend h3 corner corner--tl" data-ui><a href="/" data-home>Yehor Herasymenko</a></p>
+
+    <p class="blend h3 corner corner--tr nf-code" data-ui>404</p>
+
+    <p class="blend h3 corner corner--bl" data-clock data-ui>KYIV, UA_00:00:00</p>
+    <script>
+      document.currentScript.previousElementSibling.textContent = 'KYIV, UA_' + new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Kyiv', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).format(new Date());
+    </script>
+
+    <p class="blend h3 corner nf-back" data-reveal="5" data-ui><a class="nf-link" href="/" data-back>Take me back</a></p>
+
+    <p class="blend h3 corner corner--br" data-ui>©2026</p>
+
+    <script src="js/vendor/gsap.min.js"></script>
+    <script type="module" src="js/not-found.js"></script>
+  </body>
+</html>

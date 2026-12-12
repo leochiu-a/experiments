@@ -13,7 +13,8 @@
     "contour": "*",
     "crumb": "*",
     "fold": "*",
-    "home": "*"
+    "home": "*",
+    "orbit": "*"
   },
   "devDependencies": {
     "@cloudflare/build-output-utils": "^1.0.0",

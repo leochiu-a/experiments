@@ -1,0 +1,118 @@
+/*
+ * Motion off (reduced motion, or no WebGL): the pages read as plain documents. The pre-paint script
+ * sets html[data-motion]; nothing here applies while it is "on".
+ */
+html:not([data-motion="off"]) .still {
+  display: none;
+}
+
+/* Work: no canvas, no loader, no view switch; the works listed down a page that scrolls. */
+html[data-motion="off"]:not(.profile):not(.connect):not(.not-found),
+html[data-motion="off"]:not(.profile):not(.connect):not(.not-found) body {
+  height: auto;
+  overflow: visible;
+}
+
+html[data-motion="off"] :is(.gl, .orbit, .load, .view-switch, .ruler, .cursor, .work) {
+  display: none;
+}
+
+.still {
+  padding: calc(120 * var(--px)) calc(16 * var(--px)) calc(160 * var(--px));
+}
+
+.still-work {
+  display: grid;
+  grid-template-columns: calc(933 * var(--px)) 1fr;
+  column-gap: calc(16 * var(--px));
+  margin-bottom: calc(160 * var(--px));
+}
+
+.still-title {
+  grid-column: 1 / -1;
+  font-family: "Hanken Grotesk Variable", sans-serif;
+  font-weight: 700;
+  font-size: calc(120 * var(--px));
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.still-title span {
+  display: block;
+}
+
+.still-meta {
+  grid-column: 1 / -1;
+  margin: calc(24 * var(--px)) 0 calc(16 * var(--px));
+}
+
+.still-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.still-side {
+  border-top: 1px solid var(--green-12);
+  padding-top: calc(16 * var(--px));
+}
+
+.still-overview,
+.still-info {
+  font-family: "Hanken Grotesk Variable", sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.still-overview {
+  margin-top: calc(12 * var(--px));
+  font-size: calc(24 * var(--px));
+  line-height: 1;
+}
+
+.still-info {
+  margin: calc(56 * var(--px)) 0 0;
+  font-size: calc(14 * var(--px));
+}
+
+.still-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: calc(8 * var(--px)) 0;
+  border-top: 1px solid var(--green-12);
+}
+
+.still-row dd {
+  margin: 0;
+}
+
+.still-row a {
+  text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  .still-work {
+    grid-template-columns: 1fr;
+    row-gap: 16px;
+  }
+
+  .still-title {
+    font-size: 56px;
+  }
+}
+
+/* Profile, connect, 404: the text is there in the markup; show it without waiting for a reveal. */
+html[data-motion="off"] :is(.page, .c-stage),
+html[data-motion="off"].not-found [data-reveal] {
+  visibility: visible;
+}
+
+html[data-motion="off"] :is(.p-y, .p-gl, .nf-gl) {
+  display: none;
+}
+
+/* Profile: the page module moves the fixed page with its own scroll; still, the page scrolls itself. */
+html[data-motion="off"] .page {
+  position: relative;
+}

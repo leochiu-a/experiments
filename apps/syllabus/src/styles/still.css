@@ -1,0 +1,165 @@
+/*
+ * Ours, not the original's: the page with motion off (html[data-motion="off"], reduced motion),
+ * and the 404. Same palette, type and 12px/14px rhythm as the original, laid out as one document
+ * that reads at any width. With motion on, .still is hidden and the page module builds the page.
+ */
+html[data-motion="on"] .still {
+  display: none;
+}
+html[data-motion="off"] .preloader,
+html[data-motion="off"] .intro {
+  display: none;
+}
+
+.still,
+.not-found {
+  --m: clamp(12px, 1.4vw, 20px);
+  padding: var(--m);
+  font-size: 12px;
+  line-height: 14px;
+  letter-spacing: -0.02em;
+}
+.still a,
+.not-found a {
+  color: inherit;
+}
+
+.still-word {
+  position: relative;
+  aspect-ratio: 1382 / 273;
+  width: 100%;
+}
+.still-word i {
+  position: absolute;
+  background: var(--color-ink);
+}
+
+.still-head {
+  padding: var(--m);
+  margin: calc(-1 * var(--m)) calc(-1 * var(--m)) 0;
+  background: var(--color-ground);
+}
+.still-title {
+  display: flex;
+  justify-content: space-between;
+  margin: 24px 0 0;
+  font-size: clamp(40px, 6.25vw, 90px);
+  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+}
+
+.still-n {
+  min-width: 3em;
+}
+.still-lines span {
+  display: block;
+}
+.still-time {
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.still-list {
+  list-style: none;
+  margin: 56px 0 0;
+  padding: 0;
+}
+.still-list li {
+  display: flex;
+  gap: 24px;
+  padding: 14px 0;
+  border-top: 1px solid var(--color-rule);
+}
+
+.still-cards {
+  list-style: none;
+  margin: 96px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 56px 20px;
+}
+.still-cards li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  border-top: 20px solid var(--color-ink);
+  padding-top: 8px;
+}
+.still-cards img {
+  order: 1;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: #d9d9d9;
+}
+
+.still-saying {
+  margin: 120px 0;
+}
+.still-big {
+  margin: 0;
+  font-size: clamp(48px, 12vw, 180px);
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+.still-small {
+  margin: 16px 0 32px;
+}
+
+.still-about {
+  display: grid;
+  gap: 40px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  padding-top: 40px;
+  border-top: 1px solid var(--color-rule);
+}
+.still-quiet {
+  color: #b2b2b2;
+}
+.still-copy p {
+  margin: 0 0 14px;
+  max-width: 34em;
+}
+.still-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.still-rows li {
+  display: flex;
+  gap: 24px;
+  padding: 14px 0;
+  border-top: 1px solid var(--color-rule);
+}
+.still-rows a {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.still-credits {
+  margin: 0;
+}
+.still-credits div {
+  margin-bottom: 14px;
+}
+.still-credits dt {
+  color: #b2b2b2;
+}
+.still-credits dd {
+  margin: 0;
+}
+
+/* Clear of the site bar. */
+.still {
+  padding-bottom: 96px;
+}
+
+.not-found {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--color-ground);
+}

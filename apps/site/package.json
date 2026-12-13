@@ -14,7 +14,8 @@
     "crumb": "workspace:*",
     "fold": "workspace:*",
     "home": "workspace:*",
-    "orbit": "workspace:*"
+    "orbit": "workspace:*",
+    "syllabus": "workspace:*"
   },
   "devDependencies": {
     "@cloudflare/build-output-utils": "^1.0.0",

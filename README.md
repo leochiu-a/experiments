@@ -15,6 +15,7 @@ Live at [experiments.leochiu.com](https://experiments.leochiu.com).
 | `apps/fold` | `/fold/`: newspaper on one continuous roll | 3202 |
 | `apps/crumb` | `/crumb/`: a croissant baked in one scroll | 3203 |
 | `apps/orbit` | `/orbit/`: a portfolio of the experiments on a slider, a gallery and a sphere | 3204 |
+| `apps/syllabus` | `/syllabus/`: a season of lectures on how these experiments move | 3205 |
 | `apps/site` | all of the above, as the one Worker | 3200 (preview) |
 
 | [Contour](https://experiments.leochiu.com/contour/) | [The Fold](https://experiments.leochiu.com/fold/) |
@@ -22,6 +23,8 @@ Live at [experiments.leochiu.com](https://experiments.leochiu.com).
 | ![Contour's cover: the atlas title over a relief map of the range](docs/screenshots/contour.jpg) | ![The Fold's front page: masthead and the lead headline](docs/screenshots/fold.jpg) |
 | [Maison Crumb](https://experiments.leochiu.com/crumb/) | [Orbit](https://experiments.leochiu.com/orbit/) |
 | ![Maison Crumb's first frame: "Fold the butter." beside butter and an egg over a bowl](docs/screenshots/crumb.jpg) | ![Orbit's sphere view: screenshots of the experiments as cards around the "L" monogram](docs/screenshots/orbit.jpg) |
+| [Syllabus](https://experiments.leochiu.com/syllabus/) | |
+| ![Syllabus's lecture cards: the MOTION S01 header over pictures cut from the experiments](docs/screenshots/syllabus.jpg) | |
 
 Every experiment carries the same bar at the bottom of the page (`packages/site-bar`): back to
 the index, its source on GitHub, and for a clone, a link to the original site.

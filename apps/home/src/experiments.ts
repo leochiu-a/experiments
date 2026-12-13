@@ -10,6 +10,13 @@ export type Experiment = {
 
 export const EXPERIMENTS: Experiment[] = [
   {
+    path: "/syllabus/",
+    title: "Syllabus",
+    summary: "A season of lectures on how these experiments move: a modular word, pinned grid scenes and pictures that ripple under the pointer.",
+    tools: "GSAP ScrollTrigger · OGL WebGL · Lenis",
+    poster: "/posters/syllabus.jpg",
+  },
+  {
     path: "/orbit/",
     title: "Orbit",
     summary: "A portfolio of these experiments on a slider, a gallery and a sphere, each view handing its pictures to the next.",

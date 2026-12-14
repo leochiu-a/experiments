@@ -17,17 +17,18 @@ pnpm build    # the page prerendered + Worker in .cloudflare/output
 - `src/engine/` is the original's app code (`docs/research/source/assets/`, the part of its Vite
   bundle after three.js and its addons), cut out by `docs/research/extract.mjs`, renamed with
   `docs/research/names-*.txt` and split into one module per world or system by
-  `docs/research/split.mjs`. three.js and its addons are imported from the `three` package
-  (0.187; the original bundled r186). `engine/main.js` is the boot, the scroll story and the frame
+  `docs/research/split.mjs`, then typed by hand as strict TypeScript (each world is its own
+  `World` subtype; `worlds.ts` returns them as a typed tuple). three.js and its addons are imported from the `three` package
+  (0.187; the original bundled r186). `engine/main.ts` is the boot, the scroll story and the frame
   loop; its debug switches (`?slots`, `?perf`, `?rec`, free camera) are gone. `?q=low|high` stays.
 - `src/components/scene.tsx` is the original's body markup; the engine fills it from JavaScript.
 - `src/styles/style.css` is the original stylesheet with its face swapped for Geist.
-- Content is ours (`engine/content.js`): the chapters tell how these experiments were made, the
+- Content is ours (`engine/content.ts`): the chapters tell how these experiments were made, the
   work chapter shows Contour, The Fold, Orbit and Maison Crumb, and the counters count this site.
-- The figure is `engine/mannequin.js`: a jointed wooden-mannequin body built from lathed limbs
+- The figure is `engine/mannequin.ts`: a jointed wooden-mannequin body built from lathed limbs
   and ellipsoids on the same 20-bone rig as the original's scanned figure (bone names, rest
   pose and proportions read from it), so the original's poses drive it unchanged.
-- The scene is fill-rate bound, so `engine/resolution.js` adapts the render scale: it starts at
+- The scene is fill-rate bound, so `engine/resolution.ts` adapts the render scale: it starts at
   1.25 on hi-DPI screens, steps down after a slow second, up only after four fast ones, and stops
   rising after two drops (each change reallocates every post-processing target). The original
   started at 1.5 and kept flipping between sizes, which stalled for up to seconds at a time.

@@ -1,4 +1,4 @@
-import { FINALE, FOOTER, INTRO, PERSON } from "@/engine/content.js";
+import { FINALE, FOOTER, INTRO, PERSON } from "@/engine/content";
 
 // The original's body, converted from docs/research/source/pages/index.html. The engine fills the
 // empty parts (chapter text, rail, index, work labels, the work modal) and drives the rest.

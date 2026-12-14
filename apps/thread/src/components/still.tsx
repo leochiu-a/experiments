@@ -1,4 +1,4 @@
-import { CHAPTERS, FINALE, FOOTER, INTRO, PERSON, WORKS } from "@/engine/content.js";
+import { CHAPTERS, FINALE, FOOTER, INTRO, PERSON, WORKS } from "@/engine/content";
 
 // The page with motion off (reduced motion, or no WebGL2): no scene, no gate. The same words in
 // reading order: the intro, each chapter with its line and numbers, the four works with their

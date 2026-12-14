@@ -25,6 +25,7 @@ import { clamp, damp, lerp, smoothstep } from "./math.js";
 import { bakeNoiseTexture } from "./noise-texture.js";
 import { Overlay } from "./overlay.js";
 import { PostProcessor } from "./post.js";
+import { createResolution } from "./resolution.js";
 import { sharedUniforms } from "./shared-uniforms.js";
 import { createSky } from "./sky.js";
 import { createSound } from "./sound.js";
@@ -192,9 +193,10 @@ scene.traverse((e) => {
       p: new Vector3(),
     });
 });
-var pixelRatio = Math.min(devicePixelRatio, quality.maxDpr),
+var resolution = createResolution(Math.min(devicePixelRatio, quality.maxDpr)),
   drawingSize = new Vector2();
 function resize() {
+  let pixelRatio = resolution.pixelRatio;
   renderer.setPixelRatio(pixelRatio);
   renderer.setSize(innerWidth, innerHeight, false);
   renderer.getDrawingBufferSize(drawingSize);
@@ -244,8 +246,6 @@ var seamPulse = (e) => seamPositions.reduce((t, n) => Math.max(t, Math.exp(-(((e
   tmpUv = new Vector2(),
   camSpeed = 0,
   elapsed = 0,
-  frameCount = 0,
-  fpsAccum = 0,
   shadowParity = 0,
   timer = new Timer(),
   postParams = {
@@ -356,7 +356,9 @@ var sound = createSound({
   };
 function frameLoop(e) {
   timer.update(e);
-  renderFrame(Math.min(timer.getDelta(), 1 / 20));
+  let t = timer.getDelta();
+  resolution.update(t) && resize();
+  renderFrame(Math.min(t, 1 / 20));
   requestAnimationFrame(frameLoop);
 }
 function renderFrame(e) {
@@ -601,34 +603,20 @@ function renderFrame(e) {
     O =
       smoothstep(story.count - 3.1, story.count - 2.5, t) *
       (1 - smoothstep(story.count - 1.6, story.count - 1.15, t));
-  if (
-    (overlay.update({
-      sceneF: d,
-      progress: input.scroll,
-      chapterLocal: story.local(Math.round(d), t),
-      cam: camPos,
-      focus: smoothFocus,
-      fov: camera.fov,
-      energy: input.energy,
-      light: false,
-      introAmt: D,
-      finaleAmt: O,
-      footerAmt: input.footer,
-      dt: e,
-    }),
-    (fpsAccum += e),
-    frameCount++,
-    fpsAccum > 1)
-  ) {
-    let e = fpsAccum / frameCount,
-      t = Math.min(devicePixelRatio, quality.maxDpr),
-      n = Math.min(1, t);
-    e > 1 / 36 && pixelRatio > n
-      ? ((pixelRatio = Math.max(n, pixelRatio - (e > 1 / 24 ? 0.25 : 0.1))), resize())
-      : e < 1 / 55 && pixelRatio < t && ((pixelRatio = Math.min(t, pixelRatio + 0.2)), resize());
-    fpsAccum = 0;
-    frameCount = 0;
-  }
+  overlay.update({
+    sceneF: d,
+    progress: input.scroll,
+    chapterLocal: story.local(Math.round(d), t),
+    cam: camPos,
+    focus: smoothFocus,
+    fov: camera.fov,
+    energy: input.energy,
+    light: false,
+    introAmt: D,
+    finaleAmt: O,
+    footerAmt: input.footer,
+    dt: e,
+  });
 }
 function compileScene(e) {
   renderer.setRenderTarget(post.rtScene);
@@ -668,7 +656,16 @@ async function boot() {
   post.render(scene, camera, postParams);
   n(1);
   requestAnimationFrame(frameLoop);
-  figureReady.then(() => workChapter.loadMedia());
+  // Upload the work pictures one per frame ahead of the chapter, not all in the frame it appears.
+  figureReady
+    .then(() => workChapter.loadMedia())
+    .then(async () => {
+      for (let panel of workChapter.panels) {
+        if (panel.media.video) continue;
+        await new Promise((done) => requestAnimationFrame(done));
+        renderer.initTexture(panel.media.tex);
+      }
+    });
   let a = document.getElementById(`loader`);
   setTimeout(() => {
     a.classList.add(`ready`);

@@ -27,6 +27,10 @@ pnpm build    # the page prerendered + Worker in .cloudflare/output
 - The figure is `engine/mannequin.js`: a jointed wooden-mannequin body built from lathed limbs
   and ellipsoids on the same 20-bone rig as the original's scanned figure (bone names, rest
   pose and proportions read from it), so the original's poses drive it unchanged.
+- The scene is fill-rate bound, so `engine/resolution.js` adapts the render scale: it starts at
+  1.25 on hi-DPI screens, steps down after a slow second, up only after four fast ones, and stops
+  rising after two drops (each change reallocates every post-processing target). The original
+  started at 1.5 and kept flipping between sizes, which stalled for up to seconds at a time.
 
 ## Media
 

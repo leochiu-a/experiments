@@ -15,7 +15,8 @@
     "fold": "workspace:*",
     "home": "workspace:*",
     "orbit": "workspace:*",
-    "syllabus": "workspace:*"
+    "syllabus": "workspace:*",
+    "thread": "workspace:*"
   },
   "devDependencies": {
     "@cloudflare/build-output-utils": "^1.0.0",

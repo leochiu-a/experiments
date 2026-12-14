@@ -1,0 +1,184 @@
+/* Motion off (reduced motion or no WebGL2): the engine never starts, so its stage stays hidden and
+   the still page shows instead, set in the original's palette and type. */
+html[data-motion="off"] :is(#gl, #scroll, #footer, #ui, #loader, #cursor, .work-modal) {
+  display: none;
+}
+html:not([data-motion="off"]) .still {
+  display: none;
+}
+html[data-motion="off"] body {
+  cursor: auto;
+}
+
+.still {
+  --still-pad: var(--gutter);
+  padding: 0 var(--still-pad) 120px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+.still a {
+  color: inherit;
+  text-decoration: none;
+}
+.still-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 28px 0;
+  font-size: 13px;
+  font-weight: 500;
+}
+.still-intro {
+  letter-spacing: -0.03em;
+  max-width: 19ch;
+  margin: 14vh 0 18vh;
+  font-size: clamp(34px, 5vw, 72px);
+  font-weight: 300;
+  line-height: 1.05;
+}
+.still-chapters {
+  list-style: none;
+}
+.still-chapter {
+  border-top: 1px solid var(--line);
+  padding: 48px 0 72px;
+}
+.still-num {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--ink-2);
+  margin-bottom: 22px;
+}
+.still-num span:first-child {
+  color: var(--accent);
+}
+.still-num .ch-rule {
+  --p: 1;
+}
+.still-chapter h2 {
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  max-width: 14ch;
+  font-size: clamp(34px, 5vw, 80px);
+  font-weight: 300;
+  line-height: 0.96;
+}
+.still-line {
+  color: var(--ink-2);
+  max-width: 36ch;
+  margin-top: 22px;
+  font-size: clamp(16px, 1.4vw, 20px);
+  line-height: 1.4;
+}
+.still-stats {
+  display: flex;
+  gap: 48px;
+  margin-top: 32px;
+}
+.still-stats dt {
+  letter-spacing: -0.03em;
+  font-size: clamp(28px, 3vw, 44px);
+  font-weight: 300;
+}
+.still-stats dd {
+  color: var(--ink-2);
+  max-width: 20ch;
+  margin-top: 6px;
+  font-size: 13px;
+}
+.still-works {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 40px 24px;
+  margin-top: 48px;
+}
+.still-works a {
+  display: grid;
+  gap: 8px;
+}
+.still-works img {
+  width: 100%;
+  aspect-ratio: 1600 / 1152;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  background: #15131a;
+}
+.still-tag {
+  color: var(--ink-3);
+}
+.still-name {
+  letter-spacing: -0.02em;
+  font-size: 24px;
+  font-weight: 400;
+}
+.still-desc {
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.still-works a:hover .still-name {
+  color: var(--accent);
+}
+.still-finale {
+  border-top: 1px solid var(--line);
+  padding: 72px 0;
+}
+.still-finale p {
+  color: var(--accent);
+  margin-bottom: 18px;
+}
+.still-finale h2 {
+  letter-spacing: -0.04em;
+  font-size: clamp(36px, 6vw, 96px);
+  font-weight: 300;
+  line-height: 1;
+}
+.still-finale em,
+.still-footer-title em {
+  color: var(--ink-2);
+  font-style: normal;
+}
+.still-footer {
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 18px;
+  padding-top: 48px;
+}
+.still-footer > p:first-child {
+  color: var(--ink-2);
+}
+.still-footer-title {
+  letter-spacing: -0.03em;
+  font-size: clamp(28px, 3vw, 44px);
+  font-weight: 300;
+}
+.still-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+.still-footer nav a:hover {
+  color: var(--accent);
+}
+.still-rights {
+  color: var(--ink-3);
+}
+
+/* The 404 (components/not-found.tsx) */
+.not-found {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: var(--gutter);
+  font-size: 18px;
+  font-weight: 300;
+}
+.not-found a {
+  color: var(--accent);
+}
+html:has(.not-found) body {
+  cursor: auto;
+}

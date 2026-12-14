@@ -10,6 +10,13 @@ export type Experiment = {
 
 export const EXPERIMENTS: Experiment[] = [
   {
+    path: "/thread/",
+    title: "One Thread",
+    summary: "One scroll through six worlds on a red thread: volumetric fog, a cracking egg, a mannequin that wakes and flies.",
+    tools: "three.js · WebGL2 post-processing · Web Audio",
+    poster: "/posters/thread.jpg",
+  },
+  {
     path: "/syllabus/",
     title: "Syllabus",
     summary: "A season of lectures on how these experiments move: a modular word, pinned grid scenes and pictures that ripple under the pointer.",

@@ -85,6 +85,8 @@ A part hidden with `visibility: hidden` until it scrolls in cannot take focus, s
 - On `focusin`, a frame later, if the element is outside the window, jump there without easing. In a sideways
   stretch, turn its place in the row into a scroll position. In a pinned scene the target moves as you
   scroll: look again every 80 ms until it is in view.
+- A sticky or sideways screen needs `overflow: clip`, not `hidden`: focus scrolls a hidden box by itself, on top of your
+  own jump, and the row stays shifted.
 - Test by pressing Tab through the whole page twice and asserting that each focused box is in the window.
 
 ## Gaps that the scene fills ("press runs")

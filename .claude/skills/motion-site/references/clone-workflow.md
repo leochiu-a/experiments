@@ -15,12 +15,18 @@ It saves same-origin files only. A site made in Webflow or a similar builder kee
 custom bundle on other hosts and much of its script inline: list every `<script src>` and stylesheet in the
 HTML, and save and prettify those that are the site's own. GSAP code there reads like a spec; take eases,
 durations and start/end positions from it, and write your own.
+A small loader script may fetch the real bundle: if what was saved is only a few KB and holds no selectors of the page, read
+it for the next address (or list the scripts in the browser's network requests) and save that one too.
 
 The page may scroll inside an element, not the window: `scrollY` stays 0, and `settle`, `wheelThrough` and
 `section-shots.mjs` see a page one screen tall. Look for an `overflow: auto` wrapper first; then drive it with
 `page.mouse.wheel` and read that element's `scrollTop`. In your own build prefer the window.
 
+A page with video or trackers may never fire `load`: use `domcontentloaded` and a wait. Split a long capture into two
+ranges in parallel; more at once starves the page's own animation and the frames lie.
+
 The scripts wait a fixed time after load. If an opening runs longer, wait for its end state before the first shot.
+A cookie card is the user's to answer: hide it with injected CSS, do not press it.
 
 Pages that settle on sections pull small steps back. Capture in steps of most of a window (700 px at 900) and
 check that the saved offsets differ.

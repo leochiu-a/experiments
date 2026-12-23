@@ -13,7 +13,7 @@ fits, use that; it is less work.
 | Head, hands, feet, hair, rocks | distance fields, meshed once by a script | `apps/inkwell/scripts/sculpt.mjs` |
 | A hand (or limb) that changes pose | the same, bound to bones | `apps/spare/scripts/hand.mjs`, `src/engine/hand.ts` |
 | A town, garden or room seen from one side | Blender script, rendered to one picture | `apps/spare/scripts/blender/` |
-| Photographs of a house, rooms, coast, flowers | the same, with a shared kit | `apps/eave/scripts/blender/` |
+| Photographs of a house, rooms, coast, flowers; a camera flight round it | the same, with a shared kit | `apps/eave/scripts/blender/`, `apps/tethera/scripts/blender/` |
 | Photographs of a made object: signs, packs, parts, a workbench | a path tracer in a fragment shader | `apps/flapjack/scripts/photos/` |
 | Robes, capes, sleeves, flags | a function of (u, v, time) | `assets/starters/cloth.ts` |
 | Bottles, glasses, columns, limbs | `THREE.LatheGeometry` from a profile | `apps/inkwell/src/engine/props.ts` |
@@ -59,6 +59,9 @@ When a scene is seen from one side and holds hundreds of things, render it once
   change without a new render, and one picture can stand on a flat colour.
 - Realism came from repetition with variation: thousands of instanced leaves and petals, bevels on every edge,
   stone in courses, grass near the camera. Night is the same scene with warm light inside and a dim blue sky.
+- A film of a building is the same scene with a camera on a path (`apps/tethera/scripts/blender/lodge.py`): the first and last
+  frame then match the stills. Build repeated bays as instances and let haze grow with distance; it hides where the
+  landscape ends. Render the film **after** the stills: two renders on one GPU each take several times as long.
 - Queue the final renders in the background and build the page meanwhile; one took 1–2 minutes on an M3.
 - Look at the wide and the portrait crop before the final render, and keep the subject inside both.
 

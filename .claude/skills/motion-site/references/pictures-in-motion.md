@@ -100,5 +100,6 @@ A render without a sky can stand on the page's own colour: the section above run
   same timeline so text and picture stay together.
 - 12 frames per second is enough for quick action; a slow passage that fills a long scroll needs 24, or
   each frame is visible as a step.
+- A slow camera flight needs few: 72 frames (4.6 MB at 1440) carry Tethera's opening; phones get a still.
 - Check the weight: Crumb is 683 frames. For portrait screens choose which part the crop keeps.
 - With motion off, show a few chosen frames as pictures with their copy (Crumb itself does not do this yet).

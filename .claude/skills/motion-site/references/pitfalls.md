@@ -38,6 +38,8 @@
 | Canvas title drawn lowercase, letters misplaced | Letters taken from `textContent`, which ignores CSS `text-transform` | Apply the computed `textTransform` before `fillText` |
 | 3D letter renders upside down | Font paths are y-down; three.js shapes are y-up | Negate y on the path commands before building the shape |
 | Every page link costs a 307 | Prerendered `/profile` is written as `profile/index.html` | Link (and prefetch) the trailing-slash URL |
+| Opening waits for ever, or only a timeout ends it | A callback inside `Promise.all` returned a GSAP tween. Tweens are thenable, and one that is overwritten never resolves | Return nothing from the callback (braces round the call); wrap waits as `new Promise(done => gsap.delayedCall(s, done))` |
+| Hydration error: a "next" link differs between server and client | Item found with `list.indexOf(item)`; the router hands the client a serialised copy, so the index is −1 | Look it up by its id or slug |
 | Page cannot scroll with motion off | Module moves a `position: fixed` page and sets `body` height itself | Still CSS: `position: relative` on that page |
 | Shared bottom bar covers the clone's own bottom-centre UI | Fixed offset for every page | Per-page CSS variable for the bar's offset; check every page at 1440 and 390 |
 | Skill script "Cannot find playwright" at a pnpm repo root | pnpm installs into each package, not the root | Run from the package that depends on Playwright |

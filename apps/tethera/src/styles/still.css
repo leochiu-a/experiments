@@ -1,0 +1,108 @@
+/* Reduced motion: nothing is pinned, nothing drifts, and every state is reached without moving. */
+
+html[data-motion="off"] {
+  scroll-behavior: auto;
+
+  & .hero {
+    height: 200svh;
+  }
+
+  & .hero__stage {
+    position: relative;
+  }
+
+  & .hero__behind {
+    display: none;
+  }
+
+  & .hero__over {
+    height: 100svh;
+  }
+
+  & [data-film] {
+    display: none;
+  }
+
+  & :is(.stay, .stay__stage, .stay__sky) {
+    height: auto;
+  }
+
+  & .stay__sky {
+    display: block;
+    position: relative;
+  }
+
+  & .stay__stage {
+    display: block;
+    position: relative;
+  }
+
+  & .stay__moon {
+    display: block;
+    position: relative;
+  }
+
+  & .stay__zone--a {
+    height: 100svh;
+  }
+
+  & .stay__zone--b {
+    top: 100svh;
+  }
+
+  & .stay__scene {
+    position: absolute;
+    top: 100svh;
+    height: 60svh;
+  }
+
+  & .stay__title {
+    position: relative;
+    height: 60svh;
+  }
+
+  & .end {
+    height: 100svh;
+  }
+
+  &
+    :is(
+      .roll > span,
+      .circle svg,
+      .round,
+      .reason img,
+      .reason__info,
+      .note img,
+      .head,
+      .seasons__knob .icon
+    ) {
+    transition: none;
+  }
+
+  & .hum[aria-pressed="true"] i {
+    animation: none;
+    scale: 1 2;
+  }
+
+  & .belt__part:last-child {
+    display: none;
+  }
+
+  @media (min-width: 992px) {
+    /* The reasons are a row to scroll sideways by hand. */
+    & .stay__row {
+      position: relative;
+      top: auto;
+      left: 0;
+      width: auto;
+      margin: 0;
+      padding: 0 calc(16 * var(--u)) calc(40 * var(--u));
+      gap: calc(24 * var(--u));
+      overflow-x: auto;
+    }
+
+    & .stay__row li {
+      flex: none;
+    }
+  }
+}

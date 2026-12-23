@@ -20,6 +20,7 @@
     "orbit": "workspace:*",
     "spare": "workspace:*",
     "syllabus": "workspace:*",
+    "tethera": "workspace:*",
     "thread": "workspace:*"
   },
   "devDependencies": {

@@ -721,6 +721,9 @@ importers:
       syllabus:
         specifier: workspace:*
         version: link:../syllabus
+      tethera:
+        specifier: workspace:*
+        version: link:../tethera
       thread:
         specifier: workspace:*
         version: link:../thread
@@ -850,6 +853,70 @@ importers:
       playwright:
         specifier: ^1.66.0
         version: 1.66.0
+      typescript:
+        specifier: ^5
+        version: 5.9.3
+      vite:
+        specifier: ^8.4.2
+        version: 8.4.2(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
+
+  apps/tethera:
+    dependencies:
+      '@experiments/site-bar':
+        specifier: workspace:*
+        version: link:../../packages/site-bar
+      '@fontsource/forum':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/michroma':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@tanstack/react-router':
+        specifier: ^1.171.0
+        version: 1.171.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@tanstack/react-start':
+        specifier: ^1.170.1
+        version: 1.170.1(@types/react@19.3.3)(esbuild@0.28.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.4.0)(supports-color@10.2.2)(vite@8.4.2(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+      gsap:
+        specifier: ^3.15.1
+        version: 3.15.1
+      lenis:
+        specifier: ^1.3.0
+        version: 1.3.30(react@19.3.1)
+      react:
+        specifier: 19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: 19.3.1
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@cloudflare/vite-plugin':
+        specifier: ^2.0.1
+        version: 2.0.3(@types/node@20.19.43)(vite@8.4.2(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(workerd@1.20261208.1)
+      '@fontsource/unbounded':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@types/node':
+        specifier: ^20
+        version: 20.19.43
+      '@types/react':
+        specifier: ^19
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: ^19
+        version: 19.3.0(@types/react@19.3.3)
+      '@vitejs/plugin-react':
+        specifier: ^6.3.1
+        version: 6.3.1(vite@8.4.2(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+      opentype.js:
+        specifier: ^2.0.2
+        version: 2.0.2
+      playwright:
+        specifier: ^1.66.0
+        version: 1.66.0
+      sharp:
+        specifier: ^0.35.5
+        version: 0.35.5(@types/node@20.19.43)
       typescript:
         specifier: ^5
         version: 5.9.3
@@ -1296,6 +1363,9 @@ packages:
   '@fontsource/dm-mono@5.3.1':
     resolution: {integrity: sha512-yoXra+9ITIeHYnFfAxL99LyS3kbDsELwTDeO4V4S9NejRdZotGggEz40tr/a6zg0CO/pvLqw1FoySRgicng6Wg==}
 
+  '@fontsource/forum@5.3.1':
+    resolution: {integrity: sha512-X9suujOWCk3m6Dlpbvwf5XJPm1XrAwLBhNLiFGcGjDtnON11fNZl+TTwWp98DsM9uDaBkXkTJfyYRUQkHrB/wQ==}
+
   '@fontsource/fragment-mono@5.3.1':
     resolution: {integrity: sha512-qTMz0MoKqmYmqAEetMdeLjVjqG82Kn8h6kEIXdhU7YWzdWuPjSatB0/JjPztmCyovPFU6+un4JRa379HV1dzdQ==}
 
@@ -1308,8 +1378,14 @@ packages:
   '@fontsource/instrument-serif@5.3.1':
     resolution: {integrity: sha512-Z1xRLMeqGfl774ebhwMG7LeOjheQVb/y8vonL7stYirkT/tKA506JJr2Pa0gwHBaiYMMf6CN+cw9bpPhBKdhHQ==}
 
+  '@fontsource/michroma@5.3.1':
+    resolution: {integrity: sha512-02TsooD/EBlsHUoYR2XUrr3oyAivHKzzOtf9oF1p6qAtjY6PbwlMzNZ1FysB6GO8Ze7DKu7UK4zrm+DUuLt3KQ==}
+
   '@fontsource/pinyon-script@5.3.1':
     resolution: {integrity: sha512-lvUyvf5/mXGIUbzA2qxtnXT2o8scyLDXfpP0Fa3mbLQE0/qwg13KZSW+A2rwMWjSXNOXGbfkfJmMcwpCXuWX1g==}
+
+  '@fontsource/unbounded@5.3.1':
+    resolution: {integrity: sha512-X1xvgcIEPHZ3CdsDlp/s7F8LNNg6IzuIuGKqd8QU6MHcrD9J2+AL3kcb/KO8M+4mS4aS9fEnKrEGWDt4sSK0Ew==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -3226,6 +3302,8 @@ snapshots:
 
   '@fontsource/dm-mono@5.3.1': {}
 
+  '@fontsource/forum@5.3.1': {}
+
   '@fontsource/fragment-mono@5.3.1': {}
 
   '@fontsource/ibm-plex-mono@5.3.2': {}
@@ -3234,7 +3312,11 @@ snapshots:
 
   '@fontsource/instrument-serif@5.3.1': {}
 
+  '@fontsource/michroma@5.3.1': {}
+
   '@fontsource/pinyon-script@5.3.1': {}
+
+  '@fontsource/unbounded@5.3.1': {}
 
   '@img/colour@1.1.0': {}
 

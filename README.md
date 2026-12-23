@@ -21,6 +21,7 @@ Live at [experiments.leochiu.com](https://experiments.leochiu.com).
 | `apps/spare` | `/spare/`: a scrolled story about the hour nobody booked, from a full day to an idle town | 3208 |
 | `apps/eave` | `/eave/`: a house for swallows, with an arch for a curtain and a list of nests | 3209 |
 | `apps/flapjack` | `/flapjack/`: a workshop of flip-dot boards, shaded with one 4 × 4 letter | 3210 |
+| `apps/tethera` | `/tethera/`: a rest house for counted sheep, woven out of upright threads | 3211 |
 | `apps/site` | all of the above, as the one Worker | 3200 (preview) |
 
 | [Contour](https://experiments.leochiu.com/contour/) | [The Fold](https://experiments.leochiu.com/fold/) |
@@ -34,6 +35,8 @@ Live at [experiments.leochiu.com](https://experiments.leochiu.com).
 | ![Inkwell's desert panel: a robed figure on stone steps before a red disc, drawn in ink lines](docs/screenshots/inkwell.jpg) | ![Spare's second act: a raised hand behind panes of broken glass with sums about the hours of a week, on a red curtain](docs/screenshots/spare.jpg) |
 | [Eave](https://experiments.leochiu.com/eave/) | [Flapjack](https://experiments.leochiu.com/flapjack/) |
 | ![Eave's first view: a stone house with bougainvillea around a pool under a deep blue sky, titled "Under the eaves"](docs/screenshots/eave.jpg) | ![Flapjack's first view: a wall of large painted discs turning in the dark behind the title "A sign workshop for boards that flip and never glow"](docs/screenshots/flapjack.jpg) |
+| [Tethera](https://experiments.leochiu.com/tethera/) | |
+| ![Tethera's opening scrolled halfway: a hill, a spruce and a cloud woven out of upright bars around a small picture of the lodge](docs/screenshots/tethera.jpg) | |
 
 Every experiment carries the same bar at the bottom of the page (`packages/site-bar`): back to
 the index, its source on GitHub, and for a clone, a link to the original site.

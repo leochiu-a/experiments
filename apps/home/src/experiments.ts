@@ -10,6 +10,14 @@ export type Experiment = {
 
 export const EXPERIMENTS: Experiment[] = [
   {
+    path: "/tethera/",
+    title: "Tethera",
+    summary:
+      "A rest house for counted sheep: hills, clouds and a flock woven out of upright threads, and a moon that opens until the page is light.",
+    tools: "GSAP · Lenis · WebGL2 bar weave · Blender",
+    poster: "/posters/tethera.jpg",
+  },
+  {
     path: "/flapjack/",
     title: "Flapjack",
     summary:

@@ -1,0 +1,151 @@
+/* The notes, one note, and the page that is not there. */
+
+.notes {
+  position: relative;
+  min-height: 100svh;
+  padding: calc(120 * var(--u)) 0 calc(260 * var(--u));
+}
+
+.notes__grid {
+  display: grid;
+  gap: calc(56 * var(--u)) calc(16 * var(--u));
+  margin-top: calc(60 * var(--u));
+  padding-inline: var(--off);
+}
+
+.story {
+  position: relative;
+  padding: calc(120 * var(--u)) var(--off) calc(200 * var(--u));
+}
+
+.story__head {
+  display: grid;
+  gap: calc(22 * var(--u));
+  justify-items: center;
+  text-align: center;
+}
+
+.story__view {
+  position: relative;
+  height: calc(420 * var(--u));
+  margin-top: calc(48 * var(--u));
+  overflow: hidden;
+}
+
+.story__body {
+  display: grid;
+  gap: calc(44 * var(--u));
+  justify-items: center;
+  margin-top: calc(56 * var(--u));
+}
+
+.story__body > svg {
+  width: calc(56 * var(--u));
+}
+
+.story__body blockquote {
+  text-align: center;
+  text-wrap: balance;
+}
+
+.story__list {
+  width: 100%;
+}
+
+.story__picture {
+  width: 100%;
+  aspect-ratio: 1.6;
+  overflow: hidden;
+}
+
+.story__next {
+  display: grid;
+  gap: calc(20 * var(--u));
+  margin-top: calc(90 * var(--u));
+}
+
+.lost {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+}
+
+.lost__scene {
+  position: absolute;
+  inset: 0;
+  /* Leaves the header a quiet ground. */
+  mask-image: linear-gradient(transparent calc(56 * var(--u)), #000 calc(200 * var(--u)));
+}
+
+.lost__text {
+  position: relative;
+  display: grid;
+  gap: calc(22 * var(--u));
+  justify-items: center;
+  width: fit-content;
+  margin: 20svh auto 0;
+  padding: calc(24 * var(--u));
+  background: var(--plum);
+  text-align: center;
+}
+
+@media (min-width: 992px) {
+  .notes {
+    padding-top: calc(170 * var(--u));
+    padding-bottom: calc(420 * var(--u));
+  }
+
+  .notes .edge,
+  .story .edge {
+    height: calc(300 * var(--u));
+  }
+
+  .notes__grid {
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: calc(100 * var(--u));
+  }
+
+  .notes__grid .note__view {
+    aspect-ratio: 459 / 344;
+  }
+
+  .story {
+    padding-top: calc(140 * var(--u));
+    padding-bottom: calc(420 * var(--u));
+  }
+
+  .story.dark {
+    padding-bottom: calc(140 * var(--u));
+  }
+
+  .story__head {
+    width: calc(928 * var(--u));
+    margin-inline: auto;
+  }
+
+  .story__head .s4 {
+    width: calc(688 * var(--u));
+  }
+
+  .story__view {
+    height: calc(800 * var(--u));
+    margin-top: calc(80 * var(--u));
+  }
+
+  .story__body {
+    width: calc(928 * var(--u));
+    margin: calc(110 * var(--u)) auto 0;
+    gap: calc(80 * var(--u));
+  }
+
+  .story__body > p,
+  .story__list {
+    width: calc(568 * var(--u));
+  }
+
+  .story__next {
+    width: calc(928 * var(--u));
+    margin: calc(140 * var(--u)) auto 0;
+  }
+}

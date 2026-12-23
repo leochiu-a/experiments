@@ -30,6 +30,7 @@
 | No scene after motion off → on | Same canvas reused after `loseContext()` | New canvas per start (gl2-stage creates its own) |
 | Straight seams in a procedural hillshade | Value noise | Gradient noise (`simplex-noise`) |
 | Screenshots of a scene mid-ease, or "at rest" while still moving | Fixed waits; SwiftShader frames longer than the wait | Wait for the eased value to hold for time **and** frames (`waitForStill`) |
+| Build looks unstyled, all assets 404 or 500, right after a rebuild | The preview server still holds the old list of files | Restart the preview after every build, before judging a screenshot |
 | Preview pane shows the wrong project | Desktop preview reads only the workspace root's launch.json | Add a named entry there for the subfolder project |
 | Hydration error on the inline pre-paint script | Script built with `fn.toString()`: the bundler emits different source on server and client | Render it once on the server with the framework's once-only inline script (TanStack `ScriptOnce`) |
 | React error #419 on every page, prerendered HTML has an empty `<template>` instead of the page | A module on the server starts a timer while it loads; Workers forbid that. GSAP does when plugins or eases are registered | Register inside `if (typeof document !== "undefined")`; search the build log for "Error in renderToReadableStream" |

@@ -16,6 +16,12 @@ custom bundle on other hosts and much of its script inline: list every `<script 
 HTML, and save and prettify those that are the site's own. GSAP code there reads like a spec; take eases,
 durations and start/end positions from it, and write your own.
 
+The page may scroll inside an element, not the window: `scrollY` stays 0, and `settle`, `wheelThrough` and
+`section-shots.mjs` see a page one screen tall. Look for an `overflow: auto` wrapper first; then drive it with
+`page.mouse.wheel` and read that element's `scrollTop`. In your own build prefer the window.
+
+The scripts wait a fixed time after load. If an opening runs longer, wait for its end state before the first shot.
+
 Pages that settle on sections pull small steps back. Capture in steps of most of a window (700 px at 900) and
 check that the saved offsets differ.
 

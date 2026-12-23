@@ -1,7 +1,7 @@
 # Pictures in motion
 
 Contents: which way · changing one picture for another · a picture under the pointer · opening a picture
-into its page · a mask that opens onto the page · cut-outs that sway · day and night · a clip scrubbed by
+into its page · rows that open in place · a mask that opens onto the page · cut-outs that sway · day and night · a clip scrubbed by
 the scroll
 
 For sites whose content is photographs, work or footage. The apps named here are the evidence: open them
@@ -14,6 +14,7 @@ for working numbers.
 | Slides change with a liquid or torn edge | two textures and a displacement map on a full-screen quad | `apps/orbit/src/engine/gl.js` |
 | Pictures react to the pointer | one plane per picture, laid over its DOM box | `apps/syllabus/src/engine/media.js` |
 | A thumbnail becomes the page's cover | one mesh that moves between two rectangles | `apps/orbit/src/engine/project-open.js` |
+| A list row opens and its thumbnails grow | GSAP Flip on the same elements | `apps/flapjack/src/engine/cases.ts` |
 | A shape opens in a cover | CSS masks moved by two custom properties | `apps/eave/src/engine/curtain.ts` |
 | Plants or cloth at the page's edge move in the wind | one WebGL context, copied to a 2D canvas each | `apps/eave/src/engine/sway.ts` |
 | Objects transform as the reader scrolls (food, product) | video cut into frames, drawn on a 2D canvas | `apps/crumb/src/lib/sequence.ts` |
@@ -47,6 +48,19 @@ what screen readers get.
   deep link renders the open page at once. `apps/orbit` does not do this; `apps/fold`
   (`components/shell/roll.ts`) shows the history handling for animated page changes.
 - Swap to the real `<img>` once it has landed and decoded.
+
+## Rows that open in place
+
+A list of work where a row grows and its small pictures become a strip to drag:
+
+- One markup, two layouts chosen by an attribute on the row. Record the pictures (`Flip.getState`), set the
+  attribute, `Flip.from` with a small stagger, and tween the row's height from the old one to `scrollHeight`, then
+  clear it. `ScrollTrigger.refresh()` once, after it has settled.
+- The whole row is pressed, but the name is the `<button aria-expanded>`; ignore presses on links and on the open strip
+  (the end of a drag). Keep the hidden part `inert`. A strip laid over the row needs `pointer-events: none` around it,
+  or it covers the button.
+- Arrow keys move the open strip. Take only sideways wheel movement, so the page still scrolls over it.
+- On phones do not open: the strip is always there to swipe and the row is a link to its page.
 
 ## A mask that opens onto the page
 

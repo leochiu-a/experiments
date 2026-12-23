@@ -1,6 +1,6 @@
 # Figures, props and clothes without model files
 
-Contents: which way · sculpting with distance fields · a hand that moves · places rendered in Blender ·
+Contents: which way · sculpting with distance fields · a hand that moves · places rendered in Blender · product photographs from a shader ·
 clothes · holding things
 
 For when the reference uses scanned or licensed models you cannot ship. If a freely licensed model
@@ -14,6 +14,7 @@ fits, use that; it is less work.
 | A hand (or limb) that changes pose | the same, bound to bones | `apps/spare/scripts/hand.mjs`, `src/engine/hand.ts` |
 | A town, garden or room seen from one side | Blender script, rendered to one picture | `apps/spare/scripts/blender/` |
 | Photographs of a house, rooms, coast, flowers | the same, with a shared kit | `apps/eave/scripts/blender/` |
+| Photographs of a made object: signs, packs, parts, a workbench | a path tracer in a fragment shader | `apps/flapjack/scripts/photos/` |
 | Robes, capes, sleeves, flags | a function of (u, v, time) | `assets/starters/cloth.ts` |
 | Bottles, glasses, columns, limbs | `THREE.LatheGeometry` from a profile | `apps/inkwell/src/engine/props.ts` |
 | A body that is posed and flies | lathed limbs on a small bone rig | `apps/thread/src/engine/mannequin.ts` |
@@ -60,6 +61,20 @@ When a scene is seen from one side and holds hundreds of things, render it once
   stone in courses, grass near the camera. Night is the same scene with warm light inside and a dim blue sky.
 - Queue the final renders in the background and build the page meanwhile; one took 1–2 minutes on an M3.
 - Look at the wide and the portrait crop before the final render, and keep the subject inside both.
+
+## Product photographs from a shader
+
+For geometric objects a path tracer over distance fields (~250 lines of GLSL, run by Playwright on the real GPU, one
+frame per sample, added up in a float texture) makes photographs in seconds, with no Blender. Not for plants, cloth or
+faces.
+
+- What reads as a photograph: a soft lamp of real size, four bounces, depth of field, a coloured seamless wall, wear
+  and variation per part, and a filmic curve. Vary camera and scene, not only colour, or the set looks like one picture.
+- Repeat by cell (`floor(p / cell)`) for thousands of parts. A cell knows only its own part, so **no step may be longer
+  than the distance to the nearest neighbour outside it**: dark smudges and holes are steps that jumped into one. Cap by the
+  distance to the cell's border plus the smallest gap; far away, treat the whole field as one slab.
+- Raising the iteration count does not cure those smudges. Find which bound is too generous.
+- Split a run by name so a fix renders only what it touched, and look at all of it as one sheet.
 
 ## Clothes
 

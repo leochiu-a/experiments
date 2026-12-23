@@ -31,11 +31,12 @@ const inline = { styles: [], scripts: [] };
 const bare = new Set();
 
 // Specifiers of `import … from "x"`, `import "x"`, `export … from "x"` and `import("x")`.
-const IMPORTS = /(?:\bimport\s*(?:[\w*{}\s,$]+\s*from\s*)?|\bexport\s*[\w*{}\s,$]+\s*from\s*|\bimport\s*\(\s*)["']([^"']+)["']/g;
+// Minifiers also write import(`x`); one with a ${…} inside cannot be known here.
+const IMPORTS = /(?:\bimport\s*(?:[\w*{}\s,$]+\s*from\s*)?|\bexport\s*[\w*{}\s,$]+\s*from\s*|\bimport\s*\(\s*)(["'`])([^"'`$]+)\1/g;
 
 function moduleImports(body, url) {
   const found = [];
-  for (const [, spec] of body.matchAll(IMPORTS)) {
+  for (const [, , spec] of body.matchAll(IMPORTS)) {
     if (/^(\.{0,2}\/|https?:)/.test(spec)) {
       const target = new URL(spec, url);
       if (target.origin === origin) found.push(target.href);

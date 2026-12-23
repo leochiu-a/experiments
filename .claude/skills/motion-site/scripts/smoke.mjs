@@ -73,7 +73,9 @@ for (const route of paths) {
     return out;
   }, typeof options.state === "string" ? options.state : "");
   // A cover that nobody lifted has no errors: the window is one flat colour and compresses to almost nothing.
-  if ((await page.screenshot()).length < 9000) problems.push("the window is one flat colour (a cover left down?)");
+  // A long opening looks the same for a while, so look again before saying so.
+  const flat = async () => (await page.screenshot()).length < 9000;
+  if ((await flat()) && (await page.waitForTimeout(6000), await flat())) problems.push("the window is one flat colour (a cover left down?)");
   const pending = [...open.values()];
   if (problems.length || pending.length) failed = true;
   console.log(`\n${route}  HTTP ${response?.status()}  opened at y=${openedAt}`);

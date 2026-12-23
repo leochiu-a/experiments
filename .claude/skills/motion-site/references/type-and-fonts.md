@@ -55,6 +55,13 @@ A substitute font changes how many lines a fitted headline takes; check fitted h
   so lines don't reflow mid-animation.
 - First client render must equal the server's still markup; go live after mount.
 
+## Scrambled labels
+
+Short mono labels that flip in: write noise characters from left to right, and the real ones behind them 0.2 s
+later, half a second at most (`apps/flapjack/src/engine/reveal.ts`). Keep brackets and spaces fixed. Only for a
+monospaced face, or the line jitters. Store the real text on the element, so a scramble cut short never leaves noise, and
+make every later change of that text go through the same function: a running one overwrites a plain `textContent`.
+
 ## Type in the scene
 
 Lettering that burns, glows or arrives out of a blur belongs on the canvas (`apps/spare/src/engine/words.ts`):

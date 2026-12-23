@@ -1,7 +1,7 @@
 # Scroll and time
 
 Contents: smooth scroll · scroll → value · easing toward a target · pinned ("held") sections ·
-a sideways stretch · settling · header colours · keyboard · press-run gaps · loops · timelines and intros · navigation glides · viewport units · CSS-first options
+a sideways stretch · docking cards · settling · header colours · keyboard · press-run gaps · loops · timelines and intros · navigation glides · viewport units · CSS-first options
 
 ## Smooth scroll (Lenis)
 
@@ -56,6 +56,13 @@ The section is as tall as its row is wide; the row sits in a `position: sticky` 
   vertical position never changes. The same goes for parallax inside the row.
 - On phones and with motion off, lay the same markup out vertically. Build the scenes per width with
   `gsap.matchMedia()` so crossing the breakpoint takes the old ones down.
+
+## Cards that dock at the edge
+
+Small cards that ride up with their section and stack at the top corner: `position: fixed`, and each frame
+`y = max(next free place in the stack, its section's top)`, adding up the cards' real heights
+(`apps/flapjack/src/engine/docks.ts`). Reading the height each frame lets a card fold while the ones under it follow.
+Fold a card by itself once the reader is most of a window past its docking, and never again after they pressed it.
 
 ## Settling on a whole screen
 

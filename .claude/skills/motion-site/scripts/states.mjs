@@ -5,6 +5,7 @@
 // Usage: node <skill>/scripts/states.mjs <baseUrl> <path> [path...]
 //          [--toggle 'document.querySelector("[data-motion-switch]").click()']
 //          [--deep "/#work,/about/#team"] [--state 'document.documentElement.dataset'] [--width 1440]
+//          [--ready '!("loading" in document.documentElement.dataset)']   (wait for this, up to 20 s)
 //
 // Read the report against the spec's "Fallbacks and states": under reduced motion and motion off,
 // expect 0 WebGL contexts and no intro; without WebGL, no errors and the still versions shown;
@@ -38,6 +39,9 @@ async function visit(browser, url, context = {}) {
     };
   });
   await page.goto(url, { waitUntil: "load" });
+  if (typeof options.ready === "string") {
+    await page.waitForFunction(options.ready, null, { timeout: 20000 }).catch(() => errors.push("never ready"));
+  }
   await page.waitForTimeout(1500);
   return { page, errors };
 }

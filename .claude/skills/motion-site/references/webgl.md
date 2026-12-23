@@ -1,10 +1,10 @@
 # WebGL: raw WebGL2 and three.js
 
-Many scenes in one scrolling page: `scrolling-worlds.md`. One canvas that is the whole page: `gated-stories.md`. A drawn look: `ink-drawing.md`. Models without
+Many scenes in one scrolling page: `scrolling-worlds.md`. One canvas that is the whole page: `gated-stories.md`. One object through a long scroll: `one-object-story.md`. A drawn look: `ink-drawing.md`. Models without
 files: `figures-in-code.md`.
 
 Contents: choosing · stage rules (both) · page-as-a-plane (DOM ↔ 3D handoff) · DOM → texture ·
-cameras · post pass (lens, grading, grain) · materials that look printed · interaction (picking,
+cameras · post pass (lens, grading, grain) · materials that look printed · relief · interaction (picking,
 physics) · performance · debugging · three.js specifics
 
 ## Choosing
@@ -102,6 +102,15 @@ Render the scene into an offscreen target whose alpha channel stores normalised 
 - Crumpled paper: subdivide a grid, displace by a ridged noise of the crumple amount, recompute
   normals per face for crisp facets; flatten by lerping displacement to 0.
 
+## Relief from a height function
+
+- Do not take `dFdx(height(p))`: it is constant over 2 × 2 pixels and shows as blocks. Take the derivatives of the
+  **position**, sample the height again at `p + dFdx(p)` and `p + dFdy(p)`, and build the slope from the differences.
+- A threshold on value noise draws little squares along its lattice. For pits or grains put one ball in some
+  cells of a lattice, small enough never to leave its cell: one cell to look at, round, and cheaper than the noise.
+- Pits lit from below look like bumps. Darken their floor as well as shading their walls.
+- Fade the relief with `length(dFdx(p))`, or it sparkles far away.
+
 ## Interaction
 
 - Picking: render object ids to a small offscreen target and `readPixels` once per click (not per
@@ -175,4 +184,8 @@ Render the scene into an offscreen target whose alpha channel stores normalised 
 - GLSL shared by both stages: `dFdx`/`fwidth` do not exist in the vertex stage, and macro names starting
   with `GL_` are reserved. Both fail only when the shader compiles.
 - `PCFSoftShadowMap` is gone in 0.187 (a warning, and PCF instead): use `PCFShadowMap`.
-- Compile before showing: `await renderer.compileAsync(scene, camera)` for each scene, then draw it once.
+- Compile before showing: `await renderer.compileAsync(scene, camera)` for each scene, **then draw it once**: the GPU
+  finishes a program at its first drawing, so without that the page halts in mid-scroll. What comes later in the story can
+  be drawn one part a frame, all parts visible, into a scissor of one pixel (`warm()` in `apps/orlo/src/engine/director.ts`).
+  The system keeps compiled shaders between runs, so a second test looks fine; add a random constant to every
+  fragment shader in the test (wrap `shaderSource`) to see a first visit.

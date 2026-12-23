@@ -1,6 +1,6 @@
 # Figures, props and clothes without model files
 
-Contents: which way · sculpting with distance fields · a hand that moves · places rendered in Blender · product photographs from a shader ·
+Contents: which way · sculpting with distance fields · a hand that moves · places rendered in Blender · a set with its light baked · product photographs from a shader ·
 clothes · holding things
 
 For when the reference uses scanned or licensed models you cannot ship. If a freely licensed model
@@ -15,6 +15,7 @@ fits, use that; it is less work.
 | Products: photographs, cut-outs, a live model and line drawings of the same thing | Blender, one builder per product (`products-in-the-hand.md`) | `apps/umbel/scripts/blender/` |
 | A town, garden or room seen from one side | Blender script, rendered to one picture | `apps/spare/scripts/blender/` |
 | Photographs of a house, rooms, coast, flowers; a camera flight round it | the same, with a shared kit | `apps/eave/scripts/blender/`, `apps/tethera/scripts/blender/` |
+| A table, room or set the camera moves through live | the same scene, its light baked to a few pictures | `apps/orlo/scripts/blender/bench.py` |
 | Photographs of a made object: signs, packs, parts, a workbench | a path tracer in a fragment shader | `apps/flapjack/scripts/photos/` |
 | Robes, capes, sleeves, flags | a function of (u, v, time) | `assets/starters/cloth.ts` |
 | Bottles, glasses, columns, limbs | `THREE.LatheGeometry` from a profile | `apps/inkwell/src/engine/props.ts` |
@@ -65,6 +66,19 @@ When a scene is seen from one side and holds hundreds of things, render it once
   landscape ends. Render the film **after** the stills: two renders on one GPU each take several times as long.
 - Queue the final renders in the background and build the page meanwhile; one took 1–2 minutes on an M3.
 - Look at the wide and the portrait crop before the final render, and keep the subject inside both.
+
+## A set with its light baked
+
+When the camera moves but the set does not, bake it: textures on simple shapes, no lights in the browser
+(`apps/orlo/scripts/blender/bench.py`: a table, a wall and some thirty things in about 1.4 MB of geometry and five pictures).
+
+- **Photograph the flat parts instead of baking them**: an orthographic camera square on to the table, mat or wall, with
+  everything in front hidden from the camera (`visible_camera = False`) but still casting shadow. It is denoised and
+  has no seams. Bake only the rest, joined into one mesh with one atlas.
+- Leave the live object out of the bake, shadow included, and add its shadow in the shader (`one-object-story.md`).
+- Write positions as Int16 and let the script print the sizes. Ship a half-size set of pictures to phones.
+- Exported pictures are used with `flipY = false` when the UVs come from glTF; black props are usually this.
+- Things that swap (an empty table, a pot on it) are separate meshes; shoot the table without them.
 
 ## Product photographs from a shader
 

@@ -50,3 +50,6 @@
 | Straight seam in a ring or radial effect | `atan` jumps at ±π, or the drawn arc starts with full strength | Measure the angle from the arc's start and fade both ends |
 | Labels unreadable for a moment while the scene changes | The dark/light switch is tied to the act, not to what is on screen | Switch on the value that changes the picture; check a screenshot half-way |
 | Fixed controls "not visible" to Playwright | A zero-size wrapper around fixed children | Wait with `state: "attached"`, or for the child |
+| Outlined or gradient-filled text disappears | `text-shadow` is painted over a background clipped to the text | `text-shadow: none` on that element |
+| Button in a pinned story looks right but cannot be clicked | A later part, still empty, lies over it | `one-object-story.md`: `pointer-events: none` on the parts |
+| `states.mjs` reports `data-loading` and y 0 for a heavy scene | SwiftShader takes seconds to compile it | `--ready '!("loading" in document.documentElement.dataset)'` |

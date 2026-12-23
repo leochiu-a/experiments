@@ -131,6 +131,7 @@ will be published (with a visible "clone of" credit), replace each of these:
 | Original | Replacement |
 |---|---|
 | Licensed fonts | Free near-matches (`@fontsource`); measure widths with font-width.mjs |
+| Headlines, claims, jokes, captions | Your own, not theirs with the noun changed. Before committing, print the reference's text beside yours and rewrite every line that has its shape. Match the length, so the layout still compares |
 | Names, bio, client work, photos | The user's own content: their projects, name, city, clock time zone |
 | Work pictures and covers | Screenshots of the user's own pages, cut by a script to the original's sizes and formats (avif/webp at the exact pixel sizes the modules expect); no cover shared by two slides |
 | Displacement / noise textures | Generated tiling value noise (a few octaves), written as jpg |

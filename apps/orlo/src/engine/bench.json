@@ -1,0 +1,28 @@
+{
+  "scale": 12,
+  "parts": {
+    "pot": {
+      "count": 10402,
+      "position": 0,
+      "uv": 83216,
+      "index": 124824,
+      "indices": 45336,
+      "wide": false
+    },
+    "props": {
+      "count": 53498,
+      "position": 215496,
+      "uv": 643480,
+      "index": 857472,
+      "indices": 167256,
+      "wide": false
+    },
+    "spines": {
+      "count": 12285,
+      "position": 1191984,
+      "index": 1290264,
+      "indices": 12285,
+      "wide": false
+    }
+  }
+}

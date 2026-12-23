@@ -689,6 +689,73 @@ importers:
         specifier: ^8.4.2
         version: 8.4.2(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
 
+  apps/orlo:
+    dependencies:
+      '@experiments/site-bar':
+        specifier: workspace:*
+        version: link:../../packages/site-bar
+      '@fontsource-variable/hanken-grotesk':
+        specifier: ^5.2.0
+        version: 5.3.1
+      '@fontsource-variable/literata':
+        specifier: ^5.2.0
+        version: 5.3.1
+      '@fontsource/dm-mono':
+        specifier: ^5.2.0
+        version: 5.3.1
+      '@tanstack/react-router':
+        specifier: ^1.171.0
+        version: 1.171.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@tanstack/react-start':
+        specifier: ^1.170.1
+        version: 1.170.1(@types/react@19.3.3)(esbuild@0.28.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.4.0)(supports-color@10.2.2)(vite@8.4.2(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+      lenis:
+        specifier: ^1.3.0
+        version: 1.3.30(react@19.3.1)
+      react:
+        specifier: 19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: 19.3.1
+        version: 19.3.1(react@19.3.1)
+      three:
+        specifier: ^0.187.0
+        version: 0.187.0
+    devDependencies:
+      '@cloudflare/vite-plugin':
+        specifier: ^2.0.1
+        version: 2.0.3(@types/node@20.19.43)(vite@8.4.2(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(workerd@1.20261208.1)
+      '@fontsource/caveat':
+        specifier: ^5.2.0
+        version: 5.3.1
+      '@types/node':
+        specifier: ^20
+        version: 20.19.43
+      '@types/react':
+        specifier: ^19
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: ^19
+        version: 19.3.0(@types/react@19.3.3)
+      '@types/three':
+        specifier: ^0.187.0
+        version: 0.187.0
+      '@vitejs/plugin-react':
+        specifier: ^6.3.1
+        version: 6.3.1(vite@8.4.2(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+      playwright:
+        specifier: ^1.66.0
+        version: 1.66.0
+      sharp:
+        specifier: ^0.35.5
+        version: 0.35.5(@types/node@20.19.43)
+      typescript:
+        specifier: ^5
+        version: 5.9.3
+      vite:
+        specifier: ^8.4.2
+        version: 8.4.2(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
+
   apps/site:
     dependencies:
       contour:
@@ -715,6 +782,9 @@ importers:
       orbit:
         specifier: workspace:*
         version: link:../orbit
+      orlo:
+        specifier: workspace:*
+        version: link:../orlo
       spare:
         specifier: workspace:*
         version: link:../spare
@@ -1403,6 +1473,9 @@ packages:
   '@fontsource-variable/inter-tight@5.3.1':
     resolution: {integrity: sha512-+MF6IfFFDb20tp/oy9Cux6tGv363Li5ctAYrEuSiJHvyTDF18fWzBKRDBfCpo1XYe9qYo3KA3zjJT0q6xP5X9g==}
 
+  '@fontsource-variable/literata@5.3.1':
+    resolution: {integrity: sha512-7RoXGs8zRVm1XR8YIkRrc07hTm+63elDGzMLqBpxI4k99USlITpRBhAYUK7gpl/rNY1ZrMGAdHbi9yg7omPthA==}
+
   '@fontsource-variable/mona-sans@5.3.1':
     resolution: {integrity: sha512-pPgji4uOmY32JI9zfn8C0mo/l6M0BohPoUkBzE7ZjrkEogAOYzNEBTCBNOnz7Jk2I+qtypDtuYIID+AQ34H87Q==}
 
@@ -1423,6 +1496,9 @@ packages:
 
   '@fontsource/bodoni-moda@5.3.1':
     resolution: {integrity: sha512-SeCxAaiOJ9/tiuM1RikmadXwyIoVyGP4oy8g9gWVCnbKn7ZPySLa9m1V7WPClFedTllxQcKPo4ZXG/8XOZnj3A==}
+
+  '@fontsource/caveat@5.3.1':
+    resolution: {integrity: sha512-iLWolDy4/kxYfQBOOfiTDNqTCKuGon5sU29GDXPyYJbR3FZABOpjQf+FTnEFhv7yCIY6klQZ1ex6oBi3umnSsQ==}
 
   '@fontsource/cormorant@5.3.1':
     resolution: {integrity: sha512-/HMHhJ30aHzIKfpcvfQNDxc3GLaFvtmVHSCGYGy5ySEw0dfJ4WJWMZdZDyXZDhkm/JOPPv/gxsE7JHdIaf0oZw==}
@@ -3353,6 +3429,8 @@ snapshots:
 
   '@fontsource-variable/inter-tight@5.3.1': {}
 
+  '@fontsource-variable/literata@5.3.1': {}
+
   '@fontsource-variable/mona-sans@5.3.1': {}
 
   '@fontsource-variable/newsreader@5.3.1': {}
@@ -3366,6 +3444,8 @@ snapshots:
   '@fontsource/amarante@5.3.1': {}
 
   '@fontsource/bodoni-moda@5.3.1': {}
+
+  '@fontsource/caveat@5.3.1': {}
 
   '@fontsource/cormorant@5.3.1': {}
 

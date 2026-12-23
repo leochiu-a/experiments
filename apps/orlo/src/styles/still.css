@@ -1,0 +1,346 @@
+/* Motion off: nothing is pinned, nothing waits. Every part is as tall as what it says, over a still of the scene. */
+
+[data-motion="off"] {
+  .stage,
+  .curve,
+  .wait,
+  .hint,
+  .tag,
+  .panel,
+  .frame-circle,
+  .frame-dot,
+  .thumbs,
+  .powered-try,
+  .lens-wheel {
+    display: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .header-logo svg {
+    opacity: 1;
+  }
+
+  .header-logo .dot {
+    display: none;
+  }
+
+  .header {
+    position: absolute;
+  }
+
+  .hero-logo {
+    margin-top: 1em;
+  }
+
+  .story,
+  .pin,
+  .dirt-hero,
+  .dirt-pin,
+  .social-pin {
+    position: relative;
+    height: auto;
+    overflow: visible;
+  }
+
+  .beat {
+    position: relative;
+    inset: auto;
+    min-height: 100svh;
+    background: var(--still) center / cover;
+  }
+
+  .show {
+    position: relative;
+    inset: auto;
+    translate: 0 0;
+  }
+
+  .powered {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: space-between;
+    justify-items: center;
+    gap: 2em;
+    padding: 12vh var(--pad);
+    text-align: center;
+
+    .just {
+      order: 2;
+      margin-top: 34vh;
+    }
+
+    .powered-title {
+      order: 1;
+    }
+
+    .just-copy,
+    .powered-copy,
+    .powered-star {
+      order: 3;
+      width: auto;
+      max-width: 34em;
+      text-align: center;
+    }
+
+    .powered-copy {
+      display: none;
+    }
+  }
+
+  .worn {
+    padding: 12vh var(--pad);
+    background: var(--ink);
+  }
+
+  .worn-caption {
+    margin-bottom: 2em;
+
+    p {
+      translate: 0 0;
+    }
+
+    h2 {
+      position: static;
+      opacity: 1;
+      color: var(--cream);
+      font-size: var(--h2);
+      text-transform: none;
+    }
+  }
+
+  .frame {
+    position: static;
+  }
+
+  .frame::before {
+    display: none;
+  }
+
+  .reel ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: 16px;
+  }
+
+  .reel li {
+    --px: 0.37px;
+    container-type: inline-size;
+    width: auto;
+    height: auto;
+    aspect-ratio: 85 / 110;
+  }
+
+  .reel-cover {
+    display: none;
+  }
+
+  .hair {
+    clip-path: none;
+  }
+
+  .feature,
+  .flip,
+  .grip {
+    display: grid;
+    align-content: space-between;
+    gap: 3em;
+    padding: 10vh var(--pad);
+  }
+
+  .feature-top {
+    display: block;
+    width: min(100%, 24em);
+    padding: 1.4em;
+    border: 0;
+    border-radius: 0;
+    background: rgb(28 21 17 / 0.72);
+    text-align: left;
+
+    i {
+      margin-bottom: 0.8em;
+    }
+
+    .body3 {
+      display: block;
+    }
+  }
+
+  .feature-note {
+    display: flex;
+    justify-self: end;
+  }
+
+  .scale {
+    position: absolute;
+    top: 25%;
+    right: var(--pad);
+  }
+
+  .feature-bottom {
+    justify-self: start;
+    padding: 1em 1.2em;
+    background: rgb(28 21 17 / 0.72);
+    text-align: left;
+  }
+
+  .feature-again {
+    display: none;
+  }
+
+  .flip .headline {
+    padding: 1.4em 2em;
+    background: rgb(28 21 17 / 0.72);
+  }
+
+  .headline,
+  .flip-field,
+  .lens {
+    justify-self: center;
+  }
+
+  .flip-still {
+    display: block;
+    text-shadow: 0 0 1em var(--ink);
+  }
+
+  .dirt {
+    padding-top: 12vh;
+    background: var(--cream);
+  }
+
+  .dirt-pin {
+    display: grid;
+    gap: 1.4em;
+    padding: 0 var(--pad) 8vh;
+  }
+
+  .dirt-word {
+    position: static;
+    width: auto;
+    height: auto;
+    color: var(--ink);
+  }
+
+  .dirt-copy {
+    width: auto;
+    justify-self: center;
+  }
+
+  .reviews {
+    background: var(--still) center top / 100% auto no-repeat;
+  }
+
+  .reviews-head {
+    height: auto;
+    min-height: 70svh;
+  }
+
+  .reviews-photo {
+    align-self: start;
+  }
+
+  .social-row {
+    position: static;
+    width: auto;
+    padding: 0 var(--pad);
+    overflow-x: auto;
+  }
+
+  .product-stage {
+    height: auto;
+    min-height: 100svh;
+    padding: 14vh 0 6vh;
+    background: var(--still) center / cover;
+  }
+
+  .product-head {
+    position: static;
+    margin: 0 0 56vh;
+    padding: 0;
+    translate: 0 0;
+  }
+
+  .product-more {
+    position: static;
+    padding: 0 var(--pad);
+  }
+}
+
+@media (max-width: 767.98px) {
+  [data-motion="off"] {
+    .social-row {
+      display: flex;
+      gap: 12px;
+      height: 70svh;
+    }
+
+    .feature-note {
+      display: none;
+    }
+
+    .hero-copy {
+      top: calc(100px + 32vw);
+    }
+
+    .powered-title {
+      right: auto;
+      left: auto;
+
+      p {
+        margin-top: 0.4em;
+      }
+    }
+
+    .feature-lift,
+    .feature-heat {
+      background-position: 78% 50%;
+    }
+
+    .scale {
+      display: none;
+    }
+
+    .reviews {
+      background-size: auto 62vh;
+    }
+
+    .reviews-head {
+      padding: 90px var(--pad) 40px;
+
+      h2,
+      > p {
+        position: static;
+      }
+
+      > p {
+        margin: 38vh 0 0 auto;
+      }
+    }
+
+    .product-head {
+      margin-bottom: 72vh;
+    }
+
+    .product-stage {
+      background-size: auto 88vh;
+      background-position: center top;
+      background-repeat: no-repeat;
+    }
+
+    .card {
+      position: relative;
+      flex: 0 0 82vw;
+    }
+
+    .social-pin::before,
+    .social-ticks {
+      display: none;
+    }
+  }
+}

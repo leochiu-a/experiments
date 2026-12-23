@@ -69,7 +69,8 @@ a {
   inset: 0;
   pointer-events: none;
   color: var(--on);
-  transition: color 0.5s;
+  /* Quick: text and pill would meet in the same grey on the way. */
+  transition: color 0.12s;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -162,8 +163,8 @@ a {
   background: rgb(244 249 246 / 0.6);
   border: 1px solid rgb(34 48 42 / 0.12);
   transition:
-    background 0.5s,
-    border-color 0.5s;
+    background 0.12s,
+    border-color 0.12s;
   backdrop-filter: blur(10px);
 }
 [data-dark] :is(.ear, .worth) {

@@ -64,13 +64,15 @@ void main() {
   if (uHold > 0.0) {
     float wedge = floor((an + uT * 0.25) / 6.2831853 * 13.0);
     float w = hash2(vec2(wedge, 3.0));
-    float petal = 1.0 + 0.10 * cos(an * 8.0);
+    float petal = 0.83 + 0.17 * sqrt(abs(cos((an + uT * 0.12) * 4.0)));
     float reach = uHold * uHold * 2.6 * petal;
     float beam = (0.10 + 0.55 * w) * exp(-max(0.0, r - reach * 0.4) * 1.5) * smoothstep(0.0, 0.5, uHold);
     vec3 green = mix(vec3(0.02, 0.24, 0.10), vec3(0.72, 1.0, 0.86), smoothstep(reach * 1.4, reach * 0.3, r));
     col = mix(col, green * (0.4 + beam), smoothstep(0.0, 0.6, uHold) * 0.75);
     a = max(a, smoothstep(0.0, 0.6, uHold) * 0.75);
-    float in1 = smoothstep(reach * 0.62, reach * 0.55, r * petal);
+    float in1 = smoothstep(reach * 0.68, reach * 0.58, r);
+    float halo = exp(-max(0.0, r - reach * 0.6) * 5.0) * smoothstep(0.1, 0.5, uHold);
+    col = mix(col, vec3(0.42, 0.95, 0.62), halo * 0.75);
     col = mix(col, vec3(1.0), in1);
     a = max(a, in1);
     float out_ = smoothstep(0.72, 1.0, uHold);

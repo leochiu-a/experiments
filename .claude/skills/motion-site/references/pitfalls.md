@@ -3,7 +3,7 @@
 | Symptom | Cause | Fix |
 |---|---|---|
 | Contents panel opens as a thin strip; nav overlaps on phones | Tailwind generated `.contents{display:contents}` from the original's class name | Don't load Tailwind utilities with an original stylesheet |
-| 404 page stays dark with a crosshair forever | Pre-paint script set intro attributes; the 404 route has no intro component to clear them | Pre-paint decides from a list of routes that have the intro |
+| 404 page stays dark with a crosshair forever | Pre-paint script set intro attributes; the 404 route has no intro component to clear them | Pre-paint decides from a list of routes that have the intro, or the 404 component lifts the cover too. `smoke.mjs` reports a window of one flat colour |
 | `page.goto(..., "networkidle")` times out | Error-status fetch whose body was never read stays open | Always read (`await res.json()`) or cancel the body; use `"load"` in scripts |
 | Headers wrap to two lines on phones; sections taller | Substitute font 6–24% wider than the original | Measure with font-width.mjs; `font-stretch` (wdth axis) or `size-adjust` |
 | Builder ported the wrong feature | Bundle range labelled by guess, not by reading its body | Identify modules by their selectors/strings/shaders |
@@ -32,6 +32,7 @@
 | Screenshots of a scene mid-ease, or "at rest" while still moving | Fixed waits; SwiftShader frames longer than the wait | Wait for the eased value to hold for time **and** frames (`waitForStill`) |
 | Preview pane shows the wrong project | Desktop preview reads only the workspace root's launch.json | Add a named entry there for the subfolder project |
 | Hydration error on the inline pre-paint script | Script built with `fn.toString()`: the bundler emits different source on server and client | Render it once on the server with the framework's once-only inline script (TanStack `ScriptOnce`) |
+| React error #419 on every page, prerendered HTML has an empty `<template>` instead of the page | A module on the server starts a timer while it loads; Workers forbid that. GSAP does when plugins or eases are registered | Register inside `if (typeof document !== "undefined")`; search the build log for "Error in renderToReadableStream" |
 | Hydration error on a clock or counter | `{place}_{time}` in JSX is several text nodes | One template string (`{`${place}_${time}`}`) plus `suppressHydrationWarning` |
 | Canvas title drawn lowercase, letters misplaced | Letters taken from `textContent`, which ignores CSS `text-transform` | Apply the computed `textTransform` before `fillText` |
 | 3D letter renders upside down | Font paths are y-down; three.js shapes are y-up | Negate y on the path commands before building the shape |

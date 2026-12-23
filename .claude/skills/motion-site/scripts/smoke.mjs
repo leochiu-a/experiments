@@ -1,6 +1,6 @@
 // Motion-on smoke test of every route: loads each with WebGL available, scrolls to the bottom with
 // real wheel input and waits for scrolling to settle, then reports HTTP status, page errors, console
-// errors, requests still open after load, and where the page ended up. Run after every merge or
+// errors, requests still open after load, a window left covered by one flat colour, and where the page ended up. Run after every merge or
 // integration step, not only at the end.
 //
 // Usage: node <skill>/scripts/smoke.mjs <baseUrl> <path> [path...] [--width 1440] [--reduced]
@@ -72,6 +72,8 @@ for (const route of paths) {
     }
     return out;
   }, typeof options.state === "string" ? options.state : "");
+  // A cover that nobody lifted has no errors: the window is one flat colour and compresses to almost nothing.
+  if ((await page.screenshot()).length < 9000) problems.push("the window is one flat colour (a cover left down?)");
   const pending = [...open.values()];
   if (problems.length || pending.length) failed = true;
   console.log(`\n${route}  HTTP ${response?.status()}  opened at y=${openedAt}`);

@@ -1,6 +1,6 @@
 ---
 name: motion-site
-description: Build or clone motion-heavy, editorial websites at production quality — scroll-driven animation, smooth scroll (Lenis), WebGL scenes (raw WebGL2 or three.js), stories told in 3D panels, gated one-canvas stories with press-and-hold, comic or ink-drawn 3D, image sequences, DOM-to-3D page transitions, procedural canvas/halftone illustration, intros, looping pictures, interactive 3D toys, with motion-off/reduced-motion fallbacks and screenshot-verified fidelity. Use when the user asks to build, clone, recreate or improve an animated / immersive / "award-site" style website or section; mentions three.js, WebGL, shaders, GSAP-like scroll effects, Lenis, parallax, page transitions, canvas illustration, or wants a site to match a reference site's motion; or when such work keeps coming out different from what they imagined.
+description: Build or clone motion-heavy, editorial websites at production quality — scroll-driven animation, smooth scroll (Lenis), WebGL scenes (raw WebGL2 or three.js), stories told in 3D panels, gated one-canvas stories with press-and-hold, comic or ink-drawn 3D, hotel, property and other place sites, image sequences, DOM-to-3D page transitions, procedural canvas/halftone illustration, intros, looping pictures, interactive 3D toys, with motion-off/reduced-motion fallbacks and screenshot-verified fidelity. Use when the user asks to build, clone, recreate or improve an animated / immersive / "award-site" style website or section; mentions three.js, WebGL, shaders, GSAP-like scroll effects, Lenis, parallax, page transitions, canvas illustration, or wants a site to match a reference site's motion; or when such work keeps coming out different from what they imagined.
 ---
 
 # Motion site
@@ -25,6 +25,7 @@ offer two or three rows as concepts (`references/original-work.md`).
 | A portfolio or gallery of work | Sleek, tactile · drag, picture transitions, a sphere of cards | `pictures-in-motion.md`, `webgl.md` (interaction) | `gl2-stage.ts`, `three-stage.ts` | `apps/orbit` (`engine/gl.js`, `gallery.js`, `orbit.js`, `project-open.js`) |
 | An event, course, studio or schedule | Graphic, typographic grid · pinned scenes, pictures that ripple | `scroll-and-time.md`, `type-and-fonts.md`, `pictures-in-motion.md` | `smooth-scroll.ts`, `scroll-drive.ts` | `apps/syllabus` (`engine/story.js`, `media.js`, `preloader.js`) |
 | A magazine, essay or anything on paper | Printed, playful · the page folds, tears, turns | `webgl.md` (page as a plane), `canvas-2d.md`, `type-and-fonts.md` | `gl2-stage.ts`, `plate.ts` | `apps/fold` (`components/press`) |
+| A place: a hotel, residence, restaurant, resort | Calm, sunlit, expensive · an opening mask, large pictures, a stretch that scrolls sideways, day and night, a list with a page per room | `pictures-in-motion.md` (mask, cut-outs, twins), `scroll-and-time.md` (sideways, header, keyboard), `figures-in-code.md` (Blender), `type-and-fonts.md` | none: built on GSAP and Lenis, start from the app's `engine/` | `apps/eave` (`engine/curtain.ts`, `scenes.ts`, `reveal.ts`, `sway.ts`, `scripts/blender`) |
 | A map, a report or story built on a place or data | Calm, precise · flat picture lifts into 3D and flies | `webgl.md` (page as a plane), `scroll-and-time.md`, `canvas-2d.md` | `camera-path.ts`, `gl2-stage.ts`, `scroll-drive.ts`, `keep-line.ts`, `plate.ts` | `apps/contour` (`lib/flight.ts`, `lib/terrain.ts`) |
 
 ## By effect
@@ -37,12 +38,16 @@ offer two or three rows as concepts (`references/original-work.md`).
 | Many 3D scenes on one scrolling page | `references/scrolling-worlds.md` | `assets/starters/scrolling-worlds.ts` |
 | Opening gesture, press and hold, scene burns or shatters into the next, glass | `references/gated-stories.md` | see `apps/spare/src/engine` |
 | A place too rich to render live: a picture made in Blender with live light, clouds and pins on it | `references/figures-in-code.md` | see `apps/spare/scripts/blender`, `src/engine/acts/town.ts`, `src/components/town-map.tsx` |
+| Photographs of buildings, rooms and plants you cannot ship | `references/figures-in-code.md` | see `apps/eave/scripts/blender/kit.py`, `scripts/media.mjs` |
+| A shape opens onto the page (preloader) | `references/pictures-in-motion.md` | see `apps/eave/src/engine/curtain.ts` |
+| Scrolling goes sideways; the header recolours over each section | `references/scroll-and-time.md` | see `apps/eave/src/engine/scenes.ts`, `chrome.ts` |
+| Tab through a page whose parts come in on scroll | `references/scroll-and-time.md` | see `apps/eave/src/engine/keyboard.ts` |
 | Page becomes a 3D sheet, camera flies | `references/webgl.md` | `assets/starters/camera-path.ts` |
 | Custom shaders, generated meshes, passes | `references/webgl.md` | `assets/starters/gl2-stage.ts` |
 | Models, lights, many objects | `references/webgl.md` | `assets/starters/three-stage.ts` |
 | 3D that looks drawn | `references/ink-drawing.md` | see `apps/inkwell/src/engine/ink.ts` |
 | Figures, clothes and props without model files | `references/figures-in-code.md` | `assets/starters/cloth.ts` |
-| Picture transitions, ripples, a clip scrubbed by scroll | `references/pictures-in-motion.md` | see the apps it names |
+| Picture transitions, ripples, swaying cut-outs, a clip scrubbed by scroll | `references/pictures-in-motion.md` | see the apps it names |
 | Illustration in code, halftone, loupe | `references/canvas-2d.md` | `assets/starters/plate.ts` |
 | Fonts, fitted headlines, animated text | `references/type-and-fonts.md` | `scripts/font-width.mjs` |
 

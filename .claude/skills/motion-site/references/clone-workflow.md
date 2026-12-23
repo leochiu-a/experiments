@@ -11,6 +11,14 @@ Saves each route's HTML and `<main>` fragment, same-origin CSS and JS, inline bl
 prettified bundles. Also capture reference screenshots now (`section-shots.mjs` at 1440 and 390,
 reduced motion; then a few with `--motion`), before the site changes.
 
+It saves same-origin files only. A site made in Webflow or a similar builder keeps its stylesheet and its
+custom bundle on other hosts and much of its script inline: list every `<script src>` and stylesheet in the
+HTML, and save and prettify those that are the site's own. GSAP code there reads like a spec; take eases,
+durations and start/end positions from it, and write your own.
+
+Pages that settle on sections pull small steps back. Capture in steps of most of a window (700 px at 900) and
+check that the saved offsets differ.
+
 Check: does each route's HTML contain only its own page, with JS stitching pages together into one
 scroll? Then the clone renders all pages on every route (see architecture.md, "Routes").
 
@@ -114,6 +122,7 @@ will be published (with a visible "clone of" credit), replace each of these:
 | Displacement / noise textures | Generated tiling value noise (a few octaves), written as jpg |
 | UI sounds | A short synthesized click written as wav |
 | 3D models and scans | Your own, made in code (`figures-in-code.md`), or freely licensed ones |
+| Photographs or renders of a building, rooms, plants | A set of your own from one Blender kit, same cameras and light as the originals (`figures-in-code.md`) |
 | Rendered backdrops and illustrations | Your own Blender render from a script (`figures-in-code.md`) |
 | Music and ambience | Synthesised: live with Web Audio (`apps/inkwell/src/engine/sound.ts`) or rendered to loops by a script (`apps/thread/scripts/music.mjs`); start only after a click |
 | Monogram or logo glyph | The outline of a letter from an OFL font via `opentype.js` (`font.getPath`), centred and scaled to the original's size; flip y for 3D (see pitfalls) |

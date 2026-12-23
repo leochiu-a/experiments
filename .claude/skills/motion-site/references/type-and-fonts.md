@@ -33,6 +33,10 @@ load an OFL font with `opentype.js`, redraw those glyphs, keep the rest and writ
 (`apps/inkwell/scripts/font.mjs`). The licence asks for a new name when the original is a reserved font
 name; ship its licence text beside the file.
 
+No free condensed display face with thick stems? Squeeze a **bold** wide one: its stems stay heavy enough at half
+width, where a regular turns to hairlines. Give each letter back a few units of side bearing, which the squeeze
+took too (`apps/eave/scripts/font.mjs`).
+
 ## Fitting headlines
 
 Headlines that must fill a column exactly (`data-fit`): measure at a reference size, scale
@@ -43,6 +47,10 @@ A substitute font changes how many lines a fitted headline takes; check fitted h
 
 - Splitting text into letters/words for animation: keep the original text node for screen readers
   (`aria-label` on the wrapper, split spans `aria-hidden`), or animate CSS properties on whole words.
+- Split just before the text comes in and put it back when it is done (`SplitText.revert()`), so it can wrap
+  again and React finds its own text. Never split what a component re-renders.
+- The element that is split must be a block: in a grid or flex box each word becomes an item, and the heading
+  stacks one word per line until it is put back. Only a screenshot taken mid-animation shows it.
 - Reserve the final width before animating (measure the end state, set `width`/`letter-spacing`)
   so lines don't reflow mid-animation.
 - First client render must equal the server's still markup; go live after mount.

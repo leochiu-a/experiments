@@ -1,7 +1,8 @@
 # Pictures in motion
 
 Contents: which way · changing one picture for another · a picture under the pointer · opening a picture
-into its page · a clip scrubbed by the scroll
+into its page · a mask that opens onto the page · cut-outs that sway · day and night · a clip scrubbed by
+the scroll
 
 For sites whose content is photographs, work or footage. The apps named here are the evidence: open them
 for working numbers.
@@ -13,6 +14,8 @@ for working numbers.
 | Slides change with a liquid or torn edge | two textures and a displacement map on a full-screen quad | `apps/orbit/src/engine/gl.js` |
 | Pictures react to the pointer | one plane per picture, laid over its DOM box | `apps/syllabus/src/engine/media.js` |
 | A thumbnail becomes the page's cover | one mesh that moves between two rectangles | `apps/orbit/src/engine/project-open.js` |
+| A shape opens in a cover | CSS masks moved by two custom properties | `apps/eave/src/engine/curtain.ts` |
+| Plants or cloth at the page's edge move in the wind | one WebGL context, copied to a 2D canvas each | `apps/eave/src/engine/sway.ts` |
 | Objects transform as the reader scrolls (food, product) | video cut into frames, drawn on a 2D canvas | `apps/crumb/src/lib/sequence.ts` |
 
 Keep the real `<img>` in the markup for all but the last: it is the still state, the no-WebGL fallback and
@@ -44,6 +47,34 @@ what screen readers get.
   deep link renders the open page at once. `apps/orbit` does not do this; `apps/fold`
   (`components/shell/roll.ts`) shows the history handling for animated page changes.
 - Swap to the real `<img>` once it has landed and decoded.
+
+## A mask that opens onto the page
+
+An arch (or circle, or window) cut in a cover, growing until the page is all there is:
+
+- Mask the cover: a solid layer minus the shape (`mask-composite: subtract, add`). An arch is a
+  radial gradient for the top and a tall rectangle under it, overlapping by 1 px or a seam shows. Drive only
+  width and top (`--w`, `--y`; GSAP tweens them as they are, a CSS
+  transition would need `@property`). Text and lines on the cover are cut with it, which
+  a box-shadow or a border trick does not do.
+- A mask layer moved wholly outside its box appears at the opposite side. Make the cover a little taller than
+  the window, and end with the shape larger than the window, not beyond it.
+- Scale the page's first picture down to 1 in the same tween; that is what reads as going through.
+- One module-level promise per load ("the page may start") orders everything after it. Every route has to
+  raise the cover, the 404 included. A click or key speeds it up.
+
+## Cut-outs that sway
+
+Pictures with transparency over the edges of the page. Bend texture coordinates by slow noise for the branch
+and fine noise for the leaves, times the distance from where it is held. All of them share one context: draw
+one, `drawImage` it to that picture's own canvas, next; only those on screen, every other frame.
+The render is cut where the branch leaves it, so place that side past the window's edge. In a sideways stretch
+only the top or bottom edge is always the window's.
+
+## Day and night of one picture
+
+Two renders from one camera, stacked, the second faded in. With motion off, switch without the fade.
+A render without a sky can stand on the page's own colour: the section above runs into the picture with no edge.
 
 ## A clip scrubbed by the scroll
 

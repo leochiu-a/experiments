@@ -1,7 +1,7 @@
 # Scroll and time
 
 Contents: smooth scroll · scroll → value · easing toward a target · pinned ("held") sections ·
-press-run gaps · loops · timelines and intros · navigation glides · viewport units · CSS-first options
+a sideways stretch · settling · header colours · keyboard · press-run gaps · loops · timelines and intros · navigation glides · viewport units · CSS-first options
 
 ## Smooth scroll (Lenis)
 
@@ -44,6 +44,41 @@ A section that stays on screen while the scroll moves through a tall gap:
   `held`) while within ~2.5 viewports, and translate it by the scroll delta. Measure the spacer on
   resize and font load. Motion off → remove `held`, transform and spacer extras.
 - `position: sticky` is enough when nothing needs to move outside the section's box; prefer it.
+
+## A stretch that goes sideways
+
+The section is as tall as its row is wide; the row sits in a `position: sticky` screen and moves left by
+`row.scrollWidth - innerWidth` (`apps/eave/src/engine/scenes.ts`).
+
+- Set the section's height from the row before every measure (GSAP: `onRefreshInit`), or a resize leaves a
+  blank end.
+- Anything inside that starts "when it is seen" must be tied to the row's tween (`containerAnimation`): its
+  vertical position never changes. The same goes for parallax inside the row.
+- On phones and with motion off, lay the same markup out vertically. Build the scenes per width with
+  `gsap.matchMedia()` so crossing the breakpoint takes the old ones down.
+
+## Settling on a whole screen
+
+To rest on full-screen sections without CSS snapping: when scroll events stop for ~60 ms and one marked
+section covers more than half the window, glide to its top. It fights anything that jumps the page (tests,
+captures, focus), so those must use `immediate` or land outside the section.
+
+## A header over many backgrounds
+
+Give each section `data-zone="light|picture|dark"` (split a section into several zones where its picture ends
+or a dark panel covers only one side). Measure the zones once per layout, and on scroll colour **each part** of
+the header by the zone under that part's own centre: the logo and the menu often lie on different grounds.
+
+## Keyboard on a page of reveals
+
+A part hidden with `visibility: hidden` until it scrolls in cannot take focus, so Tab silently skips it.
+`apps/eave/src/engine/keyboard.ts`:
+
+- The first Tab shows every part that is still to come.
+- On `focusin`, a frame later, if the element is outside the window, jump there without easing. In a sideways
+  stretch, turn its place in the row into a scroll position. In a pinned scene the target moves as you
+  scroll: look again every 80 ms until it is in view.
+- Test by pressing Tab through the whole page twice and asserting that each focused box is in the window.
 
 ## Gaps that the scene fills ("press runs")
 

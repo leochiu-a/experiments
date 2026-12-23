@@ -13,6 +13,7 @@ fits, use that; it is less work.
 | Head, hands, feet, hair, rocks | distance fields, meshed once by a script | `apps/inkwell/scripts/sculpt.mjs` |
 | A hand (or limb) that changes pose | the same, bound to bones | `apps/spare/scripts/hand.mjs`, `src/engine/hand.ts` |
 | A town, garden or room seen from one side | Blender script, rendered to one picture | `apps/spare/scripts/blender/` |
+| Photographs of a house, rooms, coast, flowers | the same, with a shared kit | `apps/eave/scripts/blender/` |
 | Robes, capes, sleeves, flags | a function of (u, v, time) | `assets/starters/cloth.ts` |
 | Bottles, glasses, columns, limbs | `THREE.LatheGeometry` from a profile | `apps/inkwell/src/engine/props.ts` |
 | A body that is posed and flies | lathed limbs on a small bone rig | `apps/thread/src/engine/mannequin.ts` |
@@ -45,11 +46,19 @@ When a scene is seen from one side and holds hundreds of things, render it once
 (`blender -b -P town.py -- out.png places.json`) and draw it as a picture. Only with Blender installed
 (`which blender`); a script keeps it repeatable, and nothing needs a licence.
 
-- Set the view transform to "Standard", or the film look shifts every colour you chose.
+- View transform "Standard" when the picture must match page colours or looks drawn. For anything that should
+  pass as a photograph use "AgX", and match the page by painting the sky afterwards.
 - Have the script also write where things landed in the picture (`world_to_camera_view`), as JSON. Pins, a
   column of light and hit areas read that file and cannot drift from the render.
 - Add what moves in the shader: clouds, light, water, petals, slight parallax between picture and front.
 - Build with NumPy arrays and share meshes between copies; test small and with few samples.
+- For a set of photographs, put materials, plants, sun and camera in one module and give each script a
+  `--view`, `--night` and `--scale`. Render everything at a third of the size first and look at it as a sheet.
+- Render with a transparent film and put the sky behind in the media script: exposure and time of day can then
+  change without a new render, and one picture can stand on a flat colour.
+- Realism came from repetition with variation: thousands of instanced leaves and petals, bevels on every edge,
+  stone in courses, grass near the camera. Night is the same scene with warm light inside and a dim blue sky.
+- Queue the final renders in the background and build the page meanwhile; one took 1–2 minutes on an M3.
 - Look at the wide and the portrait crop before the final render, and keep the subject inside both.
 
 ## Clothes

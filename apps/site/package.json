@@ -21,7 +21,8 @@
     "spare": "workspace:*",
     "syllabus": "workspace:*",
     "tethera": "workspace:*",
-    "thread": "workspace:*"
+    "thread": "workspace:*",
+    "umbel": "workspace:*"
   },
   "devDependencies": {
     "@cloudflare/build-output-utils": "^1.0.0",

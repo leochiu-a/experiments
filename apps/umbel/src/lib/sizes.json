@@ -1,0 +1,23 @@
+{
+  "bee-shelter": [210, 108, 176],
+  "beetle-hotel": [138, 50, 158],
+  "bud-planter": [114, 78, 56],
+  "butterfly-rack": [61, 54, 148],
+  "clover-table": [180, 164, 76],
+  "cricket-stand": [210, 149, 133],
+  "dew-fountain": [38, 64, 122],
+  "dusk-clock": [58, 16, 185],
+  "finger-post": [181, 48, 206],
+  "frog-chair": [80, 131, 103],
+  "leaf-bin": [66, 66, 113],
+  "leap-marker": [70, 60, 44],
+  "lifebuoy-post": [62, 31, 150],
+  "longlegs-bench": [186, 60, 48],
+  "map-board": [162, 70, 197],
+  "moth-lamp": [72, 47, 207],
+  "newt-jetty": [237, 130, 164],
+  "pond-lectern": [112, 68, 100],
+  "reed-screen": [198, 16, 132],
+  "root-bridge": [266, 98, 95],
+  "woodlouse-stile": [92, 151, 153]
+}

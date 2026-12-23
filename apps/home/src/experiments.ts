@@ -10,6 +10,14 @@ export type Experiment = {
 
 export const EXPERIMENTS: Experiment[] = [
   {
+    path: "/umbel/",
+    title: "Umbel",
+    summary:
+      "Garden furniture for insects: twenty-one pieces to turn in the hand and paint, five places drawn up over each other, and the shadow of leaves on the page.",
+    tools: "GSAP · Lenis · three.js · Blender · SVG drawings",
+    poster: "/posters/umbel.jpg",
+  },
+  {
     path: "/tethera/",
     title: "Tethera",
     summary:

@@ -1,0 +1,65 @@
+/* Reduced motion: nothing is pinned, nothing drifts, and every state is reached without moving. */
+
+html[data-motion="off"] {
+  & *,
+  & *::before,
+  & *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  & .open__stage {
+    position: relative;
+    z-index: 0;
+  }
+
+  /* The five collections stand under each other, each with its own words. */
+  & .coll,
+  & .coll__stage {
+    position: relative;
+    height: auto;
+  }
+
+  & .coll__one {
+    position: relative;
+    height: 100svh;
+  }
+
+  & .coll__shot img {
+    height: 100%;
+  }
+
+  & .coll__words {
+    inset: auto 0 auto;
+    top: calc(var(--n) * 100svh);
+    height: 100svh;
+  }
+
+  & :is(.coll__rule, .coll__label, .coll__scroll) {
+    display: none;
+  }
+
+  & .add__go {
+    transform: translate(-50%, 0);
+  }
+
+  & .float {
+    transform: none;
+    translate: -50% 0;
+    visibility: hidden;
+  }
+
+  & :is(.float[data-on], .float--in) {
+    visibility: visible;
+  }
+
+  & .float--in {
+    translate: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  html[data-motion="off"] .float {
+    visibility: visible;
+  }
+}

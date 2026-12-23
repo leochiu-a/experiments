@@ -1,0 +1,241 @@
+/* Colours, type and the grid. Twenty-four columns; every side margin and gutter grows with the window. */
+
+@font-face {
+  font-family: "Umbel Text";
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  /* A little wider than drawn, which is where the reference breaks its lines. */
+  size-adjust: 103%;
+  src: url("@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+:root {
+  --bg: #f2efea;
+  --ivory-1: #ebe7df;
+  --ivory-2: #e4ded3;
+  --ivory-3: #d2cdc4;
+  --ink: #241f21;
+  --stone: #7a716d;
+  --stone-light: #988f8b;
+  --yellow: #e9e778;
+  --forest: #042d2b;
+  --gap: clamp(14px, 9.71px + 1.1vw, 28px);
+  --side: clamp(16px, 10.15px + 1.5vw, 36px);
+  --row: calc((100vw - 2 * var(--side) + var(--gap)) / 24);
+}
+
+[data-of="border"] {
+  --tag: #f76c46;
+}
+[data-of="lawn"] {
+  --tag: #bacfa3;
+}
+[data-of="compost"] {
+  --tag: #c6af88;
+}
+[data-of="pond"] {
+  --tag: #85a1c5;
+}
+[data-of="signs"] {
+  --tag: #d2cdc4;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Umbel Text", "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(14px, 13.22px + 0.2vw, 16px);
+  font-weight: 450;
+  line-height: 1.4;
+  letter-spacing: -0.003em;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ul,
+figure,
+blockquote,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+body {
+  overflow-x: clip;
+}
+
+ul {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: inherit;
+}
+
+em {
+  font-style: normal;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+main:focus {
+  outline: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.t2 {
+  font-size: clamp(32px, 22.64px + 2.4vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -0.014em;
+}
+.t3 {
+  font-size: clamp(30px, 22.2px + 2vw, 56px);
+  line-height: 1.1;
+  letter-spacing: -0.014em;
+}
+.t4 {
+  font-size: clamp(28px, 22.15px + 1.5vw, 48px);
+  line-height: 1.05;
+  letter-spacing: -0.014em;
+}
+.t5 {
+  font-size: clamp(28px, 24.49px + 0.9vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.014em;
+}
+.t6 {
+  font-size: clamp(22px, 18.88px + 0.8vw, 32px);
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+}
+.t7 {
+  font-size: clamp(20px, 18.83px + 0.3vw, 24px);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.t9 {
+  font-size: clamp(15px, 13.8px + 0.32vw, 20px);
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+}
+.small {
+  font-size: clamp(12px, 11.4px + 0.15vw, 14px);
+}
+
+.icon,
+.glyph {
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+}
+
+.small .icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.12em;
+}
+
+.glyph {
+  stroke-width: 2.1;
+  stroke-linecap: square;
+}
+
+/* A drawing is as thin at any size. */
+.ink,
+.plan__size {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Nothing shows before it comes in. The first Tab, and motion off, show it all. */
+html[data-motion="on"] .page:not([data-shown]) :is([data-reveal], [data-opening]) {
+  visibility: hidden;
+}
+
+.page {
+  position: relative;
+}
+
+/* A paragraph is cut into words and lines, and each would take the indent: it is for the first line only. */
+[data-reveal="text"] * {
+  text-indent: 0;
+}
+[data-reveal="text"] .line:first-child {
+  text-indent: var(--indent, 0);
+}
+
+.rule {
+  display: block;
+  height: 1px;
+  background: var(--ivory-3);
+  transform-origin: left;
+}

@@ -1,6 +1,6 @@
 # WebGL: raw WebGL2 and three.js
 
-Many scenes in one scrolling page: `scrolling-worlds.md`. A drawn look: `ink-drawing.md`. Models without
+Many scenes in one scrolling page: `scrolling-worlds.md`. One canvas that is the whole page: `gated-stories.md`. A drawn look: `ink-drawing.md`. Models without
 files: `figures-in-code.md`.
 
 Contents: choosing · stage rules (both) · page-as-a-plane (DOM ↔ 3D handoff) · DOM → texture ·
@@ -125,6 +125,8 @@ Render the scene into an offscreen target whose alpha channel stores normalised 
 
 ## Performance
 
+- Full-screen noise shaders cost by the pixel. If a 2× laptop drops to 30 fps, cap the ratio at 1.5 before
+  simplifying the scene; controls and text in the DOM stay sharp. Measure at `deviceScaleFactor: 2`.
 - Budget per frame on a mid phone: ≤ 4 ms JS, ≤ 8 ms GPU. Profile with the Performance panel.
 - One context per visible scene; reuse a context across phases of the same scene.
 - Static geometry in `STATIC_DRAW` buffers built once; animated geometry in one `DYNAMIC_DRAW`
@@ -153,6 +155,10 @@ Render the scene into an offscreen target whose alpha channel stores normalised 
   `renderer.toneMapping = THREE.NoToneMapping`, every colour texture `texture.colorSpace = THREE.SRGBColorSpace`,
   `MeshBasicMaterial` (unlit) for flat page planes. Tone mapping (ACES, AgX) is for photographic
   scenes and shifts page colours.
+- A scene that is mostly pictures, gradients and your own shaders is simpler in display space throughout:
+  leave textures at `NoColorSpace`, set colours unconverted (`new Color().setStyle(css, LinearSRGBColorSpace)`)
+  and leave `colorspace_fragment` out of your `ShaderMaterial`s; blending then behaves as in CSS. Do it for
+  the whole canvas or not at all: three's own materials convert, and lit ones need linear colour.
 - Canvas textures: `new THREE.CanvasTexture(canvas)`; after redrawing the canvas set `needsUpdate = true`.
   `anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy())`.
 - Loop: own the rAF (render on demand) or `renderer.setAnimationLoop(fn)`; stop with `setAnimationLoop(null)`.

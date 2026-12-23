@@ -47,6 +47,18 @@ A substitute font changes how many lines a fitted headline takes; check fitted h
   so lines don't reflow mid-animation.
 - First client render must equal the server's still markup; go live after mount.
 
+## Type in the scene
+
+Lettering that burns, glows or arrives out of a blur belongs on the canvas (`apps/spare/src/engine/words.ts`):
+
+- Draw a phrase once, white on clear, into a canvas texture with mipmaps; colour it in the shader. Mixed faces
+  and sizes are a list of runs with small offsets, measured with `measureText`.
+- Blur is a mip level: wipe from left to right and read a high level where a letter has not arrived yet. It
+  costs one texture read. The same high level behind the letters is their glow.
+- Script initials need their offset set by eye per letter; check each phrase in a screenshot.
+- Give phrases a width for wide and for narrow windows; scaling one layout leaves them tiny or clipped.
+- The words must also exist as text (see the still page in `gated-stories.md`).
+
 ## Dates and other client-only values
 
 Server renders a stable placeholder; the client replaces it after mount (no hydration mismatch).

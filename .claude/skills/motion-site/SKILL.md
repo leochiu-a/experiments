@@ -1,6 +1,6 @@
 ---
 name: motion-site
-description: Build or clone motion-heavy, editorial websites at production quality — scroll-driven animation, smooth scroll (Lenis), WebGL scenes (raw WebGL2 or three.js), stories told in 3D panels, comic or ink-drawn 3D, image sequences, DOM-to-3D page transitions, procedural canvas/halftone illustration, intros, looping pictures, interactive 3D toys, with motion-off/reduced-motion fallbacks and screenshot-verified fidelity. Use when the user asks to build, clone, recreate or improve an animated / immersive / "award-site" style website or section; mentions three.js, WebGL, shaders, GSAP-like scroll effects, Lenis, parallax, page transitions, canvas illustration, or wants a site to match a reference site's motion; or when such work keeps coming out different from what they imagined.
+description: Build or clone motion-heavy, editorial websites at production quality — scroll-driven animation, smooth scroll (Lenis), WebGL scenes (raw WebGL2 or three.js), stories told in 3D panels, gated one-canvas stories with press-and-hold, comic or ink-drawn 3D, image sequences, DOM-to-3D page transitions, procedural canvas/halftone illustration, intros, looping pictures, interactive 3D toys, with motion-off/reduced-motion fallbacks and screenshot-verified fidelity. Use when the user asks to build, clone, recreate or improve an animated / immersive / "award-site" style website or section; mentions three.js, WebGL, shaders, GSAP-like scroll effects, Lenis, parallax, page transitions, canvas illustration, or wants a site to match a reference site's motion; or when such work keeps coming out different from what they imagined.
 ---
 
 # Motion site
@@ -12,12 +12,14 @@ and prove the result with screenshots and numbers.
 
 Find the closest row, read its references, start from its starters and open the app that already does
 it. Mix rows when a site needs more than one. The apps are in the experiments repository this skill
-lives in; without it, the references stand on their own. If the request is too open to pick a row,
+lives in; without it, the references stand on their own. If a copy of this skill is also installed for the user
+(`~/.claude/skills/motion-site`), it may be older: read the repository's. If the request is too open to pick a row,
 offer two or three rows as concepts (`references/original-work.md`).
 
 | What they want to make | Feel · main interaction | Read (`references/`) | Start from (`assets/starters/`) | Closest app |
 |---|---|---|---|---|
 | A story or campaign told scene by scene, comic or illustrated | Drawn, dramatic · scroll, press and hold | `scrolling-worlds.md`, `ink-drawing.md`, `figures-in-code.md`, `webgl.md` (interaction) | `scrolling-worlds.ts`, `three-stage.ts`, `cloth.ts` | `apps/inkwell` |
+| A manifesto, launch or campaign played like a film | Bold, surreal · a gesture opens it, the wheel moves time, holds end a scene; the page itself never scrolls | `gated-stories.md`, `figures-in-code.md`, `type-and-fonts.md` (type in the scene), `webgl.md` | `three-stage.ts` | `apps/spare` (`engine/main.ts`, `stage.ts`, `words.ts`, `acts/`) |
 | One continuous journey through 3D places | Atmospheric, cinematic · scroll moves the camera | `webgl.md` (cameras, post pass), `scroll-and-time.md` | `three-stage.ts`, `camera-path.ts` | `apps/thread` (`engine/story-timeline.ts`, `fog.ts`, `resolution.ts`) |
 | A product shown or made, step by step | Film-like, appetising · scroll scrubs a picture | `pictures-in-motion.md` (scrubbed clip), `scroll-and-time.md` (pinned sections) | `smooth-scroll.ts`, `scroll-drive.ts` | `apps/crumb` (`lib/sequence.ts`) |
 | A portfolio or gallery of work | Sleek, tactile · drag, picture transitions, a sphere of cards | `pictures-in-motion.md`, `webgl.md` (interaction) | `gl2-stage.ts`, `three-stage.ts` | `apps/orbit` (`engine/gl.js`, `gallery.js`, `orbit.js`, `project-open.js`) |
@@ -33,6 +35,8 @@ offer two or three rows as concepts (`references/original-work.md`).
 | Many small loops on one clock | `references/scroll-and-time.md` | `assets/starters/shared-clock.ts` |
 | Layout changes under the reader (motion off, no WebGL) | `references/scroll-and-time.md` | `assets/starters/keep-line.ts` |
 | Many 3D scenes on one scrolling page | `references/scrolling-worlds.md` | `assets/starters/scrolling-worlds.ts` |
+| Opening gesture, press and hold, scene burns or shatters into the next, glass | `references/gated-stories.md` | see `apps/spare/src/engine` |
+| A place too rich to render live: a picture made in Blender with live light, clouds and pins on it | `references/figures-in-code.md` | see `apps/spare/scripts/blender`, `src/engine/acts/town.ts`, `src/components/town-map.tsx` |
 | Page becomes a 3D sheet, camera flies | `references/webgl.md` | `assets/starters/camera-path.ts` |
 | Custom shaders, generated meshes, passes | `references/webgl.md` | `assets/starters/gl2-stage.ts` |
 | Models, lights, many objects | `references/webgl.md` | `assets/starters/three-stage.ts` |

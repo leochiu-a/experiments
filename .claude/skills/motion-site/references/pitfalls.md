@@ -43,3 +43,6 @@
 | Still page scrolls sideways on phones | A grid's automatic column grows to the picture's natural width | `grid-template-columns: minmax(0, 1fr)` |
 | A model has a few spikes through it | Quantised value 32768 wraps to −32768 in an `Int16Array` | Clamp to ±32767 |
 | Cloth or a generated tube is black | Winding reversed, so normals point inwards | Flip the triangles (`cloth.ts` does for tubes) |
+| Straight seam in a ring or radial effect | `atan` jumps at ±π, or the drawn arc starts with full strength | Measure the angle from the arc's start and fade both ends |
+| Labels unreadable for a moment while the scene changes | The dark/light switch is tied to the act, not to what is on screen | Switch on the value that changes the picture; check a screenshot half-way |
+| Fixed controls "not visible" to Playwright | A zero-size wrapper around fixed children | Wait with `state: "attached"`, or for the child |

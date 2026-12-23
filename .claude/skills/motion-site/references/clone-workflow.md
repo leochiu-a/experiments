@@ -64,6 +64,7 @@ Then the screenshots are the spec, and the scenes are built from your own code.
   slow even when each scene matches.
 - List every scene with what moves by itself, what follows the scroll and what follows the pointer.
 - An age gate, cookie wall or form is the user's to answer: ask before pressing anything.
+- Give your build a URL that opens at a moment (`gated-stories.md`), so every comparison is one page load.
 - Compare your build at the same moment of the story, not at the same pixel offset. After the first
   pass, crop to details (faces, hands, line weight): whole-page sheets hide what looks wrong.
 
@@ -113,6 +114,7 @@ will be published (with a visible "clone of" credit), replace each of these:
 | Displacement / noise textures | Generated tiling value noise (a few octaves), written as jpg |
 | UI sounds | A short synthesized click written as wav |
 | 3D models and scans | Your own, made in code (`figures-in-code.md`), or freely licensed ones |
+| Rendered backdrops and illustrations | Your own Blender render from a script (`figures-in-code.md`) |
 | Music and ambience | Synthesised: live with Web Audio (`apps/inkwell/src/engine/sound.ts`) or rendered to loops by a script (`apps/thread/scripts/music.mjs`); start only after a click |
 | Monogram or logo glyph | The outline of a letter from an OFL font via `opentype.js` (`font.getPath`), centred and scaled to the original's size; flip y for 3D (see pitfalls) |
 

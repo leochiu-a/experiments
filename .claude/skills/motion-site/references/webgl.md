@@ -118,7 +118,10 @@ Render the scene into an offscreen target whose alpha channel stores normalised 
   vessel tilts; the pour is a thin tube whose length and width follow the hold value (`pour()` in
   `apps/inkwell/src/engine/scenes.ts`).
 - Keyboard: every 3D interaction has a DOM equivalent (buttons, focusable list) for keyboard and
-  screen readers; the canvas itself is `aria-hidden`.
+  screen readers; the canvas itself is `aria-hidden`. In a scrolled story, put real buttons in the
+  scene's section, unseen until focused and then fixed at the foot of the window; focus scrolls to the
+  moment where the action shows. Make a hold a toggle (`aria-pressed`), ignore key repeat, and end it on
+  blur and on leaving the scene (`apps/inkwell/src/components/keys.tsx`).
 
 ## Performance
 

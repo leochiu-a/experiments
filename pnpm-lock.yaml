@@ -436,6 +436,73 @@ importers:
         specifier: ^4.172.1
         version: 4.173.1(@types/node@20.19.43)
 
+  apps/inkwell:
+    dependencies:
+      '@experiments/site-bar':
+        specifier: workspace:*
+        version: link:../../packages/site-bar
+      '@fontsource-variable/rubik':
+        specifier: ^5.2.8
+        version: 5.3.1
+      '@tanstack/react-router':
+        specifier: ^1.171.0
+        version: 1.171.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@tanstack/react-start':
+        specifier: ^1.170.1
+        version: 1.170.1(@types/react@19.3.3)(esbuild@0.28.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.4.0)(supports-color@10.2.2)(vite@8.4.2(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+      lenis:
+        specifier: ^1.3.0
+        version: 1.3.30(react@19.3.1)
+      react:
+        specifier: 19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: 19.3.1
+        version: 19.3.1(react@19.3.1)
+      three:
+        specifier: ^0.187.0
+        version: 0.187.0
+    devDependencies:
+      '@cloudflare/vite-plugin':
+        specifier: ^2.0.1
+        version: 2.0.3(@types/node@20.19.43)(vite@8.4.2(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(workerd@1.20261208.1)
+      '@fontsource/amarante':
+        specifier: ^5.2.8
+        version: 5.3.1
+      '@types/node':
+        specifier: ^20
+        version: 20.19.43
+      '@types/react':
+        specifier: ^19
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: ^19
+        version: 19.3.0(@types/react@19.3.3)
+      '@types/three':
+        specifier: ^0.187.0
+        version: 0.187.0
+      '@vitejs/plugin-react':
+        specifier: ^6.3.1
+        version: 6.3.1(vite@8.4.2(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+      meshoptimizer:
+        specifier: ^1.0.0
+        version: 1.1.1
+      opentype.js:
+        specifier: ^2.0.2
+        version: 2.0.2
+      playwright:
+        specifier: ^1.66.0
+        version: 1.66.0
+      polygon-clipping:
+        specifier: ^0.15.7
+        version: 0.15.7
+      typescript:
+        specifier: ^5
+        version: 5.9.3
+      vite:
+        specifier: ^8.4.2
+        version: 8.4.2(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
+
   apps/orbit:
     dependencies:
       '@experiments/site-bar':
@@ -514,6 +581,9 @@ importers:
       home:
         specifier: workspace:*
         version: link:../home
+      inkwell:
+        specifier: workspace:*
+        version: link:../inkwell
       orbit:
         specifier: workspace:*
         version: link:../orbit
@@ -1004,8 +1074,14 @@ packages:
   '@fontsource-variable/newsreader@5.3.1':
     resolution: {integrity: sha512-4Q0C5ZKVhL2s6H89ZGsbqdSkA7mc4mcbjw1281TLggSU5ukNrCmF4Ut+4FQmirV/uXzqJ8bw68oe6xRs+tDf3A==}
 
+  '@fontsource-variable/rubik@5.3.1':
+    resolution: {integrity: sha512-PfzyMlMNqx6JblIFiSv8p3YqDWubKu3HlriB5fy9R+GxsOJw7hUkxoDXxvewPhPmHW6DhIEVLvP+tJyk+cvCIA==}
+
   '@fontsource-variable/source-serif-4@5.3.2':
     resolution: {integrity: sha512-Ln8jJcT7PsLnzDs2t3VdebJxi6VLGaRdHSpeuKq5rAj3i4hBLloJtC66t087eMi3SolETmmXKEh8XsmdmLopAg==}
+
+  '@fontsource/amarante@5.3.1':
+    resolution: {integrity: sha512-rBkVbv7VqpwD27KRenvccPTlBA0AxHAcTP0we6ONrE5ZOLtcnVFzJUY66naVFmDSPBETSqig25IkCPVqeg0X4A==}
 
   '@fontsource/cormorant@5.3.1':
     resolution: {integrity: sha512-/HMHhJ30aHzIKfpcvfQNDxc3GLaFvtmVHSCGYGy5ySEw0dfJ4WJWMZdZDyXZDhkm/JOPPv/gxsE7JHdIaf0oZw==}
@@ -2263,6 +2339,10 @@ packages:
     resolution: {integrity: sha512-P4rQdJ4EY09DSqRk41cFK6Qo25bPVIZXOi23g4E9iJCTFXMsalX+QQfsaSepDAdGDmbO3LzYyF/ksiFDB9E+5Q==}
     hasBin: true
 
+  opentype.js@2.0.2:
+    resolution: {integrity: sha512-LliKRkSHBh8+muxnIv+d+C09WDH8KOJWttdsbRDpekgfSet0KkhbVVFPci+W8D+ijV52VhPvTipL+6FuYL0F+w==}
+    hasBin: true
+
   oxfmt@0.84.0:
     resolution: {integrity: sha512-KqySqB7PaApbMHyfqV2b1k44MkNYgRB6SxHdA/kTFvZoe5a+5rMEy9ctAi6F9xPeNfMd8ZYqNwBj8LloSn1eww==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -2315,6 +2395,9 @@ packages:
     engines: {node: '>=20'}
     hasBin: true
 
+  polygon-clipping@0.15.7:
+    resolution: {integrity: sha512-nhfdr83ECBg6xtqOAJab1tbksbBAOMUltN60bU+llHVOL0e5Onm1WpAXXWXVB39L8AJFssoIhEVuy/S90MmotA==}
+
   postcss@8.5.34:
     resolution: {integrity: sha512-P1Qzj0XXZjMda74C7qiVnBG90UKNbyNUAOeQRBW8X63RsIMV57gevRqjnkELdwtZ/S2/uQFksJhmwuN8xShLPw==}
     engines: {node: ^10 || ^12 || >=14}
@@ -2336,6 +2419,9 @@ packages:
   readdirp@5.1.1:
     resolution: {integrity: sha512-Kko+Y5XQ6fM+Ce3dq3m9YGxnacYZYl9cA1wZjaF3Vbry2L3i1qVg8+CAgNPsXRArPMUMCaOR7oa9Nqntc43JKA==}
     engines: {node: '>= 20.19.0'}
+
+  robust-predicates@3.0.3:
+    resolution: {integrity: sha512-NS3levdsRIUOmiJ8FZWCP7LG3QpJyrs/TE0Zpf1yvZu8cAJJ6QMW92H1c7kWpdIHo8RvmLxN/o2JXTKHp74lUA==}
 
   rolldown@1.4.0:
     resolution: {integrity: sha512-Ta8smLdthVphb6Zmlyv4YisqDiIYDEbBq1YredOKKeZ2BiA20iQNdXH2Ox6k8y0g+sqH3JOu46rvnaU2MmO8nQ==}
@@ -2383,6 +2469,10 @@ packages:
   source-map@0.7.6:
     resolution: {integrity: sha512-i5uvt8C3ikiWeNZSVZNWcfZPItFQOsYTUAOkcUPGd8DqDy1uOUikjt5dG+uRlwyvR108Fb9DOd4GvXfT0N2/uQ==}
     engines: {node: '>= 12'}
+
+  splaytree@3.2.4:
+    resolution: {integrity: sha512-8Fy9uIWy1HeLj+z3P9miHqxFjKGP5UFWgoaS9SsXv3Eto6MQWU7iReJX4asWCITAUMe0RQMh9irmksob+nTskw==}
+    engines: {node: '>=18.20 || >=20'}
 
   srvx@1.0.10:
     resolution: {integrity: sha512-3kIzb8RHaNTTuQEy/9hgh/UQudSzqYP6kZzyzBBULm1D4kGbgBU867Q/2kCfWS0X3GZuVEgmOKcY0nAXXBePXg==}
@@ -2902,7 +2992,11 @@ snapshots:
 
   '@fontsource-variable/newsreader@5.3.1': {}
 
+  '@fontsource-variable/rubik@5.3.1': {}
+
   '@fontsource-variable/source-serif-4@5.3.2': {}
+
+  '@fontsource/amarante@5.3.1': {}
 
   '@fontsource/cormorant@5.3.1': {}
 
@@ -3972,6 +4066,8 @@ snapshots:
 
   opentype.js@2.0.1: {}
 
+  opentype.js@2.0.2: {}
+
   oxfmt@0.84.0:
     dependencies:
       tinypool: 2.2.0
@@ -4032,6 +4128,11 @@ snapshots:
     dependencies:
       playwright-core: 1.66.0
 
+  polygon-clipping@0.15.7:
+    dependencies:
+      robust-predicates: 3.0.3
+      splaytree: 3.2.4
+
   postcss@8.5.34:
     dependencies:
       nanoid: 3.3.20
@@ -4048,6 +4149,8 @@ snapshots:
   react@19.3.1: {}
 
   readdirp@5.1.1: {}
+
+  robust-predicates@3.0.3: {}
 
   rolldown@1.4.0:
     dependencies:
@@ -4154,6 +4257,8 @@ snapshots:
   source-map-js@1.3.0: {}
 
   source-map@0.7.6: {}
+
+  splaytree@3.2.4: {}
 
   srvx@1.0.10: {}
 

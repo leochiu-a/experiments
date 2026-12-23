@@ -1,0 +1,99 @@
+/* Motion off: the comic as printed pages. Each scene is one picture with its captions under it. */
+[data-motion="off"] :is(.gate-screen, .stage, .disc, .sound, .read, .veil) {
+  display: none;
+}
+[data-motion="off"] .head__logo {
+  opacity: 1;
+  transition: none;
+}
+[data-motion="off"] .head__nav {
+  clip-path: none;
+  transition: none;
+}
+[data-motion="off"] .head {
+  position: absolute;
+}
+[data-motion="off"] .head .head__logo {
+  color: #fff;
+}
+[data-motion="off"] *,
+[data-motion="off"] *::before {
+  animation: none !important;
+  transition: none !important;
+}
+[data-motion="off"] .ink-box__line path:first-child {
+  visibility: visible;
+}
+[data-motion="off"] .scene {
+  height: auto;
+  padding-bottom: 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 14px;
+}
+[data-motion="off"] .scene__still {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+[data-motion="off"] .caption {
+  position: static;
+  max-width: min(620px, 90%);
+  margin-top: -30px;
+}
+[data-motion="off"] .caption + .caption {
+  margin-top: 0;
+}
+[data-motion="off"] .caption .ink-box {
+  clip-path: none;
+}
+[data-motion="off"] .caption__word {
+  opacity: 1;
+  color: inherit;
+}
+[data-motion="off"] .shelf__still {
+  display: block;
+  position: absolute;
+  left: 50%;
+  top: 4lvh;
+  height: 84lvh;
+  translate: -50% 0;
+  z-index: 1;
+}
+[data-motion="off"] .shelf__turn {
+  opacity: 1;
+  z-index: 2;
+}
+[data-motion="off"] .taste {
+  --slide: 0 !important;
+}
+[data-motion="off"] .poster {
+  height: auto;
+  padding-block: 120px;
+}
+[data-motion="off"] .poster .sr-only {
+  position: static;
+  width: min(620px, 45vw);
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+  background: var(--paper);
+  padding: 60px 36px;
+  font: 400 clamp(26px, 4.4vw, 60px)/1 var(--display);
+  text-transform: uppercase;
+  text-align: center;
+}
+@media (max-width: 767px) {
+  [data-motion="off"] .shelf__still {
+    top: 16lvh;
+    height: 44lvh;
+  }
+  [data-motion="off"] .poster {
+    gap: 70px;
+  }
+  [data-motion="off"] .poster .sr-only {
+    width: 84vw;
+  }
+}

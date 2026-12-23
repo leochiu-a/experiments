@@ -10,6 +10,14 @@ export type Experiment = {
 
 export const EXPERIMENTS: Experiment[] = [
   {
+    path: "/inkwell/",
+    title: "Inkwell",
+    summary:
+      "A drawing with no colour walks through thirteen woodcut panels to find ink: hold to reach, hold to pour, and watch it soak his robe.",
+    tools: "three.js · ink-line shaders · cloth in code · Web Audio",
+    poster: "/posters/inkwell.jpg",
+  },
+  {
     path: "/thread/",
     title: "One Thread",
     summary:

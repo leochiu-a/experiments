@@ -1,0 +1,90 @@
+{
+  "head": {
+    "count": 4509,
+    "scale": 0.24,
+    "tris": 26610,
+    "position": 0,
+    "normal": 36072,
+    "index": 54108
+  },
+  "hairCalm": {
+    "count": 15286,
+    "scale": 0.33,
+    "tris": 92712,
+    "position": 107328,
+    "normal": 229616,
+    "index": 290760
+  },
+  "hairWind": {
+    "count": 14579,
+    "scale": 0.42,
+    "tris": 88158,
+    "position": 476184,
+    "normal": 592816,
+    "index": 651132
+  },
+  "hairRise": {
+    "count": 16105,
+    "scale": 0.44,
+    "tris": 98658,
+    "position": 827448,
+    "normal": 956288,
+    "index": 1020708
+  },
+  "hood": {
+    "count": 6394,
+    "scale": 0.22,
+    "tris": 38400,
+    "position": 1218024,
+    "normal": 1269176,
+    "index": 1294752
+  },
+  "handReach": {
+    "count": 2724,
+    "scale": 0.34,
+    "tris": 15888,
+    "position": 1371552,
+    "normal": 1393344,
+    "index": 1404240
+  },
+  "handGrip": {
+    "count": 3258,
+    "scale": 0.3,
+    "tris": 19146,
+    "position": 1436016,
+    "normal": 1462080,
+    "index": 1475112
+  },
+  "foot": {
+    "count": 2743,
+    "scale": 0.26,
+    "tris": 16152,
+    "position": 1513404,
+    "normal": 1535348,
+    "index": 1546320
+  },
+  "stone0": {
+    "count": 2776,
+    "scale": 0.12,
+    "tris": 16644,
+    "position": 1578624,
+    "normal": 1600832,
+    "index": 1611936
+  },
+  "stone1": {
+    "count": 2774,
+    "scale": 0.12,
+    "tris": 16650,
+    "position": 1645224,
+    "normal": 1667416,
+    "index": 1678512
+  },
+  "stone2": {
+    "count": 2665,
+    "scale": 0.12,
+    "tris": 15978,
+    "position": 1711812,
+    "normal": 1733132,
+    "index": 1743792
+  }
+}

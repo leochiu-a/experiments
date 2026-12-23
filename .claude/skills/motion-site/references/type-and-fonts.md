@@ -51,6 +51,8 @@ A substitute font changes how many lines a fitted headline takes; check fitted h
   again and React finds its own text. Never split what a component re-renders.
 - The element that is split must be a block: in a grid or flex box each word becomes an item, and the heading
   stacks one word per line until it is put back. Only a screenshot taken mid-animation shows it.
+- An indent on the first line (`text-indent`) is inherited by every split word and line, and the paragraph breaks after
+  each word. Reset it on all children and give it back to the first line only.
 - Reserve the final width before animating (measure the end state, set `width`/`letter-spacing`)
   so lines don't reflow mid-animation.
 - First client render must equal the server's still markup; go live after mount.

@@ -148,7 +148,8 @@ Render the scene into an offscreen target whose alpha channel stores normalised 
 
 ## three.js specifics (verified on three 0.187)
 
-- WebGL2 only since r163: check `getContext("webgl2")` first; construct `WebGLRenderer` in try/catch.
+- WebGL2 only since r163. Call `canvas.getContext("webgl2", attributes)` yourself and hand `{ canvas, context }` to
+  `WebGLRenderer`: where there is none, three writes three errors to the console before it throws.
 - `renderer.setPixelRatio(Math.min(2, devicePixelRatio))`, `renderer.setSize(w, h)` from ResizeObserver,
   then `camera.aspect = w / h; camera.updateProjectionMatrix()`.
 - Colour that must match the DOM: `renderer.outputColorSpace = THREE.SRGBColorSpace`,
@@ -173,4 +174,5 @@ Render the scene into an offscreen target whose alpha channel stores normalised 
   `out vec4` in the fragment shader. `RawShaderMaterial` injects nothing: write everything.
 - GLSL shared by both stages: `dFdx`/`fwidth` do not exist in the vertex stage, and macro names starting
   with `GL_` are reserved. Both fail only when the shader compiles.
+- `PCFSoftShadowMap` is gone in 0.187 (a warning, and PCF instead): use `PCFShadowMap`.
 - Compile before showing: `await renderer.compileAsync(scene, camera)` for each scene, then draw it once.

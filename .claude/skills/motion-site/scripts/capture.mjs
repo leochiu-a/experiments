@@ -34,8 +34,15 @@ const bare = new Set();
 // Minifiers also write import(`x`); one with a ${…} inside cannot be known here.
 const IMPORTS = /(?:\bimport\s*(?:[\w*{}\s,$]+\s*from\s*)?|\bexport\s*[\w*{}\s,$]+\s*from\s*|\bimport\s*\(\s*)(["'`])([^"'`$]+)\1/g;
 
+// Workers: new Worker(new URL("scene.js", import.meta.url)). A name without ./ is still a file here.
+const WORKERS = /\bnew\s+URL\(\s*(["'`])([^"'`$]+\.m?js)\1\s*,\s*import\.meta\.url/g;
+
 function moduleImports(body, url) {
   const found = [];
+  for (const [, , file] of body.matchAll(WORKERS)) {
+    const target = new URL(file, url);
+    if (target.origin === origin) found.push(target.href);
+  }
   for (const [, , spec] of body.matchAll(IMPORTS)) {
     if (/^(\.{0,2}\/|https?:)/.test(spec)) {
       const target = new URL(spec, url);

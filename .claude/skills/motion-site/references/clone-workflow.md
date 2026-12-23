@@ -15,6 +15,8 @@ It saves same-origin files only. A site made in Webflow or a similar builder kee
 custom bundle on other hosts and much of its script inline: list every `<script src>` and stylesheet in the
 HTML, and save and prettify those that are the site's own. GSAP code there reads like a spec; take eases,
 durations and start/end positions from it, and write your own.
+A worker started with `new Worker(new URL("x.js", import.meta.url))` is followed as well; look there when a scene is missing
+from the bundle.
 A small loader script may fetch the real bundle: if what was saved is only a few KB and holds no selectors of the page, read
 it for the next address (or list the scripts in the browser's network requests) and save that one too.
 

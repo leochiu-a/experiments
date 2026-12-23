@@ -12,6 +12,7 @@ fits, use that; it is less work.
 |---|---|---|
 | Head, hands, feet, hair, rocks | distance fields, meshed once by a script | `apps/inkwell/scripts/sculpt.mjs` |
 | A hand (or limb) that changes pose | the same, bound to bones | `apps/spare/scripts/hand.mjs`, `src/engine/hand.ts` |
+| Products: photographs, cut-outs, a live model and line drawings of the same thing | Blender, one builder per product (`products-in-the-hand.md`) | `apps/umbel/scripts/blender/` |
 | A town, garden or room seen from one side | Blender script, rendered to one picture | `apps/spare/scripts/blender/` |
 | Photographs of a house, rooms, coast, flowers; a camera flight round it | the same, with a shared kit | `apps/eave/scripts/blender/`, `apps/tethera/scripts/blender/` |
 | Photographs of a made object: signs, packs, parts, a workbench | a path tracer in a fragment shader | `apps/flapjack/scripts/photos/` |

@@ -1,7 +1,7 @@
 # Pictures in motion
 
 Contents: which way · changing one picture for another · a picture under the pointer · opening a picture
-into its page · rows that open in place · a mask that opens onto the page · cut-outs that sway · day and night · a clip scrubbed by
+into its page · rows that open in place · a mask that opens onto the page · photographs drawn over each other · a tunnel of pictures · cut-outs that sway · the shadow of leaves · day and night · a clip scrubbed by
 the scroll
 
 For sites whose content is photographs, work or footage. The apps named here are the evidence: open them
@@ -16,6 +16,8 @@ for working numbers.
 | A thumbnail becomes the page's cover | one mesh that moves between two rectangles | `apps/orbit/src/engine/project-open.js` |
 | A list row opens and its thumbnails grow | GSAP Flip on the same elements | `apps/flapjack/src/engine/cases.ts` |
 | A shape opens in a cover | CSS masks moved by two custom properties | `apps/eave/src/engine/curtain.ts` |
+| Full-screen photographs replace each other on scroll | `clip-path` on a stack in one sticky screen | `apps/umbel/src/engine/home.ts` |
+| Small pictures fly past the title | planes on a spiral in fog | `apps/umbel/src/engine/tunnel.ts` |
 | Plants or cloth at the page's edge move in the wind | one WebGL context, copied to a 2D canvas each | `apps/eave/src/engine/sway.ts` |
 | Objects transform as the reader scrolls (food, product) | video cut into frames, drawn on a 2D canvas | `apps/crumb/src/lib/sequence.ts` |
 
@@ -77,6 +79,25 @@ An arch (or circle, or window) cut in a cover, growing until the page is all the
 - One module-level promise per load ("the page may start") orders everything after it. Every route has to
   raise the cover, the 404 included. A click or key speeds it up.
 
+## Photographs drawn over each other
+
+Five places on one sticky screen, each wiped up over the last (`collections()` in `apps/umbel/src/engine/home.ts`):
+
+- One scrubbed timeline in which one unit is one photograph: `clip-path: inset(100% 0 0 0)` to `0`, each a little longer
+  than one unit so two are on their way at once, with a slow shift of the picture inside. Clamp the last ones to the end
+  of the timeline: anything that runs past it stretches the whole, and every wipe comes late.
+- The words are not scrubbed. When the nearest photograph changes, they are exchanged by a short tween of their own; half-shown
+  text in the middle of a scroll reads as broken.
+- With motion off the same markup stands as one screen after another, each with its words.
+
+## A tunnel of pictures
+
+Behind an opening title, pictures stand on a spiral round the line of sight (golden angle, one every two units) and come
+towards the reader; what has passed goes back to the far end. Fog in the page's colour hides that. Fast at first, slow after
+a second, faster again while scrolling. Ten pictures of 20 KB fill 45 planes. Leave the middle free: radius 10 at a 45° view
+keeps them off the words. The stage is fixed and the next section is drawn over it, so **every later section needs a background of
+its own**, also one whose colour is only drawn in later, or the pictures show through.
+
 ## Cut-outs that sway
 
 Pictures with transparency over the edges of the page. Bend texture coordinates by slow noise for the branch
@@ -84,6 +105,12 @@ and fine noise for the leaves, times the distance from where it is held. All of 
 one, `drawImage` it to that picture's own canvas, next; only those on screen, every other frame.
 The render is cut where the branch leaves it, so place that side past the window's edge. In a sideways stretch
 only the top or bottom edge is always the window's.
+
+## The shadow of leaves
+
+A greyscale picture of a branch, already blurred, as the alpha of a dark tint (≤ 0.15) on a canvas behind the text
+(`apps/umbel/src/engine/leaves.ts`): bend the coordinates as above, and let the pointer push it. A pixel ratio of 1 is enough.
+Fade the canvas out at the section's border with a mask, or the shadow ends in a line.
 
 ## Day and night of one picture
 

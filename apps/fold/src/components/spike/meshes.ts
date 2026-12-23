@@ -30,7 +30,8 @@ export function basketMesh(): Mesh {
     const radius = foot + (rim - foot) * up;
     return [radius * Math.cos(angle), base + (tall - base) * up, radius * Math.sin(angle)];
   };
-  const outward = (angle: number) => normalize([Math.cos(angle) * tall, -(rim - foot), Math.sin(angle) * tall]);
+  const outward = (angle: number) =>
+    normalize([Math.cos(angle) * tall, -(rim - foot), Math.sin(angle) * tall]);
   const WINDING = 1.05;
 
   for (const direction of [-1, 1])

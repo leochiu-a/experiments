@@ -4,7 +4,10 @@ import { createRequire } from "node:module";
 
 const { chromium } = createRequire(`${process.cwd()}/`)("playwright");
 const base = process.argv[2] ?? "http://localhost:3201/contour/";
-const browser = await chromium.launch({ channel: "chromium", args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] });
+const browser = await chromium.launch({
+  channel: "chromium",
+  args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"],
+});
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
 await page.goto(base, { waitUntil: "load" });
 const result = await page.evaluate(async () => {
@@ -20,9 +23,17 @@ const result = await page.evaluate(async () => {
         during?.(t - start);
         if (t - start < ms) requestAnimationFrame(tick);
         else {
-          const gaps = times.slice(1).map((v, i) => v - times[i]).sort((a, b) => a - b);
+          const gaps = times
+            .slice(1)
+            .map((v, i) => v - times[i])
+            .sort((a, b) => a - b);
           const pick = (q) => +gaps[Math.min(gaps.length - 1, Math.floor(gaps.length * q))].toFixed(1);
-          resolve({ fps: Math.round((times.length - 1) / (ms / 1000)), p50: pick(0.5), p95: pick(0.95), worst: pick(1) });
+          resolve({
+            fps: Math.round((times.length - 1) / (ms / 1000)),
+            p50: pick(0.5),
+            p95: pick(0.95),
+            worst: pick(1),
+          });
         }
       };
       requestAnimationFrame(tick);

@@ -132,7 +132,8 @@ export function runLeads(view: HTMLElement, legs: HTMLElement): () => void {
     lines.forEach((column) => column.sort((a, b) => a - b));
     lineCount = Math.max(...lines.map((column) => column.length));
     if (lineCount === 0) return;
-    firstLine = Math.min(...lines.filter((column) => column.length > 0).map((column) => column[0])) - lineHeight / 2;
+    firstLine =
+      Math.min(...lines.filter((column) => column.length > 0).map((column) => column[0])) - lineHeight / 2;
 
     const copy = legs.cloneNode(true) as HTMLElement;
     copy.removeAttribute("data-leads");

@@ -104,7 +104,14 @@ export function Scene() {
         </nav>
       </main>
 
-      <div className="work-modal" id="work-modal" role="dialog" aria-modal="true" aria-labelledby="wm-title" aria-hidden="true">
+      <div
+        className="work-modal"
+        id="work-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="wm-title"
+        aria-hidden="true"
+      >
         <div className="wm-backdrop" data-close="" />
         <article className="wm-glass">
           <header className="wm-head">
@@ -112,7 +119,12 @@ export function Scene() {
             <p className="wm-desc" id="wm-desc" />
             <button className="wm-close" data-close="" aria-label="Close">
               <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-                <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+                <path
+                  d="M3 3l10 10M13 3L3 13"
+                  stroke="currentColor"
+                  strokeWidth="1.4"
+                  strokeLinecap="round"
+                />
               </svg>
             </button>
           </header>

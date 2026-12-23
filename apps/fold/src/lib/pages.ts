@@ -1,5 +1,12 @@
 // The pages on the roll, in the order they come off the press.
-export type RollPath = "/" | "/web/" | "/markup/" | "/leading/" | "/cut-and-paste/" | "/puzzles/" | "/colophon/";
+export type RollPath =
+  | "/"
+  | "/web/"
+  | "/markup/"
+  | "/leading/"
+  | "/cut-and-paste/"
+  | "/puzzles/"
+  | "/colophon/";
 
 export type RollPage = {
   path: RollPath;

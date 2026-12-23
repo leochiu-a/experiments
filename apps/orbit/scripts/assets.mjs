@@ -19,7 +19,7 @@ const file = (path) => (mkdirSync(dirname(join(app, path)), { recursive: true })
 {
   const N = 512;
   let seed = 7;
-  const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const octave = (cells) => {
     const grid = Array.from({ length: cells * cells }, rand);
     const at = (x, y) => grid[(y % cells) * cells + (x % cells)];
@@ -52,7 +52,16 @@ const file = (path) => (mkdirSync(dirname(join(app, path)), { recursive: true })
   }
   const pgm = file("public/textures/noise.pgm");
   writeFileSync(pgm, Buffer.concat([Buffer.from(`P5 ${N} ${N} 255\n`), pixels]));
-  execFileSync("ffmpeg", ["-v", "error", "-y", "-i", pgm, "-q:v", "2", file("public/textures/distortion-noise.jpg")]);
+  execFileSync("ffmpeg", [
+    "-v",
+    "error",
+    "-y",
+    "-i",
+    pgm,
+    "-q:v",
+    "2",
+    file("public/textures/distortion-noise.jpg"),
+  ]);
   rmSync(pgm);
 }
 

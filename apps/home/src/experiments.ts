@@ -12,42 +12,48 @@ export const EXPERIMENTS: Experiment[] = [
   {
     path: "/thread/",
     title: "One Thread",
-    summary: "One scroll through six worlds on a red thread: volumetric fog, a cracking egg, a mannequin that wakes and flies.",
+    summary:
+      "One scroll through six worlds on a red thread: volumetric fog, a cracking egg, a mannequin that wakes and flies.",
     tools: "three.js · WebGL2 post-processing · Web Audio",
     poster: "/posters/thread.jpg",
   },
   {
     path: "/syllabus/",
     title: "Syllabus",
-    summary: "A season of lectures on how these experiments move: a modular word, pinned grid scenes and pictures that ripple under the pointer.",
+    summary:
+      "A season of lectures on how these experiments move: a modular word, pinned grid scenes and pictures that ripple under the pointer.",
     tools: "GSAP ScrollTrigger · OGL WebGL · Lenis",
     poster: "/posters/syllabus.jpg",
   },
   {
     path: "/orbit/",
     title: "Orbit",
-    summary: "A portfolio of these experiments on a slider, a gallery and a sphere, each view handing its pictures to the next.",
+    summary:
+      "A portfolio of these experiments on a slider, a gallery and a sphere, each view handing its pictures to the next.",
     tools: "WebGL · three.js · GSAP",
     poster: "/posters/orbit.jpg",
   },
   {
     path: "/crumb/",
     title: "Maison Crumb",
-    summary: "A croissant from cracked egg to plate in one scroll: AI video cut into frames and scrubbed on a canvas.",
+    summary:
+      "A croissant from cracked egg to plate in one scroll: AI video cut into frames and scrubbed on a canvas.",
     tools: "Canvas 2D image sequence · GSAP ScrollTrigger · Lenis",
     poster: "/posters/crumb.jpg",
   },
   {
     path: "/contour/",
     title: "Contour",
-    summary: "A trail atlas of an invented range. The map lifts into relief and the camera walks the Ridge Route as you scroll.",
+    summary:
+      "A trail atlas of an invented range. The map lifts into relief and the camera walks the Ridge Route as you scroll.",
     tools: "Canvas 2D · WebGL2 · Lenis",
     poster: "/posters/contour.jpg",
   },
   {
     path: "/fold/",
     title: "The Fold",
-    summary: "A newspaper about the words the web took from print, set on one continuous roll with a working press.",
+    summary:
+      "A newspaper about the words the web took from print, set on one continuous roll with a working press.",
     tools: "WebGL2 halftone · Canvas 2D · Lenis",
     poster: "/posters/fold.jpg",
   },

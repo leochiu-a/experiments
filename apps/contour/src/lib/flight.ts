@@ -71,11 +71,32 @@ void main() {
 function perspective(fovY: number, aspect: number, near: number, far: number) {
   const f = 1 / Math.tan(fovY / 2);
   const range = 1 / (near - far);
-  return new Float32Array([f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (near + far) * range, -1, 0, 0, 2 * near * far * range, 0]);
+  return new Float32Array([
+    f / aspect,
+    0,
+    0,
+    0,
+    0,
+    f,
+    0,
+    0,
+    0,
+    0,
+    (near + far) * range,
+    -1,
+    0,
+    0,
+    2 * near * far * range,
+    0,
+  ]);
 }
 
 const sub = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
-const cross = (a: Vec3, b: Vec3): Vec3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const cross = (a: Vec3, b: Vec3): Vec3 => [
+  a[1] * b[2] - a[2] * b[1],
+  a[2] * b[0] - a[0] * b[2],
+  a[0] * b[1] - a[1] * b[0],
+];
 const normalise = (a: Vec3): Vec3 => {
   const length = Math.hypot(...a) || 1;
   return [a[0] / length, a[1] / length, a[2] / length];
@@ -97,10 +118,22 @@ function lookAt(eye: Vec3, target: Vec3, roll: number) {
     [up[0] * c - side[0] * s, up[1] * c - side[1] * s, up[2] * c - side[2] * s],
   ];
   return new Float32Array([
-    side[0], up[0], forward[0], 0,
-    side[1], up[1], forward[1], 0,
-    side[2], up[2], forward[2], 0,
-    -dot(side, eye), -dot(up, eye), -dot(forward, eye), 1,
+    side[0],
+    up[0],
+    forward[0],
+    0,
+    side[1],
+    up[1],
+    forward[1],
+    0,
+    side[2],
+    up[2],
+    forward[2],
+    0,
+    -dot(side, eye),
+    -dot(up, eye),
+    -dot(forward, eye),
+    1,
   ]);
 }
 
@@ -127,14 +160,18 @@ function buildSheet(gl: WebGL2RenderingContext, w: number, h: number, view: View
   let high = -Infinity;
   for (let row = 0; row <= rows; row += 1)
     for (let col = 0; col <= cols; col += 1) {
-      const value = elevation({ x: view.x0 + Math.min(w, col * cell) * view.scale, y: view.y0 + Math.min(h, row * cell) * view.scale });
+      const value = elevation({
+        x: view.x0 + Math.min(w, col * cell) * view.scale,
+        y: view.y0 + Math.min(h, row * cell) * view.scale,
+      });
       heights[row * (cols + 1) + col] = value;
       low = Math.min(low, value);
       high = Math.max(high, value);
     }
   const relief = RELIEF * h;
   const unit = (value: number) => (value - low) / (high - low);
-  const at = (col: number, row: number) => heights[Math.min(rows, Math.max(0, row)) * (cols + 1) + Math.min(cols, Math.max(0, col))];
+  const at = (col: number, row: number) =>
+    heights[Math.min(rows, Math.max(0, row)) * (cols + 1) + Math.min(cols, Math.max(0, col))];
 
   // Interleaved: position xy, height 0–1, slope (dz/dx, dz/dy at full lift), uv = 7 floats.
   const data = new Float32Array((cols + 1) * (rows + 1) * 7);
@@ -185,7 +222,15 @@ function buildSheet(gl: WebGL2RenderingContext, w: number, h: number, view: View
     h / 2 - (y - view.y0) / view.scale,
     unit(elevation({ x, y })) * relief,
   ];
-  return { w, h, place, keys: cameraKeys(w, h, place), vertexArray: vertexArray!, buffers: [vertices!, elements!], count: indices.length };
+  return {
+    w,
+    h,
+    place,
+    keys: cameraKeys(w, h, place),
+    vertexArray: vertexArray!,
+    buffers: [vertices!, elements!],
+    count: indices.length,
+  };
 }
 
 /** The camera holds the facing pose for p ≤ 0.04 and p ≥ 0.96; keys cover the moving part. */
@@ -204,7 +249,12 @@ export const cameraAt = (p: number) => clamp01(keyAt(p));
  */
 function cameraKeys(w: number, h: number, place: Sheet["place"]): CameraKey[] {
   const narrow = w < h;
-  const facing: Omit<CameraKey, "at"> = { eye: [0, 0, facingDistance(h, degrees(FACING_FOV))], target: [0, 0, 0], fov: FACING_FOV, roll: 0 };
+  const facing: Omit<CameraKey, "at"> = {
+    eye: [0, 0, facingDistance(h, degrees(FACING_FOV))],
+    target: [0, 0, 0],
+    fov: FACING_FOV,
+    roll: 0,
+  };
   const fov = narrow ? 46 : 36;
   const back = h * (narrow ? 0.34 : 0.3);
   // Higher above the trail as it climbs, so near the summit the camera looks across the range.
@@ -219,7 +269,8 @@ function cameraKeys(w: number, h: number, place: Sheet["place"]): CameraKey[] {
   const walk = (f: number, at: number): CameraKey => {
     const point = along(f);
     const [dx, dy] = heading(Math.min(0.95, f));
-    const ahead = f < 1 ? along(f + 0.1) : ([point[0] + dx * h * 0.4, point[1] + dy * h * 0.4, point[2]] as Vec3);
+    const ahead =
+      f < 1 ? along(f + 0.1) : ([point[0] + dx * h * 0.4, point[1] + dy * h * 0.4, point[2]] as Vec3);
     // Bank into bends: the change of heading across the key, capped at ±6°.
     const [ax, ay] = heading(f - 0.06);
     const [bx, by] = heading(f + 0.06);
@@ -233,7 +284,13 @@ function cameraKeys(w: number, h: number, place: Sheet["place"]): CameraKey[] {
     };
   };
   // A ~35° tilt over the sheet's centre: relief half risen, paper visible past the far edge.
-  const overview: CameraKey = { at: keyAt(0.17), eye: [0, -1.25 * h, 1.45 * h], target: [0, 0.05 * h, 0], fov: FACING_FOV, roll: 0 };
+  const overview: CameraKey = {
+    at: keyAt(0.17),
+    eye: [0, -1.25 * h, 1.45 * h],
+    target: [0, 0.05 * h, 0],
+    fov: FACING_FOV,
+    roll: 0,
+  };
   const last = walk(1, 0.8);
   const swing: CameraKey = {
     at: keyAt(0.88),
@@ -266,10 +323,23 @@ export type Flight = {
   destroy: () => void;
 };
 
-export function createFlight(canvas: HTMLCanvasElement, map: HTMLCanvasElement, w: number, h: number, view: View, onLost: () => void): Flight | null {
+export function createFlight(
+  canvas: HTMLCanvasElement,
+  map: HTMLCanvasElement,
+  w: number,
+  h: number,
+  view: View,
+  onLost: () => void,
+): Flight | null {
   let stage: Stage | null = null;
   try {
-    stage = createStage(canvas, w, h, { antialias: true, alpha: false, powerPreference: "high-performance" }, onLost);
+    stage = createStage(
+      canvas,
+      w,
+      h,
+      { antialias: true, alpha: false, powerPreference: "high-performance" },
+      onLost,
+    );
   } catch {
     stage = null;
   }
@@ -319,7 +389,11 @@ export function createFlight(canvas: HTMLCanvasElement, map: HTMLCanvasElement, 
     gl.enable(gl.DEPTH_TEST);
     gl.useProgram(program.program);
     const reach = facingDistance(sheet.h, degrees(FACING_FOV));
-    gl.uniformMatrix4fv(program.at("uProjection"), false, perspective(degrees(pose.fov), sheet.w / sheet.h, reach * 0.02, reach * 6));
+    gl.uniformMatrix4fv(
+      program.at("uProjection"),
+      false,
+      perspective(degrees(pose.fov), sheet.w / sheet.h, reach * 0.02, reach * 6),
+    );
     gl.uniformMatrix4fv(program.at("uView"), false, lookAt(pose.eye, pose.target, pose.roll));
     gl.uniform1f(program.at("uLift"), lift);
     gl.uniform1f(program.at("uRelief"), RELIEF * sheet.h);

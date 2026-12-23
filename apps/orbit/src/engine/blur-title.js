@@ -85,9 +85,9 @@ function drawLetters(ctx, el) {
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     const style = getComputedStyle(node.parentElement);
     ctx.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-    const ascent = ctx.measureText('H').fontBoundingBoxAscent;
+    const ascent = ctx.measureText("H").fontBoundingBoxAscent;
     const raw = node.textContent;
-    const text = style.textTransform === 'uppercase' ? raw.toUpperCase() : raw;
+    const text = style.textTransform === "uppercase" ? raw.toUpperCase() : raw;
     for (let i = 0; i < text.length; i++) {
       if (!text[i].trim()) continue;
       range.setStart(node, i);
@@ -102,12 +102,12 @@ export class BlurTitle {
   // The original drew its title from outlines of a licensed face; this one draws the page's own
   // text, letter by letter where the layout put it, so the picture is always the words on the page.
   constructor(canvas, lineEls, color) {
-    const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
-    if (!gl) throw new Error('webgl');
+    const gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false });
+    if (!gl) throw new Error("webgl");
     this.gl = gl;
     this.canvas = canvas;
     this.lineEls = lineEls;
-    this.texCanvas = document.createElement('canvas');
+    this.texCanvas = document.createElement("canvas");
     this.lines = lineEls.map(() => ({ y: 0, masked: false, box: null }));
     this.mouse = [0, 0];
     this.strength = { value: 0 };
@@ -123,14 +123,24 @@ export class BlurTitle {
     const buffer = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
-    const loc = gl.getAttribLocation(program, 'position');
+    const loc = gl.getAttribLocation(program, "position");
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
 
     this.u = {};
-    ['uRect', 'uResolution', 'uMouse', 'uStrength', 'uAlpha', 'uColor', 'uOffset', 'uBottom', 'uTop', 'uMasked', 'uTexture'].forEach(
-      (n) => (this.u[n] = gl.getUniformLocation(program, n)),
-    );
+    [
+      "uRect",
+      "uResolution",
+      "uMouse",
+      "uStrength",
+      "uAlpha",
+      "uColor",
+      "uOffset",
+      "uBottom",
+      "uTop",
+      "uMasked",
+      "uTexture",
+    ].forEach((n) => (this.u[n] = gl.getUniformLocation(program, n)));
     gl.uniform3fv(this.u.uColor, color);
     gl.uniform1f(this.u.uAlpha, 1);
     gl.uniform1i(this.u.uTexture, 0);
@@ -163,16 +173,16 @@ export class BlurTitle {
     const scale = Math.min(dpr, this.maxTexture / Math.max(plane.width, plane.height));
     tex.width = Math.max(1, Math.round(plane.width * scale));
     tex.height = Math.max(1, Math.round(plane.height * scale));
-    const ctx = tex.getContext('2d');
+    const ctx = tex.getContext("2d");
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.globalCompositeOperation = 'source-over';
-    ctx.fillStyle = '#000';
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = "#000";
     ctx.fillRect(0, 0, tex.width, tex.height);
-    ctx.globalCompositeOperation = 'lighter';
+    ctx.globalCompositeOperation = "lighter";
     const k = tex.width / plane.width;
     ctx.setTransform(k, 0, 0, k, -plane.left * k, -plane.top * k);
-    ctx.textBaseline = 'alphabetic';
-    ['#f00', '#0f0', '#00f'].forEach((fill, i) => {
+    ctx.textBaseline = "alphabetic";
+    ["#f00", "#0f0", "#00f"].forEach((fill, i) => {
       ctx.fillStyle = fill;
       drawLetters(ctx, this.lineEls[i]);
     });

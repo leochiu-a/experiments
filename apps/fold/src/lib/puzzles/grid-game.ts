@@ -75,9 +75,14 @@ export function makeGridPuzzle(name: GridPuzzle["name"], dayNumber: number): Gri
   };
 }
 
-export const firstEmpty =(puzzle: GridPuzzle) => Math.max(0, puzzle.printed.findIndex((p) => p === ""));
+export const firstEmpty = (puzzle: GridPuzzle) =>
+  Math.max(
+    0,
+    puzzle.printed.findIndex((p) => p === ""),
+  );
 
-export const cluesAt = (puzzle: GridPuzzle, cell: number) => (puzzle.clues ?? []).filter((c) => c.cells.includes(cell));
+export const cluesAt = (puzzle: GridPuzzle, cell: number) =>
+  (puzzle.clues ?? []).filter((c) => c.cells.includes(cell));
 
 /** The clue being answered: the one through the selected square that runs the current way. */
 export function activeClue(puzzle: GridPuzzle, state: GridState): Clue | null {
@@ -131,7 +136,8 @@ export function createGridGame(puzzle: GridPuzzle, day: PuzzleDay) {
     state = { ...state, ...patch };
     listeners.forEach((listener) => listener(change));
   };
-  const keep = () => save(puzzle.name, day.key, { marks: state.marks, seconds: state.seconds, done: state.done });
+  const keep = () =>
+    save(puzzle.name, day.key, { marks: state.marks, seconds: state.seconds, done: state.done });
 
   const runClock = () => {
     if (stopClock || state.done) return;
@@ -148,7 +154,9 @@ export function createGridGame(puzzle: GridPuzzle, day: PuzzleDay) {
   /** Once every square is filled: mark what is wrong, or finish. */
   const check = () => {
     if (!state.marks.every((mark) => mark !== "")) return;
-    const wrong = state.marks.map((mark, cell) => (mark === solution[cell] ? -1 : cell)).filter((cell) => cell >= 0);
+    const wrong = state.marks
+      .map((mark, cell) => (mark === solution[cell] ? -1 : cell))
+      .filter((cell) => cell >= 0);
     if (wrong.length === 0) {
       haltClock();
       state = { ...state, done: true, said: solvedLine(state.seconds) };
@@ -233,7 +241,8 @@ export function createGridGame(puzzle: GridPuzzle, day: PuzzleDay) {
     const cell = row * size + col;
     if (printed[cell] === "#") return;
     let way: Way = crossword ? (dx ? "across" : "down") : state.way;
-    if (crossword && !cluesAt(puzzle, cell).some((c) => c.way === way)) way = cluesAt(puzzle, cell)[0]?.way ?? way;
+    if (crossword && !cluesAt(puzzle, cell).some((c) => c.way === way))
+      way = cluesAt(puzzle, cell)[0]?.way ?? way;
     set({ selected: cell, way });
   };
 
@@ -254,7 +263,11 @@ export function createGridGame(puzzle: GridPuzzle, day: PuzzleDay) {
 
   /** A clue in the list: answer it from its first empty square. */
   const chooseClue = (clue: Clue) => {
-    state = { ...state, way: clue.way, selected: clue.cells.find((cell) => !state.marks[cell]) ?? clue.cells[0] };
+    state = {
+      ...state,
+      way: clue.way,
+      selected: clue.cells.find((cell) => !state.marks[cell]) ?? clue.cells[0],
+    };
     listeners.forEach((listener) => listener({}));
   };
 

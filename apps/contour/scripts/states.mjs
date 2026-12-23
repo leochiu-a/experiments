@@ -63,9 +63,16 @@ const ridge = (page) =>
 {
   const browser = await chromium.launch({ args: ["--disable-webgl", "--disable-3d-apis"] });
   const { page, errors } = await open(browser);
-  await page.waitForFunction(() => !document.documentElement.hasAttribute("data-intro"), null, { timeout: 15000 });
+  await page.waitForFunction(() => !document.documentElement.hasAttribute("data-intro"), null, {
+    timeout: 15000,
+  });
   await page.waitForTimeout(500);
-  report.noWebgl = { ...(await ridge(page)), viewport: 900, contextsRequested: await page.evaluate(() => window.__contexts), errors };
+  report.noWebgl = {
+    ...(await ridge(page)),
+    viewport: 900,
+    contextsRequested: await page.evaluate(() => window.__contexts),
+    errors,
+  };
   await browser.close();
 }
 
@@ -74,10 +81,16 @@ const browser = await chromium.launch({ args: GL });
 // 2. Motion off at runtime mid-flight, then on/off 3×: line kept, no duplicates, no leftovers.
 {
   const { page, errors } = await open(browser);
-  await page.waitForFunction(() => !document.documentElement.hasAttribute("data-intro"), null, { timeout: 15000 });
+  await page.waitForFunction(() => !document.documentElement.hasAttribute("data-intro"), null, {
+    timeout: 15000,
+  });
   const g = await page.evaluate(() => {
     const gap = document.querySelector(".ridge-gap");
-    return { top: gap.getBoundingClientRect().top + scrollY, gap: gap.offsetHeight, sheet: document.querySelector(".ridge-sheet").offsetHeight };
+    return {
+      top: gap.getBoundingClientRect().top + scrollY,
+      gap: gap.offsetHeight,
+      sheet: document.querySelector(".ridge-sheet").offsetHeight,
+    };
   });
   await page.evaluate((y) => window.scrollTo(0, y), Math.round(g.top + 0.45 * (g.gap - g.sheet)));
   await restAt(page, 0.45);
@@ -92,13 +105,20 @@ const browser = await chromium.launch({ args: GL });
     const on = await ridge(page);
     await page.click(".nav-switch");
     await page.waitForTimeout(700);
-    toggles.push({ on: { flying: on.flying, gapHeight: on.gapHeight, glCanvases: on.glCanvases, lenis: on.lenis }, off: { flying: (await ridge(page)).flying } });
+    toggles.push({
+      on: { flying: on.flying, gapHeight: on.gapHeight, glCanvases: on.glCanvases, lenis: on.lenis },
+      off: { flying: (await ridge(page)).flying },
+    });
   }
   const offAgain = await ridge(page);
   const reloaded = await (async () => {
     await page.reload({ waitUntil: "load" });
     await page.waitForTimeout(800);
-    return page.evaluate(() => ({ motion: document.documentElement.dataset.motion ?? null, intro: document.documentElement.dataset.intro ?? null, gap: document.querySelector(".ridge-gap").offsetHeight }));
+    return page.evaluate(() => ({
+      motion: document.documentElement.dataset.motion ?? null,
+      intro: document.documentElement.dataset.intro ?? null,
+      gap: document.querySelector(".ridge-gap").offsetHeight,
+    }));
   })();
   report.motionSwitch = {
     before,
@@ -121,8 +141,16 @@ const browser = await chromium.launch({ args: GL });
   const first = await page.evaluate(() => ({ intro: document.documentElement.dataset.intro ?? null }));
   await page.waitForTimeout(1500);
   const state = await ridge(page);
-  const headings = await page.evaluate(() => [...document.querySelectorAll("main h2")].filter((h) => h.hasAttribute("data-reveal")).length);
-  report.reducedMotion = { first, ...state, revealAttributes: headings, contextsRequested: await page.evaluate(() => window.__contexts), errors };
+  const headings = await page.evaluate(
+    () => [...document.querySelectorAll("main h2")].filter((h) => h.hasAttribute("data-reveal")).length,
+  );
+  report.reducedMotion = {
+    first,
+    ...state,
+    revealAttributes: headings,
+    contextsRequested: await page.evaluate(() => window.__contexts),
+    errors,
+  };
   await page.close();
 }
 
@@ -130,12 +158,22 @@ const browser = await chromium.launch({ args: GL });
 {
   const { page, errors } = await open(browser, {}, "#trails");
   await page.waitForTimeout(2500);
-  const deep = await page.evaluate(() => ({ y: Math.round(scrollY), trailsTop: Math.round(document.querySelector("#trails").getBoundingClientRect().top), intro: document.documentElement.dataset.intro ?? null }));
+  const deep = await page.evaluate(() => ({
+    y: Math.round(scrollY),
+    trailsTop: Math.round(document.querySelector("#trails").getBoundingClientRect().top),
+    intro: document.documentElement.dataset.intro ?? null,
+  }));
   await page.goto(base, { waitUntil: "load" });
-  await page.waitForFunction(() => !document.documentElement.hasAttribute("data-intro"), null, { timeout: 15000 });
+  await page.waitForFunction(() => !document.documentElement.hasAttribute("data-intro"), null, {
+    timeout: 15000,
+  });
   await page.click('.nav-links a[href$="#conditions"]');
   await page.waitForTimeout(4000);
-  const glide = await page.evaluate(() => ({ y: Math.round(scrollY), conditionsTop: Math.round(document.querySelector("#conditions").getBoundingClientRect().top), url: location.pathname + location.hash }));
+  const glide = await page.evaluate(() => ({
+    y: Math.round(scrollY),
+    conditionsTop: Math.round(document.querySelector("#conditions").getBoundingClientRect().top),
+    url: location.pathname + location.hash,
+  }));
   report.navigation = { deepLink: deep, glideToConditions: glide, errors };
   await page.close();
 }
@@ -143,10 +181,17 @@ const browser = await chromium.launch({ args: GL });
 // 5. Loops: frames change on the shared clock while on screen, and hold on hover.
 {
   const { page, errors } = await open(browser);
-  await page.waitForFunction(() => !document.documentElement.hasAttribute("data-intro"), null, { timeout: 15000 });
+  await page.waitForFunction(() => !document.documentElement.hasAttribute("data-intro"), null, {
+    timeout: 15000,
+  });
   await page.evaluate(() => document.querySelector("#conditions").scrollIntoView());
   await page.waitForTimeout(1500);
-  const frames = () => page.evaluate(() => [...document.querySelectorAll(".loop")].map((canvas) => canvas.toDataURL().length + ":" + canvas.toDataURL().slice(-40)));
+  const frames = () =>
+    page.evaluate(() =>
+      [...document.querySelectorAll(".loop")].map(
+        (canvas) => canvas.toDataURL().length + ":" + canvas.toDataURL().slice(-40),
+      ),
+    );
   const a = await frames();
   await page.waitForTimeout(900);
   const b = await frames();
@@ -158,7 +203,11 @@ const browser = await chromium.launch({ args: GL });
   const d = await frames();
   report.loops = {
     changedOverTime: a.map((frame, i) => frame !== b[i]),
-    heldWhileHovered: [c[0] === d[0], "others still moving:", c.slice(1).map((frame, i) => frame !== d[i + 1])],
+    heldWhileHovered: [
+      c[0] === d[0],
+      "others still moving:",
+      c.slice(1).map((frame, i) => frame !== d[i + 1]),
+    ],
     errors,
   };
   await page.close();

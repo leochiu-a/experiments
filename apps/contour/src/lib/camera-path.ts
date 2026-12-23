@@ -16,7 +16,11 @@ export const degrees = (value: number) => (value * Math.PI) / 180;
 export const facingDistance = (height: number, fov: number) => height / 2 / Math.tan(fov / 2);
 
 const catmullRom = (p0: number, p1: number, p2: number, p3: number, t: number) =>
-  0.5 * (2 * p1 + (p2 - p0) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (3 * p1 - p0 - 3 * p2 + p3) * t * t * t);
+  0.5 *
+  (2 * p1 +
+    (p2 - p0) * t +
+    (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t +
+    (3 * p1 - p0 - 3 * p2 + p3) * t * t * t);
 
 /** The pose at `at` (0–1) along `keys`, which must be sorted by `at` and span 0 to 1. */
 export function cameraAlong(keys: CameraKey[], at: number): CameraPose {
@@ -28,7 +32,9 @@ export function cameraAlong(keys: CameraKey[], at: number): CameraPose {
   const k3 = keys[Math.min(keys.length - 1, index + 2)];
   const t = Math.min(1, Math.max(0, (at - k1.at) / (k2.at - k1.at)));
   const vec = (pick: (key: CameraKey) => Vec3) =>
-    [0, 1, 2].map((axis) => catmullRom(pick(k0)[axis], pick(k1)[axis], pick(k2)[axis], pick(k3)[axis], t)) as Vec3;
+    [0, 1, 2].map((axis) =>
+      catmullRom(pick(k0)[axis], pick(k1)[axis], pick(k2)[axis], pick(k3)[axis], t),
+    ) as Vec3;
   return {
     eye: vec((key) => key.eye),
     target: vec((key) => key.target),

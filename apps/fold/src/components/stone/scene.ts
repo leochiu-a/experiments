@@ -181,7 +181,13 @@ export function startStone({
     gl.bindRenderbuffer(gl.RENDERBUFFER, colourBuffer);
     gl.renderbufferStorageMultisample(gl.RENDERBUFFER, samples, gl.RGBA8, canvas.width, canvas.height);
     gl.bindRenderbuffer(gl.RENDERBUFFER, depthBuffer);
-    gl.renderbufferStorageMultisample(gl.RENDERBUFFER, samples, gl.DEPTH_COMPONENT24, canvas.width, canvas.height);
+    gl.renderbufferStorageMultisample(
+      gl.RENDERBUFFER,
+      samples,
+      gl.DEPTH_COMPONENT24,
+      canvas.width,
+      canvas.height,
+    );
     gl.bindFramebuffer(gl.FRAMEBUFFER, sampled);
     gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, colourBuffer);
     gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, depthBuffer);
@@ -280,7 +286,10 @@ export function startStone({
     const spread = Math.tan(FIELD / 2);
     const way = normalize(
       add(
-        add(scale(right, ((x / width) * 2 - 1) * spread * (width / height)), scale(up, (1 - (y / height) * 2 - lifted()) * spread)),
+        add(
+          scale(right, ((x / width) * 2 - 1) * spread * (width / height)),
+          scale(up, (1 - (y / height) * 2 - lifted()) * spread),
+        ),
         scale(back, -1),
       ),
     );
@@ -362,7 +371,8 @@ export function startStone({
     const drawingBack = sincePull > 0 ? smooth((sincePull - 1.6) / 1.6) : 0;
     const overhead = ((motion ? 88 : 80) * Math.PI) / 180;
     const angle = overhead + (pitch - overhead) * coming - drawingBack * 0.2;
-    const away = distance * ((motion ? 1.5 : 1.22) - (motion ? 0.5 : 0.22) * coming) * (1 + drawingBack * 0.95);
+    const away =
+      distance * ((motion ? 1.5 : 1.22) - (motion ? 0.5 : 0.22) * coming) * (1 + drawingBack * 0.95);
     // The stone shudders as the quoins lock the chase up.
     const locked = since - typeIn - lockUp;
     const shudder = motion && locked > 0 ? Math.exp(-locked * 15) * 0.0022 * Math.cos(locked * 70) : 0;
@@ -485,7 +495,10 @@ export function startStone({
         const laying = smooth((sincePull - 0.95) / 0.75);
         const raising = smooth((sincePull - 2.1) / 1.4);
         const spread = Math.tan(FIELD / 2);
-        const held = add(add(eye, scale(back, -readingDistance())), scale(up, readingDistance() * spread * 0.12));
+        const held = add(
+          add(eye, scale(back, -readingDistance())),
+          scale(up, readingDistance() * spread * 0.12),
+        );
         const place = mix([onForme[0], onForme[1] + 0.16 * (1 - laying), onForme[2]], held, raising);
         place[1] += Math.sin(raising * Math.PI) * 0.03;
         gl.uniform4fv(metal.at("uTurn"), blendTurn(faceDown, turnFromAxes(right, up, back), raising));
@@ -502,7 +515,18 @@ export function startStone({
 
     gl.bindFramebuffer(gl.READ_FRAMEBUFFER, sampled);
     gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, resolved);
-    gl.blitFramebuffer(0, 0, canvas.width, canvas.height, 0, 0, canvas.width, canvas.height, gl.COLOR_BUFFER_BIT, gl.NEAREST);
+    gl.blitFramebuffer(
+      0,
+      0,
+      canvas.width,
+      canvas.height,
+      0,
+      0,
+      canvas.width,
+      canvas.height,
+      gl.COLOR_BUFFER_BIT,
+      gl.NEAREST,
+    );
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.disable(gl.DEPTH_TEST);
     gl.useProgram(lens.program);

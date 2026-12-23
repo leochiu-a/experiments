@@ -2,7 +2,8 @@ import { ScriptOnce } from "@tanstack/react-router";
 import { BASE_PATH } from "@/lib/base-path";
 import { NAME, PLACE, TIME_ZONE, WORK_COUNT } from "@/lib/site";
 
-const DOT = "M1.55585 4C0.602961 4 0 3.23015 0 2.00269C0 0.769852 0.602961 0 1.55585 0C2.50875 0 3.11171 0.769852 3.11171 2.00269C3.11171 3.23015 2.50875 4 1.55585 4Z";
+const DOT =
+  "M1.55585 4C0.602961 4 0 3.23015 0 2.00269C0 0.769852 0.602961 0 1.55585 0C2.50875 0 3.11171 0.769852 3.11171 2.00269C3.11171 3.23015 2.50875 4 1.55585 4Z";
 
 export const HOME = `${BASE_PATH}/`;
 export const PROFILE = `${BASE_PATH}/profile/`;

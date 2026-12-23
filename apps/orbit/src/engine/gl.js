@@ -135,8 +135,8 @@ export class Renderer {
   constructor(canvas, { overlay }) {
     this.canvas = canvas;
     const options = { antialias: false, alpha: true, premultipliedAlpha: false };
-    const gl = canvas.getContext('webgl2', options) || canvas.getContext('webgl', options);
-    if (!gl) throw new Error('WebGL is not supported');
+    const gl = canvas.getContext("webgl2", options) || canvas.getContext("webgl", options);
+    if (!gl) throw new Error("WebGL is not supported");
     this.gl = gl;
 
     const { program, uniforms } = createProgram(gl, VERTEX, FRAGMENT);
@@ -146,8 +146,12 @@ export class Renderer {
 
     this.quad = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, this.quad);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
-    this.quadPosition = gl.getAttribLocation(program, 'position');
+    gl.bufferData(
+      gl.ARRAY_BUFFER,
+      new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
+      gl.STATIC_DRAW,
+    );
+    this.quadPosition = gl.getAttribLocation(program, "position");
 
     gl.clearColor(11 / 255, 11 / 255, 11 / 255, 1);
     gl.enable(gl.BLEND);
@@ -203,7 +207,7 @@ export class Renderer {
   setParams(p) {
     const gl = this.gl;
     const u = this.uniforms;
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1;
     gl.useProgram(this.program);
     gl.uniform1f(u.uStrength, p.distortionStrength * motion);
     gl.uniform1f(u.uRgbShift, p.rgbShift * motion);

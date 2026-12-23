@@ -10,17 +10,13 @@ export function PuzzlesPage() {
     <div data-taxi-view="" data-page="Back page Puzzles" data-path="/puzzles/" data-order="9">
       {/* Where this page is cut from the one before it on the roll. The first page on the roll has none (global.css). */}
       <div className="cutline agate" aria-hidden="true">
-        <span>
-          Cut
-        </span>
+        <span>Cut</span>
         <span className="cutline__rule" />
         <svg className="reg">
           <use href="#reg" />
         </svg>
         <span className="cutline__rule" />
-        <span>
-          Back page Puzzles
-        </span>
+        <span>Back page Puzzles</span>
       </div>
       {/* Every page carries its own colour bar at its head, as each page on a web does. */}
       <div className="press-margin">
@@ -29,57 +25,43 @@ export function PuzzlesPage() {
             <li>
               <a href={withBase("/")} data-story="fold">
                 <span className="patch patch--k" />
-                <span className="label">
-                  Fold
-                </span>
+                <span className="label">Fold</span>
               </a>
             </li>
             <li>
               <a href={withBase("/web/")} data-story="web">
                 <span className="patch patch--c" />
-                <span className="label">
-                  Web
-                </span>
+                <span className="label">Web</span>
               </a>
             </li>
             <li>
               <a href={withBase("/markup/")} data-story="markup">
                 <span className="patch patch--m" />
-                <span className="label">
-                  Markup
-                </span>
+                <span className="label">Markup</span>
               </a>
             </li>
             <li>
               <a href={withBase("/leading/")} data-story="leading">
                 <span className="patch patch--y" />
-                <span className="label">
-                  Leading
-                </span>
+                <span className="label">Leading</span>
               </a>
             </li>
             <li>
               <a href={withBase("/cut-and-paste/")} data-story="cut-and-paste">
                 <span className="patch patch--cm" />
-                <span className="label">
-                  Cut and paste
-                </span>
+                <span className="label">Cut and paste</span>
               </a>
             </li>
             <li>
               <a href={withBase("/puzzles/")} aria-current="page" data-story="puzzles">
                 <span className="patch patch--cy" />
-                <span className="label">
-                  Puzzles
-                </span>
+                <span className="label">Puzzles</span>
               </a>
             </li>
             <li>
               <a href={withBase("/colophon/")} data-story="colophon">
                 <span className="patch patch--my" />
-                <span className="label">
-                  Colophon
-                </span>
+                <span className="label">Colophon</span>
               </a>
             </li>
           </ul>
@@ -99,9 +81,7 @@ export function PuzzlesPage() {
           <a className="folio__name" href={withBase("/")}>
             The Fold
           </a>
-          <span>
-            Back page · Puzzles
-          </span>
+          <span>Back page · Puzzles</span>
           <a href={withBase("/")}>
             <span className="manicule" aria-hidden="true">
               ☜
@@ -113,7 +93,10 @@ export function PuzzlesPage() {
           <header className="page__head span-6">
             <div className="opener opener--web opener--puzzles slab" data-arrive="slab">
               <div className="opener__word fit">
-                <h1 className="bill" style={{ "--w": "2.534", "--a": "0.766", "--d": "0.016", "--l": "-0.01", "--r": "2.531" }}>
+                <h1
+                  className="bill"
+                  style={{ "--w": "2.534", "--a": "0.766", "--d": "0.016", "--l": "-0.01", "--r": "2.531" }}
+                >
                   Puzzles
                 </h1>
               </div>
@@ -124,8 +107,7 @@ export function PuzzlesPage() {
                 </p>
                 <p className="dek">
                   {"For "}
-                  <PuzzleDayWords />
-                  . All are new at midnight. Play them here, or set them in metal
+                  <PuzzleDayWords />. All are new at midnight. Play them here, or set them in metal
                 </p>
               </div>
             </div>

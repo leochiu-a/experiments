@@ -17,7 +17,12 @@ export function puzzleDay(date = new Date()): PuzzleDay {
   return {
     key: `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`,
     number: Math.floor(Date.UTC(year, month, day) / 864e5),
-    words: date.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" }),
+    words: date.toLocaleDateString("en-GB", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    }),
   };
 }
 

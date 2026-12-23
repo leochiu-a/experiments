@@ -58,7 +58,13 @@ export function seeded(seed: number): () => number {
   };
 }
 
-export function castShadow(ctx: CanvasRenderingContext2D, alpha: number, blur: number, dx: number, dy: number) {
+export function castShadow(
+  ctx: CanvasRenderingContext2D,
+  alpha: number,
+  blur: number,
+  dx: number,
+  dy: number,
+) {
   ctx.shadowColor = `rgba(0,0,0,${alpha})`;
   ctx.shadowBlur = blur;
   ctx.shadowOffsetX = dx;

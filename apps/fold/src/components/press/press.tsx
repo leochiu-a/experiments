@@ -13,7 +13,11 @@ const pageViews = () => [...document.querySelectorAll<HTMLElement>("#stories > [
 /** The page the reader opened: the one the roll was asked for. */
 const openedView = () => {
   const at = document.querySelector<HTMLElement>("#stories")?.dataset.at;
-  return (at && document.querySelector<HTMLElement>(`#stories > [data-taxi-view][data-path="${at}"]`)) || pageViews()[0] || null;
+  return (
+    (at && document.querySelector<HTMLElement>(`#stories > [data-taxi-view][data-path="${at}"]`)) ||
+    pageViews()[0] ||
+    null
+  );
 };
 
 /**

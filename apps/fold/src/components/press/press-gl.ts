@@ -159,7 +159,11 @@ void main() {
 }`;
 
 const subtract = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
-const cross = (a: Vec3, b: Vec3): Vec3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const cross = (a: Vec3, b: Vec3): Vec3 => [
+  a[1] * b[2] - a[2] * b[1],
+  a[2] * b[0] - a[0] * b[2],
+  a[0] * b[1] - a[1] * b[0],
+];
 const normalise = (a: Vec3): Vec3 => {
   const length = Math.hypot(a[0], a[1], a[2]) || 1;
   return [a[0] / length, a[1] / length, a[2] / length];
@@ -167,7 +171,15 @@ const normalise = (a: Vec3): Vec3 => {
 const dot = (a: Vec3, b: Vec3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 
 /** A view-projection matrix: a camera at `eye` looking at `target`, turned by `roll`. */
-export function viewMatrix(eye: Vec3, target: Vec3, roll: number, fov: number, aspect: number, near: number, far: number) {
+export function viewMatrix(
+  eye: Vec3,
+  target: Vec3,
+  roll: number,
+  fov: number,
+  aspect: number,
+  near: number,
+  far: number,
+) {
   const back = normalise(subtract(eye, target));
   const side = normalise(cross([0, 1, 0], back));
   const up0 = cross(back, side);
@@ -181,10 +193,18 @@ export function viewMatrix(eye: Vec3, target: Vec3, roll: number, fov: number, a
   const depthScale = (far + near) / (near - far);
   const depthShift = (2 * far * near) / (near - far);
   const view = [
-    right[0], up[0], back[0],
-    right[1], up[1], back[1],
-    right[2], up[2], back[2],
-    -dot(right, eye), -dot(up, eye), -dot(back, eye),
+    right[0],
+    up[0],
+    back[0],
+    right[1],
+    up[1],
+    back[1],
+    right[2],
+    up[2],
+    back[2],
+    -dot(right, eye),
+    -dot(up, eye),
+    -dot(back, eye),
   ];
   const out = new Float32Array(16);
   for (let column = 0; column < 4; column += 1) {
@@ -220,8 +240,19 @@ export type Shot = {
   lamp?: number;
 };
 
-export const cameraMatrix = (press: { width: number; height: number; facing: number }, shot: Pick<Shot, "eye" | "target" | "roll" | "fov">) =>
-  viewMatrix(shot.eye, shot.target, shot.roll, shot.fov, press.width / press.height, press.facing * 0.02, press.facing * 14);
+export const cameraMatrix = (
+  press: { width: number; height: number; facing: number },
+  shot: Pick<Shot, "eye" | "target" | "roll" | "fov">,
+) =>
+  viewMatrix(
+    shot.eye,
+    shot.target,
+    shot.roll,
+    shot.fov,
+    press.width / press.height,
+    press.facing * 0.02,
+    press.facing * 14,
+  );
 
 type Part = { kind: number; first: number; count: number };
 export type Machine = {
@@ -244,8 +275,16 @@ function buildMachine(width: number, height: number, copy: number, webLength: nu
   const deck = high + radius;
   const data: number[] = [];
   const parts: Part[] = [];
-  const vertex = (x: number, y: number, z: number, nx: number, ny: number, nz: number, u: number, v: number) =>
-    data.push(x, y, z, nx, ny, nz, u, v);
+  const vertex = (
+    x: number,
+    y: number,
+    z: number,
+    nx: number,
+    ny: number,
+    nz: number,
+    u: number,
+    v: number,
+  ) => data.push(x, y, z, nx, ny, nz, u, v);
   let first = 0;
   const part = (kind: number) => {
     parts.push({ kind, first, count: data.length / 8 - first });
@@ -337,7 +376,13 @@ function buildMachine(width: number, height: number, copy: number, webLength: nu
         along: below + ((i / 16) * quarter) / webLength,
       });
     }
-    web.push({ y: low - radius, z: -height * 1.2, ny: -1, nz: 0, along: below + (quarter + height * 1.2 - radius) / webLength });
+    web.push({
+      y: low - radius,
+      z: -height * 1.2,
+      ny: -1,
+      nz: 0,
+      along: below + (quarter + height * 1.2 - radius) / webLength,
+    });
   }
   for (const point of web) {
     vertex(-width / 2, point.y, point.z, 0, point.ny, point.nz, 0, point.along);
@@ -489,7 +534,11 @@ export type Press = {
  */
 export function createPress(tall = false, height?: number, copies = 0): Press | null {
   const canvas = document.createElement("canvas");
-  const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, powerPreference: "high-performance" });
+  const gl = canvas.getContext("webgl2", {
+    antialias: false,
+    alpha: false,
+    powerPreference: "high-performance",
+  });
   if (!gl) return null;
   const width = window.innerWidth;
   const screen = height ?? window.innerHeight;
@@ -557,7 +606,16 @@ export function createPress(tall = false, height?: number, copies = 0): Press | 
   attribute("aWeb", 2, 24);
   const buildLoose = (cut: number, fold: number) => {
     let index = 0;
-    const vertex = (x: number, y: number, z: number, nx: number, ny: number, nz: number, u: number, along: number) => {
+    const vertex = (
+      x: number,
+      y: number,
+      z: number,
+      nx: number,
+      ny: number,
+      nz: number,
+      u: number,
+      along: number,
+    ) => {
       loose.set([x, y, z, nx, ny, nz, u, along / webLength], index);
       index += 8;
     };
@@ -570,7 +628,12 @@ export function createPress(tall = false, height?: number, copies = 0): Press | 
     };
     strip(half, 0, 0, half);
     strip(half + machine.over, half + machine.over * cut, -machine.over, -machine.over * cut);
-    strip(-half - 40 - machine.over * cut, -half - machine.over, copy + 40 + machine.over * cut, copy + machine.over);
+    strip(
+      -half - 40 - machine.over * cut,
+      -half - machine.over,
+      copy + 40 + machine.over * cut,
+      copy + machine.over,
+    );
     let y = 0;
     let z = 0;
     const step = half / LOOSE_STEPS;
@@ -614,7 +677,9 @@ export function createPress(tall = false, height?: number, copies = 0): Press | 
   gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, depthBuffer);
   if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) return null;
 
-  const paper = colourToRgb(getComputedStyle(document.documentElement).getPropertyValue("--paper").trim() || "#eeeae3");
+  const paper = colourToRgb(
+    getComputedStyle(document.documentElement).getPropertyValue("--paper").trim() || "#eeeae3",
+  );
   const room: Vec3 = [0.05, 0.047, 0.045];
   const fov = (30 * Math.PI) / 180;
   const facing = screen / 2 / Math.tan(fov / 2);
@@ -709,7 +774,12 @@ export function createPress(tall = false, height?: number, copies = 0): Press | 
       gl.uniform3fv(scene.at("uEye"), shot.eye);
       gl.uniform3fv(scene.at("uPaper"), paper);
       gl.uniform3fv(scene.at("uRoom"), room);
-      gl.uniform3f(scene.at("uLamp"), 0, -machine.dims.unit * 0.5 + (shot.lamp ?? 0), machine.dims.unit * 2.2);
+      gl.uniform3f(
+        scene.at("uLamp"),
+        0,
+        -machine.dims.unit * 0.5 + (shot.lamp ?? 0),
+        machine.dims.unit * 2.2,
+      );
       gl.uniform1f(scene.at("uDepth"), machine.depth);
       gl.uniform1f(scene.at("uReach"), reach);
       gl.uniform1f(scene.at("uFlat"), shot.light ?? shot.flat);

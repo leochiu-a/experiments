@@ -53,7 +53,14 @@ export const web: Painter = (ctx, width, height, plate) => {
   ctx.fill();
 
   castShadow(ctx, 0.5, height * 0.08, height * 0.02, height * 0.06);
-  const reel = ctx.createRadialGradient(reelX - reelR * 0.25, reelY - reelR * 0.3, reelR * 0.1, reelX, reelY, reelR);
+  const reel = ctx.createRadialGradient(
+    reelX - reelR * 0.25,
+    reelY - reelR * 0.3,
+    reelR * 0.1,
+    reelX,
+    reelY,
+    reelR,
+  );
   reel.addColorStop(0, tone(0));
   reel.addColorStop(1, tone(0.16));
   ctx.fillStyle = reel;
@@ -235,7 +242,8 @@ export const cut: Painter = (ctx, width, height, plate, pose) => {
   // The dashes still to cut, ahead of the blades; behind them, the cut.
   ctx.fillStyle = tone(0.7);
   for (let x = width * 0.05; x < width * 0.95; x += width * 0.03)
-    if (x > pivotX + size * 0.5) ctx.fillRect(x, height * 0.5 - height * 0.008, width * 0.016, height * 0.016);
+    if (x > pivotX + size * 0.5)
+      ctx.fillRect(x, height * 0.5 - height * 0.008, width * 0.016, height * 0.016);
   ctx.fillStyle = tone(0.55);
   ctx.fillRect(0, height * 0.5 - height * 0.012, Math.max(0, pivotX - size * 0.1), height * 0.024);
 

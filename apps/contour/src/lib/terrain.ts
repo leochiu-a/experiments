@@ -57,7 +57,7 @@ function raw({ x, y }: Point) {
     height += peak.lift * Math.exp(-(dx * dx + dy * dy) / (2 * peak.spread * peak.spread));
   }
   // The main ridge runs from Kessel Horn to Ostgrat through the summit.
-  const ridgeline = Math.abs((y - 4.0) - (x - 8.2) * 0.42);
+  const ridgeline = Math.abs(y - 4.0 - (x - 8.2) * 0.42);
   height += 0.22 * Math.exp(-(ridgeline * ridgeline) / 3.2);
   // The Lowe valley opens to the south-west.
   const vx = x - 3.5;
@@ -116,7 +116,8 @@ function spline(waypoints: Point[], perSegment = 24): Point[] {
     for (let step = 0; step < perSegment; step += 1) {
       const t = step / perSegment;
       const along = (a: number, b: number, c: number, d: number) =>
-        0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t);
+        0.5 *
+        (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t);
       out.push({ x: along(p0.x, p1.x, p2.x, p3.x), y: along(p0.y, p1.y, p2.y, p3.y) });
     }
   }
@@ -137,7 +138,10 @@ function makeTrail(name: string, slug: string, waypoints: Point[], samples = 240
     const want = (length * i) / samples;
     while (j < dense.length - 1 && cumulative[j] < want) j += 1;
     const t = (want - cumulative[j - 1]) / (cumulative[j] - cumulative[j - 1] || 1);
-    points.push({ x: dense[j - 1].x + (dense[j].x - dense[j - 1].x) * t, y: dense[j - 1].y + (dense[j].y - dense[j - 1].y) * t });
+    points.push({
+      x: dense[j - 1].x + (dense[j].x - dense[j - 1].x) * t,
+      y: dense[j - 1].y + (dense[j].y - dense[j - 1].y) * t,
+    });
     distance.push(want);
   }
   const heights = points.map(elevation);
@@ -207,7 +211,13 @@ export function pointAlong(trail: Trail, fraction: number) {
 export type View = { x0: number; y0: number; scale: number };
 
 /** A view that shows `box` (km) inside a w × h canvas, centred, with `pad` (share of the canvas) around it. */
-export function fitView(w: number, h: number, box: { x: number; y: number; width: number; height: number }, pad = 0, cover = false): View {
+export function fitView(
+  w: number,
+  h: number,
+  box: { x: number; y: number; width: number; height: number },
+  pad = 0,
+  cover = false,
+): View {
   const sx = box.width / (w * (1 - pad * 2));
   const sy = box.height / (h * (1 - pad * 2));
   const scale = cover ? Math.min(sx, sy) : Math.max(sx, sy);
@@ -229,7 +239,10 @@ export function sampleGrid(w: number, h: number, view: View, cell: number) {
   const values = new Float32Array((cols + 1) * (rows + 1));
   for (let row = 0; row <= rows; row += 1)
     for (let col = 0; col <= cols; col += 1)
-      values[row * (cols + 1) + col] = elevation({ x: view.x0 + col * cell * view.scale, y: view.y0 + row * cell * view.scale });
+      values[row * (cols + 1) + col] = elevation({
+        x: view.x0 + col * cell * view.scale,
+        y: view.y0 + row * cell * view.scale,
+      });
   return { cols, rows, cell, values };
 }
 
@@ -259,11 +272,36 @@ export function contour({ cols, rows, cell, values }: Grid, level: number): Floa
       const left = [x, y + cross(tl, bl) * cell];
       const centreHigh = (tl + tr + br + bl) / 4 > level;
       const pairs: number[][][] = {
-        1: [[left, bottom]], 2: [[bottom, right]], 3: [[left, right]], 4: [[top, right]],
-        5: centreHigh ? [[top, left], [bottom, right]] : [[top, right], [left, bottom]],
-        6: [[top, bottom]], 7: [[top, left]], 8: [[top, left]], 9: [[top, bottom]],
-        10: centreHigh ? [[top, right], [left, bottom]] : [[top, left], [bottom, right]],
-        11: [[top, right]], 12: [[left, right]], 13: [[bottom, right]], 14: [[left, bottom]],
+        1: [[left, bottom]],
+        2: [[bottom, right]],
+        3: [[left, right]],
+        4: [[top, right]],
+        5: centreHigh
+          ? [
+              [top, left],
+              [bottom, right],
+            ]
+          : [
+              [top, right],
+              [left, bottom],
+            ],
+        6: [[top, bottom]],
+        7: [[top, left]],
+        8: [[top, left]],
+        9: [[top, bottom]],
+        10: centreHigh
+          ? [
+              [top, right],
+              [left, bottom],
+            ]
+          : [
+              [top, left],
+              [bottom, right],
+            ],
+        11: [[top, right]],
+        12: [[left, right]],
+        13: [[bottom, right]],
+        14: [[left, bottom]],
       }[code as 1]!;
       for (const [a, b] of pairs) out.push(a[0], a[1], b[0], b[1]);
     }
@@ -290,5 +328,8 @@ export function levelsIn(grid: Grid) {
 // ---------------------------------------------------------------------------------------------
 
 const THIN = " "; // narrow no-break space: "2 486 m"
-export const metres = (value: number) => `${Math.round(value).toString().replace(/\B(?=(\d{3})+(?!\d))/g, THIN)}${THIN}m`;
+export const metres = (value: number) =>
+  `${Math.round(value)
+    .toString()
+    .replace(/\B(?=(\d{3})+(?!\d))/g, THIN)}${THIN}m`;
 export const km = (value: number) => `${value.toFixed(1)}${THIN}km`;

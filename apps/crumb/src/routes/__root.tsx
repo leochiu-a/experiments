@@ -34,7 +34,10 @@ function RootDocument() {
         <SiteBar
           name="Maison Crumb"
           source="apps/crumb"
-          original={{ name: "Viktor Oddy's Maison Crumb", url: "https://x.com/viktoroddy/status/2130488528811548980" }}
+          original={{
+            name: "Viktor Oddy's Maison Crumb",
+            url: "https://x.com/viktoroddy/status/2130488528811548980",
+          }}
         />
         <Scripts />
       </body>

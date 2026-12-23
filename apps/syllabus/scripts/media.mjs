@@ -112,15 +112,29 @@ for (const [name, { path, stops, views }] of Object.entries(SHOTS)) {
 // 2. Pictures: the largest box of the card's aspect inside the shot, centred on `at`.
 for (const [n, { size, shot, at }] of CARDS.entries()) {
   const src = join(shots, `${shot}.png`);
-  const [sw, sh] = execFileSync("magick", ["identify", "-format", "%w %h", src]).toString().split(" ").map(Number);
+  const [sw, sh] = execFileSync("magick", ["identify", "-format", "%w %h", src])
+    .toString()
+    .split(" ")
+    .map(Number);
   const [w, h] = size;
   const cw = Math.min(sw, Math.round((sh * w) / h));
   const ch = Math.min(sh, Math.round((sw * h) / w));
   const x = Math.round(Math.min(sw - cw, Math.max(0, at[0] * sw - cw / 2)));
   const y = Math.round(Math.min(sh - ch, Math.max(0, at[1] * sh - ch / 2)));
   execFileSync("magick", [
-    src, "-crop", `${cw}x${ch}+${x}+${y}`, "+repage", "-resize", `${w}x${h}!`,
-    "-colorspace", "Gray", "-level", "4%,96%", "-quality", "78", join(out, `pictures/${pad(n)}.webp`),
+    src,
+    "-crop",
+    `${cw}x${ch}+${x}+${y}`,
+    "+repage",
+    "-resize",
+    `${w}x${h}!`,
+    "-colorspace",
+    "Gray",
+    "-level",
+    "4%,96%",
+    "-quality",
+    "78",
+    join(out, `pictures/${pad(n)}.webp`),
   ]);
 }
 console.log(`cut ${CARDS.length} pictures`);
@@ -156,7 +170,10 @@ for (const { name, seconds } of FILM) {
 }
 const list = parts.map(({ file }) => `-i ${file}`).join(" ");
 const trims = parts
-  .map(({ from, seconds }, i) => `[${i}:v]trim=start=${from.toFixed(2)}:duration=${seconds},setpts=PTS-STARTPTS,fps=30,scale=1600:900[v${i}]`)
+  .map(
+    ({ from, seconds }, i) =>
+      `[${i}:v]trim=start=${from.toFixed(2)}:duration=${seconds},setpts=PTS-STARTPTS,fps=30,scale=1600:900[v${i}]`,
+  )
   .join(";");
 execFileSync(
   "sh",

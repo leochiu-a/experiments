@@ -15,7 +15,15 @@ function Home() {
           <li key={experiment.path}>
             {/* Another Worker: a plain link, so the browser loads that app afresh. */}
             <a className="card" href={experiment.path}>
-              <img className="card-poster" src={experiment.poster} alt="" width={1440} height={900} loading="lazy" decoding="async" />
+              <img
+                className="card-poster"
+                src={experiment.poster}
+                alt=""
+                width={1440}
+                height={900}
+                loading="lazy"
+                decoding="async"
+              />
               <span className="card-title">{experiment.title}</span>
               <span className="card-summary">{experiment.summary}</span>
               <span className="card-tools">{experiment.tools}</span>

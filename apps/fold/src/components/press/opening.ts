@@ -64,13 +64,25 @@ export function runOpening(view: HTMLElement): () => void {
       fov: degrees(42),
       roll: 0.045,
     },
-    { at: 0.8, eye: [width * 0.22, height * 0.3, facing * BACK_OFF * 1.12], target: [0, height * 0.04, 0], fov: degrees(32), roll: 0 },
+    {
+      at: 0.8,
+      eye: [width * 0.22, height * 0.3, facing * BACK_OFF * 1.12],
+      target: [0, height * 0.04, 0],
+      fov: degrees(32),
+      roll: 0,
+    },
     { at: 1, eye: [0, 0, facing * BACK_OFF], target: [0, 0, 0], fov: press.fov, roll: 0 },
   ];
   if (runOnly) {
     // The run ends facing the top half of the copy: the screen the reader will see.
     const half = height / 2;
-    keys[2] = { at: 0.8, eye: [width * 0.22, half + height * 0.3, facing * 1.12], target: [0, half + height * 0.04, 0], fov: degrees(32), roll: 0 };
+    keys[2] = {
+      at: 0.8,
+      eye: [width * 0.22, half + height * 0.3, facing * 1.12],
+      target: [0, half + height * 0.04, 0],
+      fov: degrees(32),
+      roll: 0,
+    };
     keys[3] = { at: 1, eye: [0, half, facing], target: [0, half, 0], fov: press.fov, roll: 0 };
   }
   let live = true;
@@ -154,7 +166,8 @@ export function runOpening(view: HTMLElement): () => void {
       });
       if (where) {
         const copies = Math.round(speed * 36) * 100;
-        const text = copies > 0 ? `Press running, ${copies.toLocaleString("en-GB")} copies an hour` : "Press slowing";
+        const text =
+          copies > 0 ? `Press running, ${copies.toLocaleString("en-GB")} copies an hour` : "Press slowing";
         if (where.textContent !== text) where.textContent = text;
       }
       return;
@@ -230,7 +243,11 @@ export function runOpening(view: HTMLElement): () => void {
   };
   const fadeAndDestroy = () => {
     press.canvas
-      .animate([{ opacity: 1 }, { opacity: 0 }], { duration: cssTime("--t-snap") || 120, easing: "linear", fill: "forwards" })
+      .animate([{ opacity: 1 }, { opacity: 0 }], {
+        duration: cssTime("--t-snap") || 120,
+        easing: "linear",
+        fill: "forwards",
+      })
       .finished.finally(() => press.destroy());
   };
 

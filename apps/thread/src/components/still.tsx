@@ -42,7 +42,12 @@ export function Still() {
                     <li key={work.id}>
                       <a href={work.href}>
                         <img
-                          src={(work.cover.type === "image" ? work.cover : work.media.find((m) => m.type === "image"))?.src}
+                          src={
+                            (work.cover.type === "image"
+                              ? work.cover
+                              : work.media.find((m) => m.type === "image")
+                            )?.src
+                          }
                           alt=""
                           loading="lazy"
                           decoding="async"

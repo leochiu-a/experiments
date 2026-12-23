@@ -1,5 +1,12 @@
 import { SiteBar } from "@experiments/site-bar";
-import { createRootRoute, HeadContent, Outlet, ScriptOnce, Scripts, useLocation } from "@tanstack/react-router";
+import {
+  createRootRoute,
+  HeadContent,
+  Outlet,
+  ScriptOnce,
+  Scripts,
+  useLocation,
+} from "@tanstack/react-router";
 import "@fontsource-variable/geist/wght.css";
 import geist from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
 import { NotFound } from "@/components/not-found";
@@ -8,7 +15,8 @@ import { prePaintScript } from "@/lib/pre-paint";
 import "@/styles/style.css";
 import "@/styles/still.css";
 
-const DESCRIPTION = "One Thread: a single scroll through six worlds on one red thread, set in the motion of ysuriadesign.co.";
+const DESCRIPTION =
+  "One Thread: a single scroll through six worlds on one red thread, set in the motion of ysuriadesign.co.";
 
 export const Route = createRootRoute({
   head: () => ({

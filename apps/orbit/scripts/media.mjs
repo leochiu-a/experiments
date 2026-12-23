@@ -59,8 +59,28 @@ for (const [name, id] of Object.entries(WORKS)) {
 }
 
 // Crumb's slide: the oven, looped, without sound.
-ffmpeg("-ss", "2", "-t", "8", "-i", join(clips, "clip-04.mp4"), "-an", "-vf", "scale=1280:720", "-c:v", "libx264",
-  "-crf", "24", "-preset", "slow", "-pix_fmt", "yuv420p", "-movflags", "+faststart", dir(join(out, "crumb.mp4")));
+ffmpeg(
+  "-ss",
+  "2",
+  "-t",
+  "8",
+  "-i",
+  join(clips, "clip-04.mp4"),
+  "-an",
+  "-vf",
+  "scale=1280:720",
+  "-c:v",
+  "libx264",
+  "-crf",
+  "24",
+  "-preset",
+  "slow",
+  "-pix_fmt",
+  "yuv420p",
+  "-movflags",
+  "+faststart",
+  dir(join(out, "crumb.mp4")),
+);
 
 // Twenty tiles for the preloader's wall, taken evenly from every picture.
 for (let i = 0; i < 20; i++) {
@@ -69,11 +89,25 @@ for (let i = 0; i < 20; i++) {
 }
 
 // Profile: the photo is the croissant in the oven; the hover stacks are each experiment's pages.
-ffmpeg("-ss", "9", "-i", join(clips, "clip-04.mp4"), "-frames:v", "1", "-vf", crop(696 * 2 * 0.5, 848 * 2 * 0.5), "-q:v", "2",
-  dir(join(out, "profile/portrait.jpg")));
+ffmpeg(
+  "-ss",
+  "9",
+  "-i",
+  join(clips, "clip-04.mp4"),
+  "-frames:v",
+  "1",
+  "-vf",
+  crop(696 * 2 * 0.5, 848 * 2 * 0.5),
+  "-q:v",
+  "2",
+  dir(join(out, "profile/portrait.jpg")),
+);
 const STACKS = { contour: 6, fold: 6, crumb: 5 };
 for (const [name, count] of Object.entries(STACKS)) {
-  shotsOf(name).slice(0, count).forEach((src, i) => webp(src, join(out, `profile/hover/${name}/${pad(i + 1)}.webp`), 640));
+  shotsOf(name)
+    .slice(0, count)
+    .forEach((src, i) => webp(src, join(out, `profile/hover/${name}/${pad(i + 1)}.webp`), 640));
 }
 
-if (!existsSync(join(out, "works/orbit"))) console.warn("orbit has no pictures yet: shoot the built page, then run again");
+if (!existsSync(join(out, "works/orbit")))
+  console.warn("orbit has no pictures yet: shoot the built page, then run again");

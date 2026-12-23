@@ -1,7 +1,7 @@
-import { bezier } from './ease.js';
-import { createProgram } from './gl.js';
-import { meta } from './data.js';
-import { isMobile } from './mobile.js';
+import { bezier } from "./ease.js";
+import { createProgram } from "./gl.js";
+import { meta } from "./data.js";
+import { isMobile } from "./mobile.js";
 
 const { gsap } = window;
 
@@ -45,7 +45,7 @@ const TOUCH = {
   drag: 0.012 * 0.4,
   swipe: 30,
   tap: 5,
-  snap: { duration: 0.35, ease: 'power2.out' },
+  snap: { duration: 0.35, ease: "power2.out" },
 };
 
 const CARD_VERTEX = `
@@ -131,7 +131,24 @@ function planeGeometry(segments) {
 function perspective(fovY, aspect, near, far) {
   const f = 1 / Math.tan(fovY / 2);
   const nf = 1 / (near - far);
-  return new Float32Array([f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) * nf, -1, 0, 0, 2 * far * near * nf, 0]);
+  return new Float32Array([
+    f / aspect,
+    0,
+    0,
+    0,
+    0,
+    f,
+    0,
+    0,
+    0,
+    0,
+    (far + near) * nf,
+    -1,
+    0,
+    0,
+    2 * far * near * nf,
+    0,
+  ]);
 }
 
 const lerp = (a, b, t) => (1 - t) * a + t * b;
@@ -164,7 +181,6 @@ export class Gallery {
     this.divider = { p: 1 };
     this.visible = false;
 
-
     this.touch = null;
 
     this.initGL();
@@ -176,8 +192,8 @@ export class Gallery {
   initGL() {
     const gl = this.gl;
     this.card = createProgram(gl, CARD_VERTEX, CARD_FRAGMENT);
-    this.card.position = gl.getAttribLocation(this.card.program, 'position');
-    this.card.uv = gl.getAttribLocation(this.card.program, 'uv');
+    this.card.position = gl.getAttribLocation(this.card.program, "position");
+    this.card.uv = gl.getAttribLocation(this.card.program, "uv");
 
     const geometry = planeGeometry(this.params.segments);
     this.vertexBuffer = gl.createBuffer();
@@ -196,13 +212,13 @@ export class Gallery {
   buildLabels(root) {
     this.hovered = -1;
     this.labels = this.slides.map((slide) => {
-      const el = document.createElement('div');
-      el.className = 'blend h3 gallery-label';
-      const parts = [slide.title.join(' '), isMobile() ? slide.category : meta(slide)].map((text) => {
-        const mask = document.createElement('span');
-        mask.className = 'line';
-        const inner = document.createElement('span');
-        inner.className = 'line-inner';
+      const el = document.createElement("div");
+      el.className = "blend h3 gallery-label";
+      const parts = [slide.title.join(" "), isMobile() ? slide.category : meta(slide)].map((text) => {
+        const mask = document.createElement("span");
+        mask.className = "line";
+        const inner = document.createElement("span");
+        inner.className = "line-inner";
         inner.textContent = text;
         mask.appendChild(inner);
         el.appendChild(mask);
@@ -218,13 +234,19 @@ export class Gallery {
     const label = this.labels[index];
     label.wrap = wrap;
     label.shown = true;
-    gsap.to(label.parts, { yPercent: 0, duration: 1, ease: 'expo.out', stagger: 1 / 15, overwrite: true });
+    gsap.to(label.parts, { yPercent: 0, duration: 1, ease: "expo.out", stagger: 1 / 15, overwrite: true });
   }
 
   hideLabel(index) {
     const label = this.labels[index];
     label.shown = false;
-    gsap.to(label.parts, { yPercent: 100, duration: 1, ease: 'power4.out', stagger: 1 / 15, overwrite: true });
+    gsap.to(label.parts, {
+      yPercent: 100,
+      duration: 1,
+      ease: "power4.out",
+      stagger: 1 / 15,
+      overwrite: true,
+    });
   }
 
   setHovered(index, wrap) {
@@ -266,27 +288,42 @@ export class Gallery {
   }
 
   bindEvents() {
-    window.addEventListener('wheel', (e) => this.onWheel(e), { passive: true });
-    window.addEventListener('mousedown', (e) => e.button === 0 && !this.unit && this.onDown(e.clientX, e.target));
-    window.addEventListener('mousemove', (e) => !this.unit && this.onMove(e.clientX, e.clientY));
-    window.addEventListener('mouseup', () => !this.unit && this.onUp());
+    window.addEventListener("wheel", (e) => this.onWheel(e), { passive: true });
     window.addEventListener(
-      'touchstart',
-      (e) => (this.unit ? this.onTouchStart(e.touches[0], e.target) : this.onDown(e.touches[0].clientX, e.target)),
+      "mousedown",
+      (e) => e.button === 0 && !this.unit && this.onDown(e.clientX, e.target),
+    );
+    window.addEventListener("mousemove", (e) => !this.unit && this.onMove(e.clientX, e.clientY));
+    window.addEventListener("mouseup", () => !this.unit && this.onUp());
+    window.addEventListener(
+      "touchstart",
+      (e) =>
+        this.unit ? this.onTouchStart(e.touches[0], e.target) : this.onDown(e.touches[0].clientX, e.target),
       { passive: true },
     );
-    window.addEventListener('touchmove', (e) => (this.unit ? this.onTouchMove(e.touches[0]) : this.onMove(e.touches[0].clientX, null)), {
-      passive: true,
-    });
-    window.addEventListener('touchend', (e) => (this.unit ? this.onTouchEnd(e.changedTouches[0]) : this.onUp()));
+    window.addEventListener(
+      "touchmove",
+      (e) => (this.unit ? this.onTouchMove(e.touches[0]) : this.onMove(e.touches[0].clientX, null)),
+      {
+        passive: true,
+      },
+    );
+    window.addEventListener("touchend", (e) =>
+      this.unit ? this.onTouchEnd(e.changedTouches[0]) : this.onUp(),
+    );
     this.pointer = null;
   }
 
   onTouchStart(p, target) {
-    if (!this.enabled || (target && target.closest && target.closest('[data-ui]'))) return;
+    if (!this.enabled || (target && target.closest && target.closest("[data-ui]"))) return;
     if (this.snapTween) this.snapTween.kill();
     this.snapTarget = null;
-    this.touch = { x: p.clientX, y: p.clientY, index: Math.round(this.currentX / this.slot), from: this.currentX };
+    this.touch = {
+      x: p.clientX,
+      y: p.clientY,
+      index: Math.round(this.currentX / this.slot),
+      from: this.currentX,
+    };
   }
 
   onTouchMove(p) {
@@ -346,7 +383,7 @@ export class Gallery {
   }
 
   onDown(x, target) {
-    if (!this.enabled || (target && target.closest && target.closest('[data-ui]'))) return;
+    if (!this.enabled || (target && target.closest && target.closest("[data-ui]"))) return;
     this.snapTarget = null;
     this.isDragging = true;
     this.onX = x;
@@ -364,7 +401,13 @@ export class Gallery {
     this.isDragging = false;
     const moved = this.currentX !== this.offX;
     this.offX = this.currentX;
-    if (!moved && this.hovered >= 0 && this.onOpen && this.onOpen(this.hovered + this.hoveredWrap * this.count)) return;
+    if (
+      !moved &&
+      this.hovered >= 0 &&
+      this.onOpen &&
+      this.onOpen(this.hovered + this.hoveredWrap * this.count)
+    )
+      return;
     this.startSnap();
   }
 
@@ -419,7 +462,7 @@ export class Gallery {
       {
         t: 1,
         duration: z.duration,
-        ease: 'none',
+        ease: "none",
         overwrite: true,
         onUpdate: () => {
           const t = this.zoom.t;
@@ -533,7 +576,7 @@ export class Gallery {
   updateLabels() {
     const below = window.innerHeight / 2 + this.cardH / 2;
     this.labels.forEach((label, i) => {
-      if (!label.shown && gsap.getProperty(label.parts[label.parts.length - 1], 'yPercent') >= 100) return;
+      if (!label.shown && gsap.getProperty(label.parts[label.parts.length - 1], "yPercent") >= 100) return;
       const top = below + (this.unit ? TOUCH.gap * this.unit : LABEL_GAP * this.px);
       const left = window.innerWidth / 2 + this.cardX(i, label.wrap) - this.cardW / 2;
       label.el.style.transform = `translate3d(${left}px, ${top}px, 0)`;
@@ -582,7 +625,11 @@ export class Gallery {
     const top = DIVIDER.top * this.px;
     const bottom = window.innerHeight - DIVIDER.bottom * this.px;
     const p = this.divider.p;
-    return { x: Math.round(window.innerWidth / 2 - 0.5), top: c - (c - top) * p, bottom: c + (bottom - c) * p };
+    return {
+      x: Math.round(window.innerWidth / 2 - 0.5),
+      top: c - (c - top) * p,
+      bottom: c + (bottom - c) * p,
+    };
   }
 
   drawDivider() {
@@ -591,7 +638,12 @@ export class Gallery {
     const k = gl.canvas.width / window.innerWidth;
     const { top, bottom } = this.dividerBox();
     gl.enable(gl.SCISSOR_TEST);
-    gl.scissor(Math.round((window.innerWidth / 2 - 0.5) * k), Math.round((window.innerHeight - bottom) * k), Math.max(1, Math.round(k)), Math.round((bottom - top) * k));
+    gl.scissor(
+      Math.round((window.innerWidth / 2 - 0.5) * k),
+      Math.round((window.innerHeight - bottom) * k),
+      Math.max(1, Math.round(k)),
+      Math.round((bottom - top) * k),
+    );
     gl.clearColor(...DIVIDER.color, 1);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.clearColor(...PAGE, 1);

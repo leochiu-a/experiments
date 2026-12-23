@@ -32,7 +32,10 @@ export type Word = {
 export const COPY =
   "An editor marks the copy before it it goes to the typesetter. A line through a word tells the typesetter to take it out. One line under a word asks for italic and a wavy line asks for bold. Where a word is the editor draws a caret and writes it in.";
 
-export const cleanCopy = (): Word[] => COPY.trim().split(/\s+/).map((text) => ({ text }));
+export const cleanCopy = (): Word[] =>
+  COPY.trim()
+    .split(/\s+/)
+    .map((text) => ({ text }));
 
 /** A word's mark as the typesetter sees it: not until the pencil has finished. */
 const setMark = (word: Word) => (word.mark && !word.fresh ? word.mark : undefined);

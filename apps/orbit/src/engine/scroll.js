@@ -10,10 +10,10 @@ export class SlideScroll {
     this.touchY = null;
     this.timer = null;
 
-    window.addEventListener('wheel', (e) => this.onWheel(e), { passive: false });
-    window.addEventListener('touchstart', (e) => this.onTouchStart(e), { passive: true });
-    window.addEventListener('touchmove', (e) => this.onTouchMove(e), { passive: true });
-    window.addEventListener('touchend', () => this.onTouchEnd());
+    window.addEventListener("wheel", (e) => this.onWheel(e), { passive: false });
+    window.addEventListener("touchstart", (e) => this.onTouchStart(e), { passive: true });
+    window.addEventListener("touchmove", (e) => this.onTouchMove(e), { passive: true });
+    window.addEventListener("touchend", () => this.onTouchEnd());
   }
 
   get step() {

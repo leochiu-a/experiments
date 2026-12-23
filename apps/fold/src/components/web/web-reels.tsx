@@ -14,7 +14,8 @@ export function WebReels() {
   useEffect(() => {
     const spacer = spacerRef.current;
     const view = spacer?.previousElementSibling;
-    if (!motion || !spacer || !(view instanceof HTMLElement) || !view.querySelector(".sheet[data-reels]")) return;
+    if (!motion || !spacer || !(view instanceof HTMLElement) || !view.querySelector(".sheet[data-reels]"))
+      return;
     const mode = reelMode();
     if (mode === "none") return;
     return runReels(view, spacer, mode);

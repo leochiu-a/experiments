@@ -48,10 +48,18 @@ function Profile() {
       <canvas className="p-gl" data-gl />
 
       <main className="page" data-page>
-        <p className="p-h3 p-center" style={at(250, 291, 0, 220)} data-group="names" data-step="0">[L]</p>
-        <p className="p-h3" style={at(267.5, 309, 0)} data-group="names" data-step="1">LEE-OH. TWO SYLLABLES.</p>
-        <p className="p-h3 p-center" style={at(970, 291, 20, 220)} data-group="names" data-step="0">[C]</p>
-        <p className="p-h3" style={at(1012, 309, 6.8)} data-group="names" data-step="1">CHEW. JUST THE ONE.</p>
+        <p className="p-h3 p-center" style={at(250, 291, 0, 220)} data-group="names" data-step="0">
+          [L]
+        </p>
+        <p className="p-h3" style={at(267.5, 309, 0)} data-group="names" data-step="1">
+          LEE-OH. TWO SYLLABLES.
+        </p>
+        <p className="p-h3 p-center" style={at(970, 291, 20, 220)} data-group="names" data-step="0">
+          [C]
+        </p>
+        <p className="p-h3" style={at(1012, 309, 6.8)} data-group="names" data-step="1">
+          CHEW. JUST THE ONE.
+        </p>
 
         <p className="p-big" style={at(16, 602, 0)} data-group="hero-1" data-step="0">
           HEY, I'M <Ph>LEO,</Ph> A FRONTEND ENGINEER
@@ -84,20 +92,32 @@ function Profile() {
           ALL OF IT KEEPS ME SHARP.
         </p>
 
-        <p className="p-h3 p-key" style={at(16, 1001, 44)} data-group="hero-2" data-step="4">C:</p>
-        <p className="p-h3 p-val" style={at(69, 1001, 44)} data-group="hero-2" data-step="4">25.0330° N, 121.5654° E</p>
-
-        <p className="p-h3 p-key" style={at(16, 1107, 20)} data-group="hero-2" data-step="5">W:</p>
-        <p className="p-h3 p-val" style={at(69, 1107, 20)} data-group="hero-2" data-step="5">
-          <a className="p-link" href={SITE}>experiments.leochiu.com</a>
+        <p className="p-h3 p-key" style={at(16, 1001, 44)} data-group="hero-2" data-step="4">
+          C:
         </p>
-        <p className="p-h3 p-key" style={at(16, 1125, 6.8)} data-group="hero-2" data-step="6">G:</p>
+        <p className="p-h3 p-val" style={at(69, 1001, 44)} data-group="hero-2" data-step="4">
+          25.0330° N, 121.5654° E
+        </p>
+
+        <p className="p-h3 p-key" style={at(16, 1107, 20)} data-group="hero-2" data-step="5">
+          W:
+        </p>
+        <p className="p-h3 p-val" style={at(69, 1107, 20)} data-group="hero-2" data-step="5">
+          <a className="p-link" href={SITE}>
+            experiments.leochiu.com
+          </a>
+        </p>
+        <p className="p-h3 p-key" style={at(16, 1125, 6.8)} data-group="hero-2" data-step="6">
+          G:
+        </p>
         <p className="p-h3 p-val" style={at(69, 1125, 6.8)} data-group="hero-2" data-step="6">
           <a className="p-link" href="https://github.com/leochiu-a" target="_blank" rel="noopener noreferrer">
             leochiu-a
           </a>
         </p>
-        <p className="p-h3 p-key" style={at(16, 1143, 6.8)} data-group="hero-2" data-step="7">R:</p>
+        <p className="p-h3 p-key" style={at(16, 1143, 6.8)} data-group="hero-2" data-step="7">
+          R:
+        </p>
         <p className="p-h3 p-val" style={at(69, 1143, 6.8)} data-group="hero-2" data-step="7">
           <a className="p-link" href={REPO} target="_blank" rel="noopener noreferrer">
             leochiu-a/experiments
@@ -108,8 +128,22 @@ function Profile() {
 
         <div className="p-notes" style={{ "--mg": 30 } as CSSProperties}>
           <div className="p-note-col">
-            <p className="p-note p-num" style={at(372, 1409, 44)} data-group="note-a" data-parallax data-step="0">1</p>
-            <p className="p-note p-txt" style={at(397, 1409, 44)} data-group="note-a" data-parallax data-step="0">
+            <p
+              className="p-note p-num"
+              style={at(372, 1409, 44)}
+              data-group="note-a"
+              data-parallax
+              data-step="0"
+            >
+              1
+            </p>
+            <p
+              className="p-note p-txt"
+              style={at(397, 1409, 44)}
+              data-group="note-a"
+              data-parallax
+              data-step="0"
+            >
               The clone teaches
               <br />
               what the original
@@ -118,16 +152,41 @@ function Profile() {
             </p>
           </div>
           <div className="p-note-col">
-            <p className="p-note p-num" style={at(372, 1497, 44)} data-group="note-b" data-parallax data-step="0">2</p>
-            <p className="p-note p-txt" style={at(397, 1497, 44)} data-group="note-b" data-parallax data-step="0">
+            <p
+              className="p-note p-num"
+              style={at(372, 1497, 44)}
+              data-group="note-b"
+              data-parallax
+              data-step="0"
+            >
+              2
+            </p>
+            <p
+              className="p-note p-txt"
+              style={at(397, 1497, 44)}
+              data-group="note-b"
+              data-parallax
+              data-step="0"
+            >
               EVERY EFFECT NEEDS
               <br />
               A STILL STATE
               <br />
               THAT STILL READS.
             </p>
-            <p className="p-note p-txt" style={at(397, 1561, 19)} data-group="note-b" data-parallax data-step="3">
-              <a className="p-out" href={`${REPO}/tree/main/.claude/skills/motion-site`} target="_blank" rel="noopener noreferrer">
+            <p
+              className="p-note p-txt"
+              style={at(397, 1561, 19)}
+              data-group="note-b"
+              data-parallax
+              data-step="3"
+            >
+              <a
+                className="p-out"
+                href={`${REPO}/tree/main/.claude/skills/motion-site`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 motion-site, 2026
                 <Arrow />
               </a>
@@ -135,7 +194,9 @@ function Profile() {
           </div>
         </div>
 
-        <p className="p-h3" style={at(372, 2113, 95)} data-group="how" data-step="0">(APPROACH)</p>
+        <p className="p-h3" style={at(372, 2113, 95)} data-group="how" data-step="0">
+          (APPROACH)
+        </p>
         <p className="p-44" style={at(372, 2113, 19)} data-group="how" data-step="0">
           READ THE SOURCE BEFORE GUESSING.
           <br />
@@ -146,7 +207,9 @@ function Profile() {
           UNTIL THE SCREENSHOTS MATCH.
         </p>
 
-        <p className="p-h3" style={at(16, 2476, 95)} data-group="other" data-step="0">(THE OTHER 97%)</p>
+        <p className="p-h3" style={at(16, 2476, 95)} data-group="other" data-step="0">
+          (THE OTHER 97%)
+        </p>
         <ul className="p-97" style={at(372, 2476, 19)}>
           {OTHER.map(([label, href], i) => (
             <li key={href}>
@@ -160,9 +223,13 @@ function Profile() {
         </ul>
 
         <div className="p-foot" style={{ "--mg": 95 } as CSSProperties}>
-          <p className="p-mono" style={at(16, 2911, 95)} data-group="clock" data-step="0">ON THE CLOCK</p>
+          <p className="p-mono" style={at(16, 2911, 95)} data-group="clock" data-step="0">
+            ON THE CLOCK
+          </p>
           <div className="p-sub">
-            <p className="p-mono" style={at(372, 2911, 19)} data-group="clock" data-step="0">services</p>
+            <p className="p-mono" style={at(372, 2911, 19)} data-group="clock" data-step="0">
+              services
+            </p>
             <p className="p-mono p-list" style={at(372, 2942, 21)} data-group="clock" data-step="1">
               frontend engineering
               <br />
@@ -176,7 +243,9 @@ function Profile() {
             </p>
           </div>
           <div className="p-sub">
-            <p className="p-mono" style={at(728, 2911, 20)} data-group="clock" data-step="0">built with</p>
+            <p className="p-mono" style={at(728, 2911, 20)} data-group="clock" data-step="0">
+              built with
+            </p>
             <p className="p-mono p-list" style={at(728, 2942, 21)} data-group="clock" data-step="1">
               tanstack start
               <br />
@@ -188,7 +257,9 @@ function Profile() {
             </p>
           </div>
           <div className="p-sub">
-            <p className="p-mono" style={at(1084, 2911, 20)} data-group="clock" data-step="0">EXPERIMENTS</p>
+            <p className="p-mono" style={at(1084, 2911, 20)} data-group="clock" data-step="0">
+              EXPERIMENTS
+            </p>
             <p className="p-mono p-list" style={at(1084, 2942, 21)} data-group="clock" data-step="1">
               <Ln href={`${SITE}/contour/`}>(1) contour</Ln>
               <br />
@@ -197,9 +268,13 @@ function Profile() {
               <Ln href={`${SITE}/crumb/`}>(3) maison crumb</Ln>
             </p>
           </div>
-          <p className="p-mono" style={at(16, 3073, 44)} data-group="off" data-step="0">OFF THE CLOCK</p>
+          <p className="p-mono" style={at(16, 3073, 44)} data-group="off" data-step="0">
+            OFF THE CLOCK
+          </p>
           <div className="p-sub">
-            <p className="p-mono" style={at(372, 3073, 19)} data-group="off" data-step="0">areas of interest</p>
+            <p className="p-mono" style={at(372, 3073, 19)} data-group="off" data-step="0">
+              areas of interest
+            </p>
             <p className="p-mono p-list" style={at(372, 3104, 21)} data-group="off" data-step="1">
               maps
               <br />
@@ -215,14 +290,18 @@ function Profile() {
             </p>
           </div>
           <div className="p-sub">
-            <p className="p-mono" style={at(728, 3073, 20)} data-group="off" data-step="0">elsewhere</p>
+            <p className="p-mono" style={at(728, 3073, 20)} data-group="off" data-step="0">
+              elsewhere
+            </p>
             <p className="p-mono p-list" style={at(728, 3104, 21)} data-group="off" data-step="1">
               <Ln href="https://github.com/leochiu-a">github</Ln>
               <br />
               <Ln href={SITE}>experiments</Ln>
             </p>
           </div>
-          <p className="p-mono" style={at(16, 3248, 44)} data-group="set" data-step="0">SET IN</p>
+          <p className="p-mono" style={at(16, 3248, 44)} data-group="set" data-step="0">
+            SET IN
+          </p>
           <div className="p-sub">
             <p className="p-mono p-list" style={at(372, 3248, 19)} data-group="set" data-step="0">
               dm mono
@@ -250,7 +329,9 @@ function Profile() {
               Christian Thalmann
             </p>
           </div>
-          <p className="p-mono" style={at(16, 3366, 44)} data-group="made" data-step="0">MADE WITH</p>
+          <p className="p-mono" style={at(16, 3366, 44)} data-group="made" data-step="0">
+            MADE WITH
+          </p>
           <div className="p-sub p-sub--wide">
             <p className="p-mono p-para" style={at(372, 3366, 19)} data-group="made" data-step="0">
               NOTHING HERE IS SOLO WORK. THIS PAGE IS A CLONE
@@ -259,7 +340,9 @@ function Profile() {
               <br />
               EACH EXPERIMENT CREDITS ITS ORIGINAL.
             </p>
-            <p className="p-mono" style={at(372, 3421, 19)} data-group="made" data-step="3">(с) 2026</p>
+            <p className="p-mono" style={at(372, 3421, 19)} data-group="made" data-step="3">
+              (с) 2026
+            </p>
           </div>
         </div>
       </main>

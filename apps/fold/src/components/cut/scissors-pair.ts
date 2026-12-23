@@ -94,7 +94,10 @@ function halfGeometry(side: 1 | -1, depth: number): Float32Array {
       const fan = [0, k, k + 1];
       const [a, b, c] = fan.map((at): Vertex => [[outline[at][0], outline[at][1], top], topNormals[at]]);
       triangle(a, b, c, 0);
-      const [d, e, f] = fan.map((at): Vertex => [[outline[at][0], outline[at][1], depth], [0, 0, -1]]);
+      const [d, e, f] = fan.map((at): Vertex => [
+        [outline[at][0], outline[at][1], depth],
+        [0, 0, -1],
+      ]);
       triangle(d, f, e, 0);
     }
     outline.forEach((from, k) => {
@@ -165,19 +168,73 @@ function screwGeometry(): Float32Array {
     const from = [Math.cos(a) * radius, Math.sin(a) * radius];
     const to = [Math.cos(b) * radius, Math.sin(b) * radius];
     floats.push(
-      0, 0, 0.034, 0, 0, 1, 0,
-      from[0], from[1], height, from[0] * 8, from[1] * 8, 0.98, 0,
-      to[0], to[1], height, to[0] * 8, to[1] * 8, 0.98, 0,
+      0,
+      0,
+      0.034,
+      0,
+      0,
+      1,
+      0,
+      from[0],
+      from[1],
+      height,
+      from[0] * 8,
+      from[1] * 8,
+      0.98,
+      0,
+      to[0],
+      to[1],
+      height,
+      to[0] * 8,
+      to[1] * 8,
+      0.98,
+      0,
     );
     floats.push(
-      from[0], from[1], -0.012, from[0], from[1], 0, 0,
-      to[0], to[1], -0.012, to[0], to[1], 0, 0,
-      to[0], to[1], height, to[0], to[1], 0, 0,
+      from[0],
+      from[1],
+      -0.012,
+      from[0],
+      from[1],
+      0,
+      0,
+      to[0],
+      to[1],
+      -0.012,
+      to[0],
+      to[1],
+      0,
+      0,
+      to[0],
+      to[1],
+      height,
+      to[0],
+      to[1],
+      0,
+      0,
     );
     floats.push(
-      from[0], from[1], -0.012, from[0], from[1], 0, 0,
-      to[0], to[1], height, to[0], to[1], 0, 0,
-      from[0], from[1], height, from[0], from[1], 0, 0,
+      from[0],
+      from[1],
+      -0.012,
+      from[0],
+      from[1],
+      0,
+      0,
+      to[0],
+      to[1],
+      height,
+      to[0],
+      to[1],
+      0,
+      0,
+      from[0],
+      from[1],
+      height,
+      from[0],
+      from[1],
+      0,
+      0,
     );
   }
   return new Float32Array(floats);

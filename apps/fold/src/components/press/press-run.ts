@@ -5,7 +5,16 @@
 // down and round to the face below.
 
 import { motionOn } from "@/lib/proof";
-import { cameraAlong, clamp, degrees, largeViewportHeight, paperColour, smoother, type CameraKey, type Vec3 } from "./motion-maths";
+import {
+  cameraAlong,
+  clamp,
+  degrees,
+  largeViewportHeight,
+  paperColour,
+  smoother,
+  type CameraKey,
+  type Vec3,
+} from "./motion-maths";
 import { createPress, type Press } from "./press-gl";
 import { freeCanvas, rasterize } from "./rasterize";
 
@@ -41,7 +50,13 @@ function shootDown(press: Press, copies: number, place: Place, now: number, spee
       fov: degrees(42),
       roll: 0.02,
     },
-    { at: 0.83, eye: [width * 0.22, y + height * 0.3, z + facing * 1.12], target: [0, y + height * 0.04, z], fov: degrees(32), roll: 0 },
+    {
+      at: 0.83,
+      eye: [width * 0.22, y + height * 0.3, z + facing * 1.12],
+      target: [0, y + height * 0.04, z],
+      fov: degrees(32),
+      roll: 0,
+    },
     { at: 1, eye: [0, y, z + facing], target: [0, y, z], fov: press.fov, roll: 0 },
   ];
   const { moved, camera } = place;
@@ -94,7 +109,13 @@ function shootOver(press: Press, copies: number, place: Place, now: number, spee
   const keys: CameraKey[] = [
     { at: 0, eye: [0, 0, facing], target: [0, 0, 0], fov: press.fov, roll: 0 },
     { at: 0.5, eye: [0, -height * 0.04, back], target: [0, -height * 0.04, 0], fov: press.fov, roll: 0 },
-    { at: 0.8, eye: [0, y + height * 0.34, back + facing * 0.04], target: [0, y + height * 0.34, z], fov: press.fov, roll: 0 },
+    {
+      at: 0.8,
+      eye: [0, y + height * 0.34, back + facing * 0.04],
+      target: [0, y + height * 0.34, z],
+      fov: press.fov,
+      roll: 0,
+    },
     { at: 1, eye: [0, y, z + facing], target: [0, y, z], fov: press.fov, roll: 0 },
   ];
   const { moved, camera } = place;
@@ -135,7 +156,8 @@ type Run = {
   steps: (() => void)[];
 };
 
-const pageHead = (view: Element) => view.querySelector<HTMLElement>(":scope > .press-margin") ?? (view as HTMLElement);
+const pageHead = (view: Element) =>
+  view.querySelector<HTMLElement>(":scope > .press-margin") ?? (view as HTMLElement);
 
 /** Drives the press run in `view`'s `[data-pressrun]`; the gap is hidden when WebGL cannot draw it. */
 export function runPressRun(view: HTMLElement): () => void {
@@ -157,7 +179,8 @@ export function runPressRun(view: HTMLElement): () => void {
 
   const pagesBefore = () => {
     const views = [...(view.parentElement?.children ?? [])].filter(
-      (element): element is HTMLElement => element instanceof HTMLElement && element.hasAttribute("data-taxi-view"),
+      (element): element is HTMLElement =>
+        element instanceof HTMLElement && element.hasAttribute("data-taxi-view"),
     );
     return views.slice(0, views.indexOf(view));
   };
@@ -183,7 +206,14 @@ export function runPressRun(view: HTMLElement): () => void {
 
   const printPage = (target: Run, y: number, page: HTMLElement, top: number) => {
     root.dispatchEvent(new CustomEvent("fold:plating", { detail: page }));
-    const image = rasterize([page], target.press.width, target.press.height, target.press.gap, target.scale, top).canvas;
+    const image = rasterize(
+      [page],
+      target.press.width,
+      target.press.height,
+      target.press.gap,
+      target.scale,
+      top,
+    ).canvas;
     target.ctx.drawImage(image, 0, y);
     freeCanvas(image);
   };
@@ -234,7 +264,10 @@ export function runPressRun(view: HTMLElement): () => void {
       scale,
       slot,
       copies,
-      at: over ? (progress) => easeOver(progress, (run.offsetHeight + press.height) / (copies * (press.height + press.gap))) : easeDown,
+      at: over
+        ? (progress) =>
+            easeOver(progress, (run.offsetHeight + press.height) / (copies * (press.height + press.gap)))
+        : easeDown,
       steps: [],
     };
     const finishPlate = () => {
@@ -245,7 +278,10 @@ export function runPressRun(view: HTMLElement): () => void {
     };
     // The earlier pages are printed one a frame, so the reader does not feel it.
     target.steps = [
-      ...pages.map((page, index) => () => printPage(target, slotOf(index + (over ? 2 : 1)), page, pageHead(page).getBoundingClientRect().top)),
+      ...pages.map(
+        (page, index) => () =>
+          printPage(target, slotOf(index + (over ? 2 : 1)), page, pageHead(page).getBoundingClientRect().top),
+      ),
       finishPlate,
     ];
     state = target;
@@ -278,7 +314,8 @@ export function runPressRun(view: HTMLElement): () => void {
       showCanvas(false);
       return;
     }
-    if (state && (state.pages.length !== pagesBefore().length || state.press.width !== window.innerWidth)) teardown();
+    if (state && (state.pages.length !== pagesBefore().length || state.press.width !== window.innerWidth))
+      teardown();
     if (!state && !failed && document.fonts.status === "loaded") build();
     if (!state) return;
     const target = state;
@@ -340,7 +377,8 @@ export function runPressRun(view: HTMLElement): () => void {
     showGap();
   };
   const onResize = () => {
-    if (state && (state.press.width !== window.innerWidth || state.press.height !== largeViewportHeight())) teardown();
+    if (state && (state.press.width !== window.innerWidth || state.press.height !== largeViewportHeight()))
+      teardown();
   };
   root.addEventListener("fold:proof", onProof);
   window.addEventListener("resize", onResize);
@@ -363,7 +401,8 @@ export function closePressRuns(scope: ParentNode = document) {
   for (const run of scope.querySelectorAll<HTMLElement>("[data-pressrun]")) {
     if (run.hidden) continue;
     const view = run.closest("[data-taxi-view]");
-    const above = view?.previousElementSibling != null && view ? pageHead(view).getBoundingClientRect().top <= 1 : false;
+    const above =
+      view?.previousElementSibling != null && view ? pageHead(view).getBoundingClientRect().top <= 1 : false;
     const before = run.offsetHeight;
     run.hidden = true;
     const change = run.offsetHeight - before;

@@ -34,7 +34,8 @@ export function driveFront(canvas: HTMLCanvasElement): () => void {
     const box = canvas.getBoundingClientRect();
     if (box.bottom < 0 || box.top > window.innerHeight) return;
     const to = goal();
-    const distance = Math.abs(to.turn - current.turn) + Math.abs(to.open - current.open) + Math.abs(to.tilt - current.tilt);
+    const distance =
+      Math.abs(to.turn - current.turn) + Math.abs(to.open - current.open) + Math.abs(to.tilt - current.tilt);
     if (distance < 0.002) return;
     current.turn += (to.turn - current.turn) * 0.2;
     current.open += (to.open - current.open) * 0.2;

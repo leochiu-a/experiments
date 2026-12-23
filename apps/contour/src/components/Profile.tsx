@@ -15,7 +15,9 @@ export function Profile({ slug }: { slug: string }) {
     const canvas = ref.current!;
     const trail = TRAILS.find((each) => each.slug === slug)!;
     let open = 1;
-    const picture = plate(canvas, (ctx, w, h) => paintProfile(ctx, w, h, trail, open, readPalette(), slug === "ridge"));
+    const picture = plate(canvas, (ctx, w, h) =>
+      paintProfile(ctx, w, h, trail, open, readPalette(), slug === "ridge"),
+    );
     if (!motion || !motionOn()) return picture.stop;
     const stop = drive(canvas, {
       target: () => smoothstep(clamp01((viewProgress(canvas) - 0.15) / 0.4)),

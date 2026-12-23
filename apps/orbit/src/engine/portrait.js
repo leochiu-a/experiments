@@ -41,17 +41,19 @@ export class Portrait {
   constructor(canvas, slot, image) {
     this.canvas = canvas;
     this.slot = slot;
-    const gl = (this.gl = canvas.getContext('webgl2', { antialias: true, alpha: true }) || canvas.getContext('webgl', { antialias: true, alpha: true }));
+    const gl = (this.gl =
+      canvas.getContext("webgl2", { antialias: true, alpha: true }) ||
+      canvas.getContext("webgl", { antialias: true, alpha: true }));
     const program = gl.createProgram();
     gl.attachShader(program, compile(gl, gl.VERTEX_SHADER, VERTEX));
     gl.attachShader(program, compile(gl, gl.FRAGMENT_SHADER, FRAGMENT));
     gl.linkProgram(program);
     gl.useProgram(program);
     this.loc = {
-      p: gl.getAttribLocation(program, 'a_p'),
-      t: gl.getAttribLocation(program, 'a_t'),
+      p: gl.getAttribLocation(program, "a_p"),
+      t: gl.getAttribLocation(program, "a_t"),
     };
-    this.u = Object.fromEntries(['w', 'b', 'c'].map((k) => [k, gl.getUniformLocation(program, `u_${k}`)]));
+    this.u = Object.fromEntries(["w", "b", "c"].map((k) => [k, gl.getUniformLocation(program, `u_${k}`)]));
     this.posBuffer = gl.createBuffer();
     this.texBuffer = gl.createBuffer();
 
@@ -60,7 +62,7 @@ export class Portrait {
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    const mips = typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext;
+    const mips = typeof WebGL2RenderingContext !== "undefined" && gl instanceof WebGL2RenderingContext;
     if (mips) gl.generateMipmap(gl.TEXTURE_2D);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mips ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
@@ -90,7 +92,16 @@ export class Portrait {
     const r = this.slot.getBoundingClientRect();
     this.box = { x: r.left, y: r.top + scrollY, w: r.width, h: r.height };
     this.win = { w: window.innerWidth, h: window.innerHeight };
-    this.size = [canvas.width, canvas.height, this.box.x, this.box.y, this.box.w, this.box.h, this.win.w, this.win.h].join();
+    this.size = [
+      canvas.width,
+      canvas.height,
+      this.box.x,
+      this.box.y,
+      this.box.w,
+      this.box.h,
+      this.win.w,
+      this.win.h,
+    ].join();
   }
 
   show(instant = false) {
@@ -106,7 +117,7 @@ export class Portrait {
       set();
       return;
     }
-    window.gsap.to(intro, { prog: 1, duration: PORTRAIT.intro.duration, ease: 'none', onUpdate: set });
+    window.gsap.to(intro, { prog: 1, duration: PORTRAIT.intro.duration, ease: "none", onUpdate: set });
   }
 
   geometry(scrollY) {
@@ -139,7 +150,7 @@ export class Portrait {
     const { gl, box, win, intro } = this;
     const y = box.y + intro.tr - scrollY * PORTRAIT.speed;
     const offscreen = y > win.h || y + box.h < 0;
-    const key = offscreen ? 'off' : `${scrollY}|${intro.tr}|${intro.opacity}|${intro.scale}|${this.size}`;
+    const key = offscreen ? "off" : `${scrollY}|${intro.tr}|${intro.opacity}|${intro.scale}|${this.size}`;
     if (key === this.drawn) return;
     this.drawn = key;
     gl.clearColor(0, 0, 0, 0);

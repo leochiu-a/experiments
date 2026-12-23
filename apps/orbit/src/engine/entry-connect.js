@@ -1,2 +1,2 @@
-import './globals.js';
-import './connect.js';
+import "./globals.js";
+import "./connect.js";

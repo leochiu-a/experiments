@@ -83,7 +83,13 @@ function half(side: number, z: number) {
       const corners = [0, i, i + 1];
       const [a, b, c] = corners.map((k) => [[outline[k][0], outline[k][1], front], normals[k]] as Vertex);
       triangle(a, b, c, 0);
-      const [d, e, f] = corners.map((k) => [[outline[k][0], outline[k][1], z], [0, 0, -1]] as Vertex);
+      const [d, e, f] = corners.map(
+        (k) =>
+          [
+            [outline[k][0], outline[k][1], z],
+            [0, 0, -1],
+          ] as Vertex,
+      );
       triangle(d, f, e, 0);
     }
     outline.forEach((point, k) => {
@@ -151,9 +157,75 @@ function screw() {
     const a1 = ((i + 1) / 20) * Math.PI * 2;
     const p: Point3 = [Math.cos(a0) * radius, Math.sin(a0) * radius, 0];
     const q: Point3 = [Math.cos(a1) * radius, Math.sin(a1) * radius, 0];
-    data.push(0, 0, 0.034, 0, 0, 1, 0, p[0], p[1], head, p[0] * 8, p[1] * 8, 0.98, 0, q[0], q[1], head, q[0] * 8, q[1] * 8, 0.98, 0);
-    data.push(p[0], p[1], -0.012, p[0], p[1], 0, 0, q[0], q[1], -0.012, q[0], q[1], 0, 0, q[0], q[1], head, q[0], q[1], 0, 0);
-    data.push(p[0], p[1], -0.012, p[0], p[1], 0, 0, q[0], q[1], head, q[0], q[1], 0, 0, p[0], p[1], head, p[0], p[1], 0, 0);
+    data.push(
+      0,
+      0,
+      0.034,
+      0,
+      0,
+      1,
+      0,
+      p[0],
+      p[1],
+      head,
+      p[0] * 8,
+      p[1] * 8,
+      0.98,
+      0,
+      q[0],
+      q[1],
+      head,
+      q[0] * 8,
+      q[1] * 8,
+      0.98,
+      0,
+    );
+    data.push(
+      p[0],
+      p[1],
+      -0.012,
+      p[0],
+      p[1],
+      0,
+      0,
+      q[0],
+      q[1],
+      -0.012,
+      q[0],
+      q[1],
+      0,
+      0,
+      q[0],
+      q[1],
+      head,
+      q[0],
+      q[1],
+      0,
+      0,
+    );
+    data.push(
+      p[0],
+      p[1],
+      -0.012,
+      p[0],
+      p[1],
+      0,
+      0,
+      q[0],
+      q[1],
+      head,
+      q[0],
+      q[1],
+      0,
+      0,
+      p[0],
+      p[1],
+      head,
+      p[0],
+      p[1],
+      0,
+      0,
+    );
   }
   return new Float32Array(data);
 }
@@ -221,7 +293,8 @@ export function makeScissors(long: number): Scissors | null {
   const paper = (() => {
     const ctx = document.createElement("canvas").getContext("2d");
     if (!ctx) return [0.93, 0.92, 0.89];
-    ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--paper").trim() || "#eeeae3";
+    ctx.fillStyle =
+      getComputedStyle(document.documentElement).getPropertyValue("--paper").trim() || "#eeeae3";
     ctx.fillRect(0, 0, 1, 1);
     const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
     return [r / 255, g / 255, b / 255];

@@ -298,7 +298,8 @@ export function runReels(view: HTMLElement, spacer: HTMLElement, mode: "held" | 
         pane.append(copy);
         const shade = document.createElement("div");
         shade.className = "reel__shade";
-        const darkness = (angle: number) => (SHADE_DEPTH[reel.side] * (1 - Math.cos(angle)) ** 0.62).toFixed(3);
+        const darkness = (angle: number) =>
+          (SHADE_DEPTH[reel.side] * (1 - Math.cos(angle)) ** 0.62).toFixed(3);
         shade.style.background = `linear-gradient(to ${top ? "top" : "bottom"}, rgb(${SHADE_RGB} / ${darkness(index * step)}), rgb(${SHADE_RGB} / ${darkness((index + 1) * step)}))`;
         pane.append(shade);
         facet.append(pane);
@@ -394,7 +395,9 @@ export function runReels(view: HTMLElement, spacer: HTMLElement, mode: "held" | 
     for (const reel of reels) {
       const top = reel.side === "top";
       const past = top ? scroll - pageTop : pageTop + pageHeight - scroll - visible;
-      const left = top ? pageTop + pageHeight - scroll - reelHeight : visible - reelHeight - (pageTop - scroll);
+      const left = top
+        ? pageTop + pageHeight - scroll - reelHeight
+        : visible - reelHeight - (pageTop - scroll);
       const t = Math.min(clamp((past - reelLength) / 220), clamp((left - 24) / 220));
       const amount = t * t * (3 - 2 * t);
       if (amount !== reel.curled && (amount === 0 || amount === 1 || Math.abs(amount - reel.curled) > 5e-4)) {
@@ -403,7 +406,9 @@ export function runReels(view: HTMLElement, spacer: HTMLElement, mode: "held" | 
       if (amount === 0 || driven) continue;
       const frameTop = top ? reelHeight : reel.frame.getBoundingClientRect().top;
       for (const strip of reel.strips) {
-        const stripTop = top ? frameTop - (strip.index + 1) * stripHeight : frameTop + strip.index * stripHeight;
+        const stripTop = top
+          ? frameTop - (strip.index + 1) * stripHeight
+          : frameTop + strip.index * stripHeight;
         const shift = pageTop - scroll - stripTop + strip.over;
         strip.page.style.transform = `translate3d(0, ${shift}px, 0)`;
         strip.shown = -shift;

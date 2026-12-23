@@ -1,4 +1,13 @@
-import { Fragment, type KeyboardEvent, type ReactNode, useEffect, useLayoutEffect, useReducer, useRef, useState } from "react";
+import {
+  Fragment,
+  type KeyboardEvent,
+  type ReactNode,
+  useEffect,
+  useLayoutEffect,
+  useReducer,
+  useRef,
+  useState,
+} from "react";
 import { clampLeads, describeLeads, GAP_EMPTY, GAP_FULL, gapLabel, setLines, type Tool } from "./leads";
 
 const COPY =
@@ -40,7 +49,12 @@ function makeUp(forme: Forme, action: FormeAction): Forme {
       return { ...forme, leads, makeup, notice };
     }
     case "all":
-      return { ...forme, leads: forme.leads.map((n) => (action.lead ? clampLeads(n + 1) : 0)), makeup, notice: null };
+      return {
+        ...forme,
+        leads: forme.leads.map((n) => (action.lead ? clampLeads(n + 1) : 0)),
+        makeup,
+        notice: null,
+      };
   }
 }
 

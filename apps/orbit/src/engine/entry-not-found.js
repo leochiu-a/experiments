@@ -1,2 +1,2 @@
-import './globals.js';
-import './not-found.js';
+import "./globals.js";
+import "./not-found.js";

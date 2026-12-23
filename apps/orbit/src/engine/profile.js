@@ -1,15 +1,15 @@
-import { startClock } from './clock.js';
-import { cloneDefaults } from './config.js';
-import { o6 } from './ease.js';
-import { splitLines } from './lines.js';
-import { knockoutPills } from './knockout.js';
-import { isMobile } from './mobile.js';
-import { Portrait } from './portrait.js';
-import { playOnClicks, SwitchSound } from './sound.js';
-import { dragScroll } from './drag-scroll.js';
-import { SmoothScroll } from './smooth-scroll.js';
-import { HoverStack } from './stack.js';
-import { Y3d } from './y3d.js';
+import { startClock } from "./clock.js";
+import { cloneDefaults } from "./config.js";
+import { o6 } from "./ease.js";
+import { splitLines } from "./lines.js";
+import { knockoutPills } from "./knockout.js";
+import { isMobile } from "./mobile.js";
+import { Portrait } from "./portrait.js";
+import { playOnClicks, SwitchSound } from "./sound.js";
+import { dragScroll } from "./drag-scroll.js";
+import { SmoothScroll } from "./smooth-scroll.js";
+import { HoverStack } from "./stack.js";
+import { Y3d } from "./y3d.js";
 
 const { gsap } = window;
 
@@ -21,34 +21,36 @@ const PARALLAX = 0.13;
 
 const isBack = (() => {
   try {
-    return performance.getEntriesByType('navigation')[0].type === 'back_forward';
+    return performance.getEntriesByType("navigation")[0].type === "back_forward";
   } catch {
     return false;
   }
 })();
 
-document.querySelectorAll('[data-stub]').forEach((el) => el.addEventListener('click', (e) => e.preventDefault()));
-knockoutPills([...document.querySelectorAll('.menu .pill')]);
-startClock(document.querySelector('[data-clock]'));
+document
+  .querySelectorAll("[data-stub]")
+  .forEach((el) => el.addEventListener("click", (e) => e.preventDefault()));
+knockoutPills([...document.querySelectorAll(".menu .pill")]);
+startClock(document.querySelector("[data-clock]"));
 playOnClicks(new SwitchSound(cloneDefaults().sound));
 
-if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 window.scrollTo(0, 0);
 
-const page = document.querySelector('[data-page]');
-const progressEl = document.querySelector('[data-progress]');
+const page = document.querySelector("[data-page]");
+const progressEl = document.querySelector("[data-progress]");
 const mobile = isMobile();
-const parallaxEls = mobile ? [] : [...page.querySelectorAll('[data-parallax]')];
+const parallaxEls = mobile ? [] : [...page.querySelectorAll("[data-parallax]")];
 if (mobile) {
-  page.querySelectorAll('.p-big br, .p-44 br').forEach((br) => br.replaceWith(' '));
-  const [first, second] = page.querySelectorAll('.p-big');
-  first.append(' ', ...second.childNodes);
+  page.querySelectorAll(".p-big br, .p-44 br").forEach((br) => br.replaceWith(" "));
+  const [first, second] = page.querySelectorAll(".p-big");
+  first.append(" ", ...second.childNodes);
   second.remove();
 }
 
 function buildGroups() {
   const groups = new Map();
-  page.querySelectorAll('[data-group]').forEach((el) => {
+  page.querySelectorAll("[data-group]").forEach((el) => {
     const name = el.dataset.group;
     if (!groups.has(name)) groups.set(name, { name, els: [], steps: [], shown: false });
     const group = groups.get(name);
@@ -65,15 +67,21 @@ const masks = (group) => group.steps.flat().map((inner) => inner.parentElement);
 
 function hideGroup(group) {
   gsap.set(group.steps.flat(), { yPercent: REVEAL.from });
-  gsap.set(masks(group), { visibility: 'hidden' });
+  gsap.set(masks(group), { visibility: "hidden" });
 }
 
 function splitAtWindow(group) {
   const steps = group.steps;
   let n = 0;
-  while (n < steps.length && (!steps[n] || steps[n].some((inner) => inner.parentElement.getBoundingClientRect().top < window.innerHeight))) n++;
+  while (
+    n < steps.length &&
+    (!steps[n] ||
+      steps[n].some((inner) => inner.parentElement.getBoundingClientRect().top < window.innerHeight))
+  )
+    n++;
   const now = n > 0 ? { ...group, steps: steps.slice(0, n) } : null;
-  const rest = n < steps.length ? { ...group, steps: steps.slice(n), trigger: steps[n][0].parentElement } : null;
+  const rest =
+    n < steps.length ? { ...group, steps: steps.slice(n), trigger: steps[n][0].parentElement } : null;
   return { now, rest };
 }
 
@@ -82,8 +90,12 @@ function showGroup(group, instant = false, delay = 0) {
   const base = (group.firstScreen ? REVEAL.firstScreen : 0) + delay;
   group.steps.forEach((inners, k) => {
     if (!inners) return;
-    const show = () => gsap.set(inners.map((inner) => inner.parentElement), { visibility: '' });
-    const done = () => inners.forEach((inner) => inner.parentElement.classList.add('is-in'));
+    const show = () =>
+      gsap.set(
+        inners.map((inner) => inner.parentElement),
+        { visibility: "" },
+      );
+    const done = () => inners.forEach((inner) => inner.parentElement.classList.add("is-in"));
     if (instant) {
       show();
       gsap.set(inners, { yPercent: 0 });
@@ -116,8 +128,8 @@ async function boot() {
 
   const groups = buildGroups();
   groups.forEach(hideGroup);
-  const names = groups.find((g) => g.name === 'names');
-  const heroParts = groups.filter((g) => g.name.startsWith('hero'));
+  const names = groups.find((g) => g.name === "names");
+  const heroParts = groups.filter((g) => g.name.startsWith("hero"));
   const others = groups.filter((g) => g !== names && !heroParts.includes(g));
   others.forEach((g) => {
     g.firstScreen = g.els[0].getBoundingClientRect().top < window.innerHeight * REVEAL.start;
@@ -131,13 +143,13 @@ async function boot() {
   });
   const below = [...heroRest, ...others];
   const heroDelay = mobile ? 0 : names.steps.length * REVEAL.step;
-  page.classList.add('is-ready');
+  page.classList.add("is-ready");
 
-  const y3d = new Y3d(document.querySelector('[data-y3d]'));
-  const stack = new HoverStack(document.querySelector('[data-stack-layer]'), page);
+  const y3d = new Y3d(document.querySelector("[data-y3d]"));
+  const stack = new HoverStack(document.querySelector("[data-stack-layer]"), page);
 
-  const photoSlot = document.querySelector('[data-photo]');
-  const portrait = new Portrait(document.querySelector('[data-gl]'), photoSlot, await photo);
+  const photoSlot = document.querySelector("[data-photo]");
+  const portrait = new Portrait(document.querySelector("[data-gl]"), photoSlot, await photo);
   let photoShown = isBack;
   if (isBack) portrait.show(true);
 
@@ -165,7 +177,7 @@ async function boot() {
     y3d.resize();
   }
   measure();
-  window.addEventListener('resize', measure);
+  window.addEventListener("resize", measure);
   const smooth = new SmoothScroll({ wheelMultiplier: 1.25 });
   dragScroll(smooth);
 
@@ -181,7 +193,7 @@ async function boot() {
     const value = Math.round(scroll.max > 0 ? clamp(s / scroll.max, 0, 1) * 100 : 0);
     if (value !== shownProgress) {
       shownProgress = value;
-      progressEl.textContent = String(value).padStart(3, '0');
+      progressEl.textContent = String(value).padStart(3, "0");
     }
 
     const limit = window.innerHeight * REVEAL.start;

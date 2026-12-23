@@ -127,7 +127,9 @@ html.profile::-webkit-scrollbar {
   font-weight: 500;
   font-size: calc(10 * var(--px));
   line-height: 1;
-  font-feature-settings: 'ss02' 1, 'zero' 1;
+  font-feature-settings:
+    "ss02" 1,
+    "zero" 1;
   --cap: var(--cap-mono);
 }
 
@@ -152,7 +154,7 @@ html.profile::-webkit-scrollbar {
 }
 
 .p-link::after {
-  content: '';
+  content: "";
   position: absolute;
   left: 0;
   right: 0;
@@ -185,7 +187,7 @@ html.profile::-webkit-scrollbar {
 }
 
 .p-ln > span:last-child::before {
-  content: '';
+  content: "";
   position: relative;
   display: block;
   box-sizing: content-box;
@@ -260,7 +262,7 @@ html.profile::-webkit-scrollbar {
 }
 
 .p-97-a::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   left: 0;
@@ -389,7 +391,7 @@ html.profile::-webkit-scrollbar {
     grid-column: 3 / -1;
   }
 
-  .page > [data-group='names'],
+  .page > [data-group="names"],
   .p-mono {
     font-size: calc(12 * var(--px));
   }

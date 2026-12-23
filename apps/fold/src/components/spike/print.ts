@@ -81,7 +81,12 @@ export function printPage(page: PrintedPage, face: string): HTMLCanvasElement {
   ])
     for (let line = top; line < height - 44; line += 15) {
       const short = random() < 0.12;
-      ctx.fillRect(left + (short && random() < 0.5 ? 18 : 0), line, column * (short ? 0.4 + random() * 0.4 : 1), 5);
+      ctx.fillRect(
+        left + (short && random() < 0.5 ? 18 : 0),
+        line,
+        column * (short ? 0.4 + random() * 0.4 : 1),
+        5,
+      );
     }
   ctx.globalAlpha = 1;
   return canvas;

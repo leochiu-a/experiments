@@ -14,7 +14,11 @@ const WORD_SETS: WordSet[] = [
     across: ["PAPER", "STAMP", "EVERY"],
     down: ["PASTE", "PLATE", "REPLY"],
     clues: {
-      across: ["What a newspaper is printed on", "It pays for a letter’s journey", "Each one, with none left out"],
+      across: [
+        "What a newspaper is printed on",
+        "It pays for a letter’s journey",
+        "Each one, with none left out",
+      ],
       down: ["What follows cut", "A flat dish", "An answer"],
     },
   },
@@ -38,7 +42,11 @@ const WORD_SETS: WordSet[] = [
     across: ["SERIF", "ALIGN", "PRESS"],
     down: ["STAMP", "RAISE", "FONTS"],
     clues: {
-      across: ["The small foot at the end of a letter’s stroke", "To bring into line", "Newspapers, taken together"],
+      across: [
+        "The small foot at the end of a letter’s stroke",
+        "To bring into line",
+        "Newspapers, taken together",
+      ],
       down: ["To bring a foot down hard", "To lift", "Typefaces, as a computer lists them"],
     },
   },

@@ -21,7 +21,10 @@ function slip(word: string, random: Random): string {
       if (kind === 2 && word[at] !== word[at + 1] && word[at] !== word[at - 1])
         return word.slice(0, at) + word[at] + word.slice(at);
       if (kind === 3 && "aeiou".includes(word[at])) {
-        const vowel = shuffle([..."aeiou"].filter((v) => v !== word[at]), random)[0];
+        const vowel = shuffle(
+          [..."aeiou"].filter((v) => v !== word[at]),
+          random,
+        )[0];
         return word.slice(0, at) + vowel + word.slice(at + 1);
       }
     }

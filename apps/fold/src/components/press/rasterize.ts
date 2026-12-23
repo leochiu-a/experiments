@@ -75,7 +75,10 @@ const shapePath = (shape: Element): Path2D | null => {
       return path;
     case "polyline":
     case "polygon": {
-      const points = (shape.getAttribute("points") ?? "").trim().split(/[\s,]+/).map(Number);
+      const points = (shape.getAttribute("points") ?? "")
+        .trim()
+        .split(/[\s,]+/)
+        .map(Number);
       for (let i = 0; i + 1 < points.length; i += 2) {
         if (i === 0) path.moveTo(points[0], points[1]);
         else path.lineTo(points[i], points[i + 1]);
@@ -91,7 +94,13 @@ const shapePath = (shape: Element): Path2D | null => {
 type Box = { x: number; y: number; width: number; height: number };
 
 /** Maps a viewBox onto a width × height area, as preserveAspectRatio says. */
-const fitViewBox = (ctx: CanvasRenderingContext2D, box: Box, width: number, height: number, aspect = "xMidYMid meet") => {
+const fitViewBox = (
+  ctx: CanvasRenderingContext2D,
+  box: Box,
+  width: number,
+  height: number,
+  aspect = "xMidYMid meet",
+) => {
   if (!(box.width > 0 && box.height > 0)) return;
   const [align = "xMidYMid", meetOrSlice = "meet"] = aspect.trim().split(/\s+/);
   let scaleX = width / box.width;
@@ -144,7 +153,10 @@ const maskSvg = (image: string): MaskSvg => {
     const body = url.slice(comma + 1);
     const source = head.includes(";base64") ? atob(body) : decodeURIComponent(body);
     const svg = new DOMParser().parseFromString(source, "image/svg+xml").documentElement;
-    const [x, y, width, height] = (svg.getAttribute("viewBox") ?? "").trim().split(/[\s,]+/).map(Number);
+    const [x, y, width, height] = (svg.getAttribute("viewBox") ?? "")
+      .trim()
+      .split(/[\s,]+/)
+      .map(Number);
     if (svg.localName === "svg" && width > 0 && height > 0) {
       found = {
         box: { x, y, width, height },
@@ -223,15 +235,18 @@ export function rasterize(
   };
 
   const drawBoxShadows = (style: CSSStyleDeclaration, box: DOMRect, inset: boolean) => {
-    if (style.boxShadow === "none" || (!inset && /^(.+?) 0px 0px 0px ([\d.]+)px$/.test(style.boxShadow))) return;
+    if (style.boxShadow === "none" || (!inset && /^(.+?) 0px 0px 0px ([\d.]+)px$/.test(style.boxShadow)))
+      return;
     for (const shadow of splitList(style.boxShadow).reverse()) {
       const isInset = /\binset\b/.test(shadow);
       if (isInset !== inset) continue;
-      const colour = /(rgba?\([^)]*\)|color\([^)]*\)|oklch\([^)]*\)|oklab\([^)]*\)|#[0-9a-f]{3,8})/i.exec(shadow)?.[1];
+      const colour = /(rgba?\([^)]*\)|color\([^)]*\)|oklch\([^)]*\)|oklab\([^)]*\)|#[0-9a-f]{3,8})/i.exec(
+        shadow,
+      )?.[1];
       if (!colour || !isVisibleColour(colour)) continue;
-      const [dx = 0, dy = 0, blur = 0, spread = 0] = (shadow.replace(colour, "").match(/-?[\d.]+px/g) ?? []).map(
-        parseFloat,
-      );
+      const [dx = 0, dy = 0, blur = 0, spread = 0] = (
+        shadow.replace(colour, "").match(/-?[\d.]+px/g) ?? []
+      ).map(parseFloat);
       ctx.save();
       new Path2D().rect(box.left, box.top, box.width, box.height);
       if (isInset) {
@@ -307,7 +322,8 @@ export function rasterize(
     for (const arg of args) {
       const stop = /^([\s\S]*?)(?:\s+(-?[\d.]+(?:px|%)))?(?:\s+(-?[\d.]+(?:px|%)))?$/.exec(arg);
       if (!stop) continue;
-      const at = (value: string | undefined) => (value === undefined ? null : lengthOf(value, length) / length);
+      const at = (value: string | undefined) =>
+        value === undefined ? null : lengthOf(value, length) / length;
       stops.push({ colour: stop[1].trim(), at: at(stop[2]) });
       if (stop[3] !== undefined) stops.push({ colour: stop[1].trim(), at: at(stop[3]) });
     }
@@ -333,12 +349,22 @@ export function rasterize(
     ctx.rotate(radians - Math.PI / 2);
     try {
       const setGradient = (from: number, size: number, place: (at: number) => number) => {
-        const gradient = ctx.createLinearGradient(-length / 2 + from * length, 0, -length / 2 + (from + size) * length, 0);
-        for (const stop of stops) gradient.addColorStop(Math.min(1, Math.max(0, place(stop.at!))), stop.colour);
+        const gradient = ctx.createLinearGradient(
+          -length / 2 + from * length,
+          0,
+          -length / 2 + (from + size) * length,
+          0,
+        );
+        for (const stop of stops)
+          gradient.addColorStop(Math.min(1, Math.max(0, place(stop.at!))), stop.colour);
         ctx.fillStyle = gradient;
       };
       if (match[1] && span > 0.001) {
-        for (let at = start - Math.ceil(start / span) * span, count = 0; at < 1 && count < 400; at += span, count += 1) {
+        for (
+          let at = start - Math.ceil(start / span) * span, count = 0;
+          at < 1 && count < 400;
+          at += span, count += 1
+        ) {
           setGradient(at, span, (stop) => (stop - start) / span);
           ctx.fillRect(-length / 2 + at * length, -breadth / 2, span * length, breadth);
         }
@@ -351,7 +377,9 @@ export function rasterize(
   };
 
   const drawBackgroundGradients = (style: CSSStyleDeclaration, box: DOMRect) => {
-    const clipText = style.backgroundClip === "text" || (style as unknown as { webkitBackgroundClip?: string }).webkitBackgroundClip === "text";
+    const clipText =
+      style.backgroundClip === "text" ||
+      (style as unknown as { webkitBackgroundClip?: string }).webkitBackgroundClip === "text";
     if (!style.backgroundImage.includes("linear-gradient") || clipText) return;
     const images = splitList(style.backgroundImage);
     const sizes = splitList(style.backgroundSize);
@@ -361,8 +389,12 @@ export function rasterize(
       const image = images[i];
       if (!/^(repeating-)?linear-gradient\(/.test(image)) continue;
       const [sizeX, sizeY] = (sizes[i % sizes.length] ?? "auto").split(/\s+/);
-      const tileW = sizeX === "cover" || sizeX === "contain" ? box.width : lengthOf(sizeX, box.width, box.width);
-      const tileH = sizeX === "cover" || sizeX === "contain" ? box.height : lengthOf(sizeY ?? sizeX, box.height, box.height);
+      const tileW =
+        sizeX === "cover" || sizeX === "contain" ? box.width : lengthOf(sizeX, box.width, box.width);
+      const tileH =
+        sizeX === "cover" || sizeX === "contain"
+          ? box.height
+          : lengthOf(sizeY ?? sizeX, box.height, box.height);
       if (tileW <= 0 || tileH <= 0) continue;
       const [posX = "0px", posY = "0px"] = (positions[i % positions.length] ?? "0px 0px").split(/\s+/);
       const x0 = box.left + lengthOf(posX, box.width - tileW);
@@ -410,7 +442,11 @@ export function rasterize(
       ctx.strokeStyle = style.getPropertyValue(`border-${side}-color`);
       ctx.lineWidth = lineWidth;
       ctx.setLineDash(
-        lineStyle === "dashed" ? [lineWidth * 3, lineWidth * 3] : lineStyle === "dotted" ? [lineWidth, lineWidth * 2] : [],
+        lineStyle === "dashed"
+          ? [lineWidth * 3, lineWidth * 3]
+          : lineStyle === "dotted"
+            ? [lineWidth, lineWidth * 2]
+            : [],
       );
       const inward = (side === "bottom" || side === "right" ? -lineWidth : lineWidth) / 2;
       ctx.beginPath();
@@ -428,7 +464,14 @@ export function rasterize(
 
   // Letter spacing, where the canvas cannot set it itself.
   let manualSpacing = 0;
-  const fillRun = (text: string, x: number, lineTop: number, lineHeight: number, ascent: number, descent: number) => {
+  const fillRun = (
+    text: string,
+    x: number,
+    lineTop: number,
+    lineHeight: number,
+    ascent: number,
+    descent: number,
+  ) => {
     const baseline = lineTop + (lineHeight - (ascent + descent)) / 2 + ascent;
     if (!manualSpacing) {
       ctx.fillText(text, x, baseline);
@@ -473,7 +516,13 @@ export function rasterize(
     return found;
   };
 
-  const drawDecorations = (text: Text, list: Decoration[], ascent: number, descent: number, xHeight: number) => {
+  const drawDecorations = (
+    text: Text,
+    list: Decoration[],
+    ascent: number,
+    descent: number,
+    xHeight: number,
+  ) => {
     range.selectNodeContents(text);
     for (const rect of range.getClientRects()) {
       if (rect.width <= 0.5 || rect.bottom < top || rect.top > top + height) continue;
@@ -487,7 +536,9 @@ export function rasterize(
             ? y0 - xHeight / 2
             : line.kind === "overline"
               ? y0 - ascent + thick / 2
-              : y0 + (line.offset.endsWith("px") ? parseFloat(line.offset) : Math.max(1, size * 0.09)) + thick / 2;
+              : y0 +
+                (line.offset.endsWith("px") ? parseFloat(line.offset) : Math.max(1, size * 0.09)) +
+                thick / 2;
         ctx.strokeStyle = line.colour;
         ctx.lineWidth = thick;
         ctx.lineCap = "butt";
@@ -509,7 +560,9 @@ export function rasterize(
           ctx.stroke();
           ctx.restore();
         } else {
-          ctx.setLineDash(line.style === "dashed" ? [thick * 3, thick * 3] : line.style === "dotted" ? [thick, thick] : []);
+          ctx.setLineDash(
+            line.style === "dashed" ? [thick * 3, thick * 3] : line.style === "dotted" ? [thick, thick] : [],
+          );
           ctx.moveTo(rect.left, y);
           ctx.lineTo(rect.right, y);
           ctx.stroke();
@@ -525,7 +578,8 @@ export function rasterize(
     }
   };
 
-  const fontOf = (style: CSSStyleDeclaration) => `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+  const fontOf = (style: CSSStyleDeclaration) =>
+    `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
 
   const drawText = (text: Text, style: CSSStyleDeclaration, parent: Element) => {
     const data = text.data;
@@ -592,7 +646,14 @@ export function rasterize(
           rect = range.getClientRects()[0];
         }
         if (partRect && (!rect || Math.abs(rect.top - partRect.top) > 2)) {
-          fillRun(cased(data.slice(partStart, i)) + (rect ? "-" : ""), partRect.left, partRect.top, partRect.height, ascent, descent);
+          fillRun(
+            cased(data.slice(partStart, i)) + (rect ? "-" : ""),
+            partRect.left,
+            partRect.top,
+            partRect.height,
+            ascent,
+            descent,
+          );
           partStart = i;
           partRect = undefined;
         }
@@ -605,7 +666,11 @@ export function rasterize(
     const style = getComputedStyle(shape);
     const hostStyle = host ? getComputedStyle(host) : null;
     const attribute = (name: string) => {
-      for (let node: Element | null = shape; node && node.localName !== "symbol" && node.localName !== "svg"; node = node.parentElement) {
+      for (
+        let node: Element | null = shape;
+        node && node.localName !== "symbol" && node.localName !== "svg";
+        node = node.parentElement
+      ) {
         const value = node.getAttribute(name);
         if (value !== null) return value;
       }
@@ -633,15 +698,21 @@ export function rasterize(
     if (isVisibleColour(stroke) && !stroke.startsWith("url(") && strokeWidth > 0) {
       ctx.strokeStyle = stroke;
       ctx.lineWidth = strokeWidth;
-      ctx.lineCap = (paint("stroke-linecap", style.strokeLinecap, hostStyle?.strokeLinecap) || "butt") as CanvasLineCap;
-      ctx.lineJoin = (paint("stroke-linejoin", style.strokeLinejoin, hostStyle?.strokeLinejoin) || "miter") as CanvasLineJoin;
+      ctx.lineCap = (paint("stroke-linecap", style.strokeLinecap, hostStyle?.strokeLinecap) ||
+        "butt") as CanvasLineCap;
+      ctx.lineJoin = (paint("stroke-linejoin", style.strokeLinejoin, hostStyle?.strokeLinejoin) ||
+        "miter") as CanvasLineJoin;
       const pathLength = parseFloat(shape.getAttribute("pathLength") ?? "");
       const unit =
-        pathLength > 0 && "getTotalLength" in shape ? (shape as SVGGeometryElement).getTotalLength() / pathLength : 1;
+        pathLength > 0 && "getTotalLength" in shape
+          ? (shape as SVGGeometryElement).getTotalLength() / pathLength
+          : 1;
       const dashes =
         style.strokeDasharray === "none"
           ? []
-          : splitList(style.strokeDasharray.replace(/\s+(?=[\d.])/g, ",")).map((dash) => (parseFloat(dash) || 0) * unit);
+          : splitList(style.strokeDasharray.replace(/\s+(?=[\d.])/g, ",")).map(
+              (dash) => (parseFloat(dash) || 0) * unit,
+            );
       if (dashes.length && dashes.some((dash) => dash > 0)) {
         ctx.setLineDash(dashes);
         ctx.lineDashOffset = (parseFloat(style.strokeDashoffset) || 0) * unit;
@@ -724,7 +795,9 @@ export function rasterize(
   // An element coloured through an SVG mask (icons): its background colour, in the mask's shapes.
   const drawMasked = (style: CSSStyleDeclaration, box: DOMRect) => {
     const webkit = style as unknown as Record<string, string | undefined>;
-    const mask = maskSvg(style.maskImage && style.maskImage !== "none" ? style.maskImage : (webkit.webkitMaskImage ?? ""));
+    const mask = maskSvg(
+      style.maskImage && style.maskImage !== "none" ? style.maskImage : (webkit.webkitMaskImage ?? ""),
+    );
     if (!mask) return false;
     const colour = style.backgroundColor;
     if (!isVisibleColour(colour)) return true;
@@ -745,7 +818,11 @@ export function rasterize(
     clip.rect(box.left, box.top, box.width, box.height);
     ctx.clip(clip);
     let count = 0;
-    for (let y = down ? y0 - Math.ceil((y0 - box.top) / tileH) * tileH : y0; y < box.bottom && count < 400; y += tileH) {
+    for (
+      let y = down ? y0 - Math.ceil((y0 - box.top) / tileH) * tileH : y0;
+      y < box.bottom && count < 400;
+      y += tileH
+    ) {
       for (
         let x = across ? x0 - Math.ceil((x0 - box.left) / tileW) * tileW : x0;
         x < box.right && count < 400;
@@ -793,7 +870,9 @@ export function rasterize(
       const turn = /(-?[\d.]+)(deg|turn|rad)$/.exec(style.rotate);
       if (turn && !/^[xy]\s/.test(style.rotate)) {
         const value = parseFloat(turn[1]);
-        matrix.rotateSelf(turn[2] === "turn" ? value * 360 : turn[2] === "rad" ? (value * 180) / Math.PI : value);
+        matrix.rotateSelf(
+          turn[2] === "turn" ? value * 360 : turn[2] === "rad" ? (value * 180) / Math.PI : value,
+        );
       }
     }
     if (style.scale && style.scale !== "none") {
@@ -820,8 +899,10 @@ export function rasterize(
     )
       return;
     const style = getComputedStyle(element);
-    if (style.display === "none" || (style.visibility === "hidden" && !element.closest("[data-unprinted]"))) return;
-    const transform = element instanceof HTMLElement || element instanceof SVGSVGElement ? transformOf(style) : null;
+    if (style.display === "none" || (style.visibility === "hidden" && !element.closest("[data-unprinted]")))
+      return;
+    const transform =
+      element instanceof HTMLElement || element instanceof SVGSVGElement ? transformOf(style) : null;
     if (!transform) {
       drawBox(element, style);
       return;
@@ -974,7 +1055,12 @@ export function rasterize(
       }
       // Dot leaders between the first and last child of a flex row (as in a table of contents).
       const after = getComputedStyle(element, "::after");
-      if (style.display === "flex" && after.content !== "none" && after.borderBottomStyle === "dotted" && element.children.length >= 2) {
+      if (
+        style.display === "flex" &&
+        after.content !== "none" &&
+        after.borderBottomStyle === "dotted" &&
+        element.children.length >= 2
+      ) {
         const first = element.children[0];
         const firstRect = first.getClientRects()[0];
         const lastRect = element.children[element.children.length - 1].getClientRects()[0];
@@ -1020,7 +1106,8 @@ export function rasterize(
       const at = box.top + box.height * crease;
       ctx.save();
       ctx.beginPath();
-      if (element.classList.contains("masthead__half--top")) ctx.rect(0, box.top - box.height, width, at - (box.top - box.height));
+      if (element.classList.contains("masthead__half--top"))
+        ctx.rect(0, box.top - box.height, width, at - (box.top - box.height));
       else ctx.rect(0, at, width, box.height * 2);
       ctx.clip();
     }
@@ -1075,7 +1162,8 @@ export function rasterize(
       target.globalCompositeOperation = "source-over";
       target.clearRect(0, 0, pixelW, pixelH);
       target.setTransform(scale, 0, 0, scale, -box.left * scale, -box.top * scale);
-      target.globalCompositeOperation = style.getPropertyValue("--overprint").trim() === "screen" ? "screen" : "multiply";
+      target.globalCompositeOperation =
+        style.getPropertyValue("--overprint").trim() === "screen" ? "screen" : "multiply";
     }
     const positions = solid ? [] : splitList(style.backgroundPosition);
     const sizes = solid ? [] : splitList(style.backgroundSize);
@@ -1096,22 +1184,32 @@ export function rasterize(
       if (pattern) {
         pattern.setTransform(
           new DOMMatrix()
-            .translate(box.left + lengthOf(posX, box.width - tileW), box.top + lengthOf(posY, box.height - tileH))
+            .translate(
+              box.left + lengthOf(posX, box.width - tileW),
+              box.top + lengthOf(posY, box.height - tileH),
+            )
             .scale(tileW / tile.width, tileH / tile.height),
         );
         target.fillStyle = pattern;
         target.fillRect(box.left, box.top, box.width, box.height);
       }
     }
-    if (!single && scratch) ctx.drawImage(scratch, 0, 0, pixelW, pixelH, box.left, box.top, pixelW / scale, pixelH / scale);
+    if (!single && scratch)
+      ctx.drawImage(scratch, 0, 0, pixelW, pixelH, box.left, box.top, pixelW / scale, pixelH / scale);
   };
 
   // Text that CSS puts in an empty element's ::before (`content: "…"`).
-  const drawGeneratedText = (element: Element, style: CSSStyleDeclaration, pseudo: CSSStyleDeclaration, box: DOMRect) => {
+  const drawGeneratedText = (
+    element: Element,
+    style: CSSStyleDeclaration,
+    pseudo: CSSStyleDeclaration,
+    box: DOMRect,
+  ) => {
     const text = /^"([\s\S]*)"$/.exec(pseudo.content)?.[1];
     if (!text?.trim() || element.children.length > 0 || (element.textContent ?? "").trim()) return;
     ctx.font = fontOf(pseudo);
-    if (spacingSupported) ctx.letterSpacing = pseudo.letterSpacing === "normal" ? "0px" : pseudo.letterSpacing;
+    if (spacingSupported)
+      ctx.letterSpacing = pseudo.letterSpacing === "normal" ? "0px" : pseudo.letterSpacing;
     ctx.fillStyle = pseudo.color;
     ctx.textBaseline = "alphabetic";
     const metrics = ctx.measureText("Hg");

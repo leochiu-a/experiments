@@ -86,7 +86,9 @@ a {
   line-height: 1;
   text-transform: uppercase;
   white-space: nowrap;
-  font-feature-settings: 'ss02' 1, 'zero' 1;
+  font-feature-settings:
+    "ss02" 1,
+    "zero" 1;
 }
 
 .corner {
@@ -147,7 +149,9 @@ a {
   line-height: 1;
   text-transform: uppercase;
   white-space: nowrap;
-  font-feature-settings: 'ss02' 1, 'zero' 1;
+  font-feature-settings:
+    "ss02" 1,
+    "zero" 1;
   transition:
     background-color 0.2s ease-in-out,
     color 0.2s ease-in-out;
@@ -207,7 +211,9 @@ a {
   font-size: calc(6 * var(--px));
   line-height: 1;
   vertical-align: baseline;
-  font-feature-settings: 'ss06' 1, 'ss03' 1;
+  font-feature-settings:
+    "ss06" 1,
+    "ss03" 1;
 }
 
 .pill-dot {
@@ -240,7 +246,7 @@ a {
 }
 
 .view-switch-item::after {
-  content: '';
+  content: "";
   position: absolute;
   left: 0;
   right: 0;
@@ -283,7 +289,7 @@ a {
 
 .ruler-track::before,
 .ruler-track::after {
-  content: '';
+  content: "";
   position: absolute;
   z-index: 1;
   top: 0;
@@ -315,7 +321,7 @@ a {
   left: 0;
   margin-top: calc(-1 * var(--cap-mono));
   transform: translateX(-50%);
-  font-feature-settings: 'ss03' 1;
+  font-feature-settings: "ss03" 1;
 }
 
 .ruler-tick {
@@ -368,7 +374,9 @@ a {
   font-weight: 500;
   font-size: calc(10 * var(--px));
   line-height: 1;
-  font-feature-settings: 'ss02' 1, 'zero' 1;
+  font-feature-settings:
+    "ss02" 1,
+    "zero" 1;
 }
 
 .line {
@@ -439,7 +447,9 @@ a {
   line-height: 1;
   letter-spacing: 0;
   white-space: nowrap;
-  font-feature-settings: 'ss02' 1, 'zero' 1;
+  font-feature-settings:
+    "ss02" 1,
+    "zero" 1;
 }
 
 .load {
@@ -800,7 +810,7 @@ a {
 }
 
 .work-close::after {
-  content: '';
+  content: "";
   position: absolute;
   left: 0;
   right: 0;
@@ -879,8 +889,8 @@ a {
     display: none;
   }
 
-  .view-switch [data-view='orbit'],
-  .view-switch span:has(+ [data-view='orbit']) {
+  .view-switch [data-view="orbit"],
+  .view-switch span:has(+ [data-view="orbit"]) {
     display: none;
   }
 

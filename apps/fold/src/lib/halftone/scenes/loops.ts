@@ -92,7 +92,12 @@ export const correct: Painter = (ctx, width, height, plate, pose) => {
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
   if (strike > 0)
-    ctx.fillRect(wordX - size * 0.035, wordY + wordH / 2 - height * 0.022, (wordW + size * 0.07) * strike, height * 0.044);
+    ctx.fillRect(
+      wordX - size * 0.035,
+      wordY + wordH / 2 - height * 0.022,
+      (wordW + size * 0.07) * strike,
+      height * 0.044,
+    );
   if (write <= 0) return;
 
   // The caret, then the new word written in a wave above the line.
@@ -110,7 +115,8 @@ export const correct: Painter = (ctx, width, height, plate, pose) => {
   for (let step = 0; step <= 40; step += 1) {
     const d = (step / 40) * written;
     const x = penX + d;
-    const y = height * 0.42 - Math.sin((d / size) * 58) * height * 0.045 - Math.sin((d / size) * 21) * height * 0.012;
+    const y =
+      height * 0.42 - Math.sin((d / size) * 58) * height * 0.045 - Math.sin((d / size) * 21) * height * 0.012;
     if (step === 0) ctx.moveTo(x, y);
     else ctx.lineTo(x, y);
   }
@@ -359,7 +365,8 @@ export const links: Painter = (ctx, width, height, plate, pose) => {
   const time = pose ? pose.open : 0.7;
   const pageW = Math.min(width * 0.125, height * 0.3);
   const pageH = pageW * 1.3;
-  const drawn = (link: number) => clamp01(link < 0 ? (time - 0.02) / 0.02 : (time - 0.05 - link * 0.085) / 0.1);
+  const drawn = (link: number) =>
+    clamp01(link < 0 ? (time - 0.02) / 0.02 : (time - 0.05 - link * 0.085) / 0.1);
   const erased = clamp01((time - 0.84) / 0.13);
   const corner = (page: number): [number, number] => [
     width * LINK_PAGES[page][0] - pageW / 2,
@@ -432,10 +439,16 @@ export const tag: Painter = (ctx, width, height, plate, pose) => {
     ctx.fillRect(0, 0, width, height);
     typeRows(ctx, width, height, [0.09, 0.24, 0.71, 0.86], 23, 0.28, 0.075);
     ctx.fillStyle = tone(0.28);
-    wordRun(ctx, width * 0.06, width * 0.94, wordY + wordH * 0.12, height * 0.075, Math.min(width, height * 2.4), 29, [
-      wordX - margin,
-      wordX + wordW + margin,
-    ]);
+    wordRun(
+      ctx,
+      width * 0.06,
+      width * 0.94,
+      wordY + wordH * 0.12,
+      height * 0.075,
+      Math.min(width, height * 2.4),
+      29,
+      [wordX - margin, wordX + wordW + margin],
+    );
     // The word, sheared over as it turns italic.
     const lean = wordH * 0.42 * italic;
     ctx.fillStyle = tone(0.9);
@@ -487,7 +500,8 @@ export const leads: Painter = (ctx, width, height, plate, pose) => {
       gap: smooth(goingIn / 0.5) - smooth((goingOut - 0.55) / 0.45),
     };
   });
-  let y = (height - (5 * pitch - (pitch - body) + strips.reduce((sum, strip) => sum + leadH * strip.gap, 0))) / 2;
+  let y =
+    (height - (5 * pitch - (pitch - body) + strips.reduce((sum, strip) => sum + leadH * strip.gap, 0))) / 2;
   if (plate === "k") {
     ctx.fillStyle = tone(0.03);
     ctx.fillRect(0, 0, width, height);
@@ -495,7 +509,15 @@ export const leads: Painter = (ctx, width, height, plate, pose) => {
   for (let line = 0; line < 5; line += 1) {
     if (plate === "k") {
       ctx.fillStyle = tone(0.88);
-      wordRun(ctx, left, left + measure * (line === 4 ? 0.62 : 1), y, body, Math.min(width, height * 2.4), 31 + line * 7);
+      wordRun(
+        ctx,
+        left,
+        left + measure * (line === 4 ? 0.62 : 1),
+        y,
+        body,
+        Math.min(width, height * 2.4),
+        31 + line * 7,
+      );
     }
     y += pitch;
     const strip = strips[line];
@@ -535,15 +557,22 @@ export const paste: Painter = (ctx, width, height, plate, pose) => {
   const from = back ? lower : upper;
   const to = back ? upper : lower;
   const x = from[0] + (to[0] - from[0]) * travel;
-  const y = from[1] + (to[1] - from[1]) * travel - height * 0.035 * lift - Math.sin(Math.PI * travel) * height * 0.05;
+  const y =
+    from[1] + (to[1] - from[1]) * travel - height * 0.035 * lift - Math.sin(Math.PI * travel) * height * 0.05;
 
   if (plate === "k") {
     ctx.fillStyle = tone(0.03);
     ctx.fillRect(0, 0, width, height);
     typeRows(ctx, width, height, [0.09, 0.38, 0.59, 0.88], 41, 0.3, 0.085);
     ctx.fillStyle = tone(0.3);
-    wordRun(ctx, width * 0.06, width * 0.94, upper[1], wordH, runSize, 43, [upper[0] - margin, upper[0] + wordW + margin]);
-    wordRun(ctx, width * 0.06, width * 0.94, lower[1], wordH, runSize, 47, [lower[0] - margin, lower[0] + wordW + margin]);
+    wordRun(ctx, width * 0.06, width * 0.94, upper[1], wordH, runSize, 43, [
+      upper[0] - margin,
+      upper[0] + wordW + margin,
+    ]);
+    wordRun(ctx, width * 0.06, width * 0.94, lower[1], wordH, runSize, 47, [
+      lower[0] - margin,
+      lower[0] + wordW + margin,
+    ]);
     castShadow(ctx, 0.5 * lift, height * 0.06 * lift, height * 0.012 * lift, height * 0.05 * lift);
     ctx.fillStyle = tone(0.9);
     ctx.fillRect(x, y, wordW, wordH);

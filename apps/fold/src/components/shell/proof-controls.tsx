@@ -1,5 +1,11 @@
 import type { MouseEvent, ReactNode } from "react";
-import { announceProof, rootMs, saveProof, useRootProof, type ProofSettings } from "@/components/shell/proof-settings";
+import {
+  announceProof,
+  rootMs,
+  saveProof,
+  useRootProof,
+  type ProofSettings,
+} from "@/components/shell/proof-settings";
 
 /** The review panel: a link in it closes it, and reloads a page that is already open. */
 export function ProoferPanel({ children }: { children: ReactNode }) {
@@ -28,7 +34,10 @@ function apply(change: () => void, saved: ProofSettings) {
 // The settings to try, written to <html> as the pre-paint script in layout.tsx does.
 export function ProofControls() {
   const edition = useRootProof(() => root().dataset.edition ?? "", "");
-  const pitch = useRootProof(() => getComputedStyle(root()).getPropertyValue("--dot-pitch").trim() || "6", "6");
+  const pitch = useRootProof(
+    () => getComputedStyle(root()).getPropertyValue("--dot-pitch").trim() || "6",
+    "6",
+  );
   const turnStyle = useRootProof(() => root().dataset.turnStyle ?? "", "");
   const turn = useRootProof(() => String(rootMs("--t-turn") || 1300), "1300");
   const lattice = useRootProof(() => root().hasAttribute("data-lattice"), false);
@@ -42,10 +51,13 @@ export function ProofControls() {
           data-proof="edition"
           value={edition}
           onChange={({ target: { value } }) =>
-            apply(() => {
-              if (value) root().dataset.edition = value;
-              else delete root().dataset.edition;
-            }, { edition: value })
+            apply(
+              () => {
+                if (value) root().dataset.edition = value;
+                else delete root().dataset.edition;
+              },
+              { edition: value },
+            )
           }
         >
           <option value="">As the device asks</option>
@@ -77,10 +89,13 @@ export function ProofControls() {
           data-proof="turnstyle"
           value={turnStyle}
           onChange={({ target: { value } }) =>
-            apply(() => {
-              if (value) root().dataset.turnStyle = value;
-              else delete root().dataset.turnStyle;
-            }, { turnStyle: value })
+            apply(
+              () => {
+                if (value) root().dataset.turnStyle = value;
+                else delete root().dataset.turnStyle;
+              },
+              { turnStyle: value },
+            )
           }
         >
           <option value="">Facing the paper (in use)</option>

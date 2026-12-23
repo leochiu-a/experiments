@@ -1,9 +1,9 @@
-import { bezier } from './ease.js';
+import { bezier } from "./ease.js";
 
 const { gsap } = window;
 
 const TILE_ORDER = [20, 19, 2, 12, 8, 18, 3, 9, 14, 13, 5, 16, 10, 1, 6, 11, 4, 17, 15, 7];
-const WORK_CELLS = { '0,0': 0, '-1,-1': 1, '2,1': 2, '1,-2': 3, '-2,2': 4 };
+const WORK_CELLS = { "0,0": 0, "-1,-1": 1, "2,1": 2, "1,-2": 3, "-2,2": 4 };
 const SEGMENTS = 32;
 
 export const PARAMS = {
@@ -20,7 +20,7 @@ const iLerp = (a, b, v) => Math.min(Math.max((v - a) / (b - a), 0), 1);
 const lerp = (a, b, t) => a * (1 - t) + b * t;
 
 export function shouldPreload() {
-  return !document.documentElement.classList.contains('is-preloaded');
+  return !document.documentElement.classList.contains("is-preloaded");
 }
 
 export async function loadBytes(srcs, onProgress) {
@@ -47,7 +47,7 @@ export async function loadBytes(srcs, onProgress) {
     srcs.map(async (src, i) => {
       try {
         const response = await fetch(src);
-        const length = Number(response.headers.get('content-length')) || 0;
+        const length = Number(response.headers.get("content-length")) || 0;
         total[i] = length;
         known[i] = true;
         report();
@@ -67,7 +67,7 @@ export async function loadBytes(srcs, onProgress) {
           report();
         }
         finished[i] = true;
-        const type = response.headers.get('content-type') || '';
+        const type = response.headers.get("content-type") || "";
         return URL.createObjectURL(new Blob(chunks, { type }));
       } catch {
         known[i] = finished[i] = true;
@@ -144,14 +144,14 @@ function program(gl, vs, fs) {
     const { name } = gl.getActiveUniform(p, i);
     u[name] = gl.getUniformLocation(p, name);
   }
-  return { p, u, position: gl.getAttribLocation(p, 'position') };
+  return { p, u, position: gl.getAttribLocation(p, "position") };
 }
 
 export class Preloader {
   constructor({ root, renderer, media, overlay }) {
     this.root = root;
-    this.no = root.querySelector('[data-load-no]');
-    this.bg = root.querySelector('[data-load-bg]');
+    this.no = root.querySelector("[data-load-no]");
+    this.bg = root.querySelector("[data-load-bg]");
     this.renderer = renderer;
     this.gl = renderer.gl;
     this.media = media;
@@ -184,7 +184,8 @@ export class Preloader {
     const half = Math.floor(cols / 2);
     this.cells = [];
     for (let r = -rows; r <= rows; r++) {
-      for (let c = -half; c < cols - half; c++) this.cells.push({ c, r, work: 0, centre: c === 0 && r === 0 });
+      for (let c = -half; c < cols - half; c++)
+        this.cells.push({ c, r, work: 0, centre: c === 0 && r === 0 });
     }
   }
 
@@ -222,15 +223,15 @@ export class Preloader {
     this.active = true;
     this.progress = 0;
     gsap.set(this.bg, { opacity: 0 });
-    this.root.style.pointerEvents = 'none';
+    this.root.style.pointerEvents = "none";
     this.timeline = gsap.timeline({
       onComplete: () => {
         this.active = false;
         onDone();
       },
     });
-    this.timeline.to(this.no, { autoAlpha: 0, duration: 1, ease: 'power2' }, 0);
-    this.timeline.to(this, { progress: 1, duration: PARAMS.duration, ease: 'none' }, 0);
+    this.timeline.to(this.no, { autoAlpha: 0, duration: 1, ease: "power2" }, 0);
+    this.timeline.to(this, { progress: 1, duration: PARAMS.duration, ease: "none" }, 0);
     cues.forEach(([at, fn]) => this.timeline.call(fn, null, at * PARAMS.duration));
   }
 
@@ -281,7 +282,13 @@ export class Preloader {
         mx = 1;
       }
       gl.bindTexture(gl.TEXTURE_2D, (m.uploaded && m.texture) || this.renderer.blank);
-      gl.uniform4f(this.prog.u.uCell, cell.c * this.pitch.x + pan - w / 2, cell.r * this.pitch.y - h / 2, w, h);
+      gl.uniform4f(
+        this.prog.u.uCell,
+        cell.c * this.pitch.x + pan - w / 2,
+        cell.r * this.pitch.y - h / 2,
+        w,
+        h,
+      );
       gl.uniform2f(this.prog.u.uCover, mx, my);
       gl.uniform1f(this.prog.u.uScale, cell.centre ? lerp(1, m.zoom, zoom) : 1);
       gl.uniform1f(this.prog.u.uOverlayOpacity, cell.centre ? lerp(0, this.overlay.opacity, zoom) : 0);
@@ -294,11 +301,11 @@ export class Preloader {
 
 export function maskUI(elements) {
   return elements.map((el) => {
-    const inner = document.createElement('span');
-    inner.className = 'ui-in';
+    const inner = document.createElement("span");
+    inner.className = "ui-in";
     while (el.firstChild) inner.appendChild(el.firstChild);
     el.appendChild(inner);
-    el.classList.add('ui-mask');
+    el.classList.add("ui-mask");
     gsap.set(inner, { yPercent: 110 });
     return inner;
   });
@@ -310,12 +317,12 @@ export function revealUI(inners, delay, onDone) {
   gsap.to(inners, {
     yPercent: 0,
     duration: 1.5,
-    ease: 'expo.out',
+    ease: "expo.out",
     delay,
     stagger: total * 0.05,
     onComplete: () => {
       inners.forEach((inner) => {
-        if (gsap.getProperty(inner, 'yPercent') === 0) inner.parentElement.classList.remove('ui-mask');
+        if (gsap.getProperty(inner, "yPercent") === 0) inner.parentElement.classList.remove("ui-mask");
       });
       if (onDone) onDone();
     },

@@ -156,7 +156,8 @@ export function useRoll(at: RollPath | null) {
         // On to the next page over a press run: glide down the run at the press's pace.
         const run = pressRun(views[index]);
         const overRun =
-          (index === current + 1 || (index === current && run !== null && run.getBoundingClientRect().bottom > 2)) &&
+          (index === current + 1 ||
+            (index === current && run !== null && run.getBoundingClientRect().bottom > 2)) &&
           url.hash.length <= 1 &&
           run !== null &&
           run.offsetHeight > 0;

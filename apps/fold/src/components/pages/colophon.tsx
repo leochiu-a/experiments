@@ -9,17 +9,13 @@ export function ColophonPage() {
       <div className="pressrun" data-pressrun="line" aria-hidden="true" />
       {/* Where this page is cut from the one before it on the roll. The first page on the roll has none (global.css). */}
       <div className="cutline agate" aria-hidden="true">
-        <span>
-          Cut
-        </span>
+        <span>Cut</span>
         <span className="cutline__rule" />
         <svg className="reg">
           <use href="#reg" />
         </svg>
         <span className="cutline__rule" />
-        <span>
-          Last page Colophon
-        </span>
+        <span>Last page Colophon</span>
       </div>
       {/* Every page carries its own colour bar at its head, as each page on a web does. */}
       <div className="press-margin">
@@ -28,57 +24,43 @@ export function ColophonPage() {
             <li>
               <a href={withBase("/")} data-story="fold">
                 <span className="patch patch--k" />
-                <span className="label">
-                  Fold
-                </span>
+                <span className="label">Fold</span>
               </a>
             </li>
             <li>
               <a href={withBase("/web/")} data-story="web">
                 <span className="patch patch--c" />
-                <span className="label">
-                  Web
-                </span>
+                <span className="label">Web</span>
               </a>
             </li>
             <li>
               <a href={withBase("/markup/")} data-story="markup">
                 <span className="patch patch--m" />
-                <span className="label">
-                  Markup
-                </span>
+                <span className="label">Markup</span>
               </a>
             </li>
             <li>
               <a href={withBase("/leading/")} data-story="leading">
                 <span className="patch patch--y" />
-                <span className="label">
-                  Leading
-                </span>
+                <span className="label">Leading</span>
               </a>
             </li>
             <li>
               <a href={withBase("/cut-and-paste/")} data-story="cut-and-paste">
                 <span className="patch patch--cm" />
-                <span className="label">
-                  Cut and paste
-                </span>
+                <span className="label">Cut and paste</span>
               </a>
             </li>
             <li>
               <a href={withBase("/puzzles/")} data-story="puzzles">
                 <span className="patch patch--cy" />
-                <span className="label">
-                  Puzzles
-                </span>
+                <span className="label">Puzzles</span>
               </a>
             </li>
             <li>
               <a href={withBase("/colophon/")} aria-current="page" data-story="colophon">
                 <span className="patch patch--my" />
-                <span className="label">
-                  Colophon
-                </span>
+                <span className="label">Colophon</span>
               </a>
             </li>
           </ul>
@@ -98,9 +80,7 @@ export function ColophonPage() {
           <a className="folio__name" href={withBase("/")}>
             The Fold
           </a>
-          <span>
-            Last page · Colophon
-          </span>
+          <span>Last page · Colophon</span>
           <a href={withBase("/")}>
             <span className="manicule" aria-hidden="true">
               ☜
@@ -113,22 +93,13 @@ export function ColophonPage() {
         {/* The last screen. It is laid out to be folded: what is above the middle is what shows when it is (scripts/lastcopy.ts). */}
         <LastCopy>
           <div className="lastcopy__half">
-            <p className="label">
-              The last copy
-            </p>
-            <p className="lastcopy__mast">
-              The Fold
-            </p>
-            <p className="dek">
-              The run is over
-            </p>
+            <p className="label">The last copy</p>
+            <p className="lastcopy__mast">The Fold</p>
+            <p className="dek">The run is over</p>
           </div>
           <div className="lastcopy__half">
             <p className="agate lastcopy__by">
-              <b>
-                Made by
-              </b>
-              {" "}
+              <b>Made by</b>{" "}
               <a href="https://itsoffbrand.com" target="_blank" rel="noopener">
                 OFF+BRAND.
               </a>

@@ -1,5 +1,12 @@
 import { SiteBar } from "@experiments/site-bar";
-import { createRootRoute, HeadContent, Outlet, ScriptOnce, Scripts, useLocation } from "@tanstack/react-router";
+import {
+  createRootRoute,
+  HeadContent,
+  Outlet,
+  ScriptOnce,
+  Scripts,
+  useLocation,
+} from "@tanstack/react-router";
 import "@fontsource-variable/hanken-grotesk/wght.css";
 import "@fontsource/dm-mono/500.css";
 import "@fontsource-variable/cormorant/wght.css";
@@ -28,7 +35,13 @@ export const Route = createRootRoute({
     links: [
       { rel: "icon", href: `${BASE_PATH}/favicon.svg`, type: "image/svg+xml" },
       // The original preloads its three faces: the page waits for them before it sets any text.
-      ...[grotesk, mono, cormorant].map((href) => ({ rel: "preload", href, as: "font", type: "font/woff2", crossOrigin: "anonymous" as const })),
+      ...[grotesk, mono, cormorant].map((href) => ({
+        rel: "preload",
+        href,
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous" as const,
+      })),
     ],
   }),
   component: RootDocument,
@@ -46,7 +59,9 @@ function RootDocument() {
     <html lang="en" suppressHydrationWarning>
       <head>
         {/* Once, before the first paint. Not a head `scripts` entry: those run again on client navigation. */}
-        <ScriptOnce>{prePaintScript(notFound ? "not-found" : PAGES[path], notFound, path === "/")}</ScriptOnce>
+        <ScriptOnce>
+          {prePaintScript(notFound ? "not-found" : PAGES[path], notFound, path === "/")}
+        </ScriptOnce>
         <HeadContent />
       </head>
       <body>

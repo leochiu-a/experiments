@@ -18,14 +18,28 @@ const SECTIONS = [
 // The oven: header and rail turn light.
 const DARK = [7.2, 8.75];
 // When each section's big number shows.
-const NUM_VISIBLE: Record<string, [number, number]> = { "01": [0, 0.9], "03": [3.7, 5.3], "05": [7.45, 8.35], "06": [9.1, 99] };
+const NUM_VISIBLE: Record<string, [number, number]> = {
+  "01": [0, 0.9],
+  "03": [3.7, 5.3],
+  "05": [7.45, 8.35],
+  "06": [9.1, 99],
+};
 
 // Timeline position → frame, keyed to what happens in the clips:
 // 0 the egg cracks / 1.6 flour falls / 3.4 the rolling pin / 5.6 rolled into a croissant / 6.9 it floats
 // 7.0 flies to the oven / 7.35 lands on the tray / 8.45 baked / 8.7 white flash / 9.0 on the plate / 9.8 end
 const KEYS: [number, number][] = [
-  [0, 0], [1.6, 60], [3.4, 240], [5.6, 362], [6.9, 471],
-  [7.0, 472], [7.35, 490], [8.45, 585], [8.7, 599], [9.0, 616], [9.8, FRAME_COUNT - 1],
+  [0, 0],
+  [1.6, 60],
+  [3.4, 240],
+  [5.6, 362],
+  [6.9, 471],
+  [7.0, 472],
+  [7.35, 490],
+  [8.45, 585],
+  [8.7, 599],
+  [9.0, 616],
+  [9.8, FRAME_COUNT - 1],
 ];
 
 const Squiggle = ({ d }: { d: string }) => (
@@ -62,7 +76,11 @@ export function Story() {
       }
 
       // 01: the opening copy leaves once the egg cracks.
-      tl.to(".c1-title", { opacity: 0, y: -30, duration: 0.55 }, 0.85).to(".c1-side", { opacity: 0, y: 20, duration: 0.45 }, 0.85);
+      tl.to(".c1-title", { opacity: 0, y: -30, duration: 0.55 }, 0.85).to(
+        ".c1-side",
+        { opacity: 0, y: 20, duration: 0.45 },
+        0.85,
+      );
 
       // 03: rolling out.
       tl.to(".vignette.left", { opacity: 1, duration: 0.4 }, 3.6)
@@ -99,11 +117,21 @@ export function Story() {
         const range = NUM_VISIBLE[id];
         num.textContent = id;
         num.classList.toggle("light", id === "05");
-        gsap.to(num, { opacity: range && t >= range[0] && t <= range[1] ? 1 : 0, duration: 0.3, overwrite: true });
+        gsap.to(num, {
+          opacity: range && t >= range[0] && t <= range[1] ? 1 : 0,
+          duration: 0.3,
+          overwrite: true,
+        });
         document.documentElement.toggleAttribute("data-dark", t >= DARK[0] && t <= DARK[1]);
       };
 
-      trigger = ScrollTrigger.create({ trigger: root, start: "top top", end: "bottom bottom", scrub: 0.6, animation: tl });
+      trigger = ScrollTrigger.create({
+        trigger: root,
+        start: "top top",
+        end: "bottom bottom",
+        scrub: 0.6,
+        animation: tl,
+      });
       tl.eventCallback("onUpdate", syncUI);
       syncUI();
 
@@ -141,7 +169,11 @@ export function Story() {
 
       <section className="story" ref={story}>
         <div className="stage">
-          <canvas className="seq" role="img" aria-label="An egg, butter and flour become croissant dough, then a croissant baked and served" />
+          <canvas
+            className="seq"
+            role="img"
+            aria-label="An egg, butter and flour become croissant dough, then a croissant baked and served"
+          />
           <div className="vignette left" />
           <div className="vignette dark" />
 
@@ -157,7 +189,8 @@ export function Story() {
           </div>
           <div className="copy c1-side" style={{ opacity: 1 }}>
             <p className="lede">
-              Small-batch dough made from honest ingredients and plenty of patience. Our day begins hours before the city wakes.
+              Small-batch dough made from honest ingredients and plenty of patience. Our day begins hours
+              before the city wakes.
             </p>
             <a className="btn" href="#">
               Order pastries <span>→</span>
@@ -171,7 +204,10 @@ export function Story() {
               <br />
               LAYERS.
             </h2>
-            <p className="lede">Cold butter, folded in three, then three times again, so every croissant holds eighty-one paper-thin layers.</p>
+            <p className="lede">
+              Cold butter, folded in three, then three times again, so every croissant holds eighty-one
+              paper-thin layers.
+            </p>
           </div>
 
           <div className="copy c5">
@@ -181,7 +217,10 @@ export function Story() {
               <br />
               FLAKY.
             </h2>
-            <p className="lede">Eighteen minutes at two hundred and ten degrees, until the crust shatters and the centre stays soft.</p>
+            <p className="lede">
+              Eighteen minutes at two hundred and ten degrees, until the crust shatters and the centre stays
+              soft.
+            </p>
           </div>
 
           <div className="note n1">
@@ -221,7 +260,9 @@ export function Story() {
               <br />
               FLAKIER.
             </h2>
-            <p className="lede">Better flour, longer rests, a little more time. You can taste the difference in every bite.</p>
+            <p className="lede">
+              Better flour, longer rests, a little more time. You can taste the difference in every bite.
+            </p>
             <a className="btn" href="#">
               Find your bake <span>→</span>
             </a>

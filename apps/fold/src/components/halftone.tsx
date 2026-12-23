@@ -96,7 +96,10 @@ export function Halftone({ scene, duo, pitch, loop, label }: HalftoneProps) {
     let stop: (() => void) | undefined;
     if (loop) stop = runLoop(canvas, loop);
     else if (scene === "front") stop = driveFront(canvas);
-    else if (DESK_FIGURES.has(scene) && !canvas.closest("[data-taxi-view]")?.querySelector(".sheet[data-reels]"))
+    else if (
+      DESK_FIGURES.has(scene) &&
+      !canvas.closest("[data-taxi-view]")?.querySelector(".sheet[data-reels]")
+    )
       stop = driveDesk(canvas);
     return () => {
       stop?.();

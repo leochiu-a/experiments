@@ -1,4 +1,4 @@
-import { createProgram } from './gl.js';
+import { createProgram } from "./gl.js";
 
 const VERTEX = `
 attribute vec2 position;
@@ -119,7 +119,24 @@ function grid() {
 function perspective(fovY, aspect, near, far) {
   const f = 1 / Math.tan(fovY / 2);
   const nf = 1 / (near - far);
-  return new Float32Array([f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) * nf, -1, 0, 0, 2 * far * near * nf, 0]);
+  return new Float32Array([
+    f / aspect,
+    0,
+    0,
+    0,
+    0,
+    f,
+    0,
+    0,
+    0,
+    0,
+    (far + near) * nf,
+    -1,
+    0,
+    0,
+    2 * far * near * nf,
+    0,
+  ]);
 }
 
 export const CAMERA_Z = 600;
@@ -130,9 +147,9 @@ export class ProjectOpen {
     this.overlay = overlay;
     const gl = (this.gl = renderer.gl);
     this.p = createProgram(gl, VERTEX, FRAGMENT);
-    this.p.position = gl.getAttribLocation(this.p.program, 'position');
-    this.p.uv = gl.getAttribLocation(this.p.program, 'uv');
-    this.p.start = gl.getAttribLocation(this.p.program, 'aStart');
+    this.p.position = gl.getAttribLocation(this.p.program, "position");
+    this.p.uv = gl.getAttribLocation(this.p.program, "uv");
+    this.p.start = gl.getAttribLocation(this.p.program, "aStart");
     this.startBuffer = gl.createBuffer();
     const { vertices, indices } = grid();
     this.vbo = gl.createBuffer();

@@ -11,10 +11,12 @@ export class SwitchSound {
     this.master = this.ctx.createGain();
     this.master.connect(this.ctx.destination);
     this.load(params.file);
-    const unlock = () => this.ctx.state === 'suspended' && this.ctx.resume().catch(() => {});
-    window.addEventListener('pointerdown', unlock, { passive: true });
-    window.addEventListener('keydown', unlock);
-    document.addEventListener('visibilitychange', () => (document.hidden ? this.ctx.suspend() : this.ctx.resume()).catch(() => {}));
+    const unlock = () => this.ctx.state === "suspended" && this.ctx.resume().catch(() => {});
+    window.addEventListener("pointerdown", unlock, { passive: true });
+    window.addEventListener("keydown", unlock);
+    document.addEventListener("visibilitychange", () =>
+      (document.hidden ? this.ctx.suspend() : this.ctx.resume()).catch(() => {}),
+    );
   }
 
   load(file) {
@@ -30,9 +32,9 @@ export class SwitchSound {
 
   play() {
     if (!this.ctx || !this.params.file) return;
-    const resumed = this.ctx.state === 'suspended' ? this.ctx.resume().catch(() => {}) : Promise.resolve();
+    const resumed = this.ctx.state === "suspended" ? this.ctx.resume().catch(() => {}) : Promise.resolve();
     Promise.all([resumed, this.load(this.params.file)]).then(([, buffer]) => {
-      if (!buffer || this.ctx.state !== 'running') return;
+      if (!buffer || this.ctx.state !== "running") return;
       this.stop();
       const source = this.ctx.createBufferSource();
       source.buffer = buffer;
@@ -59,7 +61,7 @@ export class SwitchSound {
 }
 
 export function playOnClicks(sound) {
-  document.addEventListener('click', (e) => {
-    if (e.target.closest('a[href], button')) sound.play();
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("a[href], button")) sound.play();
   });
 }

@@ -19,7 +19,12 @@ export function LastCopy({ children }: { children: ReactNode }) {
             ☞
           </span>
         </a>
-        <button type="button" className="spike__key" data-endroll-open="" onClick={() => endRoll.current?.openItOut()}>
+        <button
+          type="button"
+          className="spike__key"
+          data-endroll-open=""
+          onClick={() => endRoll.current?.openItOut()}
+        >
           Open it out
         </button>
         <button

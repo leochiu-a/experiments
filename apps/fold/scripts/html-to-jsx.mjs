@@ -12,7 +12,21 @@ const doc = parseDocument(html, {
   decodeEntities: true,
 });
 
-const VOID = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"]);
+const VOID = new Set([
+  "area",
+  "base",
+  "br",
+  "col",
+  "embed",
+  "hr",
+  "img",
+  "input",
+  "link",
+  "meta",
+  "source",
+  "track",
+  "wbr",
+]);
 const RENAME = {
   class: "className",
   for: "htmlFor",
@@ -38,7 +52,22 @@ const RENAME = {
   selected: "defaultSelected",
   focusable: "focusable",
 };
-const BOOLEAN = new Set(["hidden", "inert", "disabled", "open", "defaultChecked", "readOnly", "required", "multiple", "autoPlay", "muted", "loop", "playsInline", "controls", "novalidate"]);
+const BOOLEAN = new Set([
+  "hidden",
+  "inert",
+  "disabled",
+  "open",
+  "defaultChecked",
+  "readOnly",
+  "required",
+  "multiple",
+  "autoPlay",
+  "muted",
+  "loop",
+  "playsInline",
+  "controls",
+  "novalidate",
+]);
 
 const camel = (s) => s.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
 const str = (s) => JSON.stringify(s);
@@ -52,7 +81,11 @@ function styleObject(css) {
       const i = d.indexOf(":");
       const prop = d.slice(0, i).trim();
       const val = d.slice(i + 1).trim();
-      const key = prop.startsWith("--") ? str(prop) : prop.startsWith("-ms-") ? camel(prop.slice(1)) : camel(prop);
+      const key = prop.startsWith("--")
+        ? str(prop)
+        : prop.startsWith("-ms-")
+          ? camel(prop.slice(1))
+          : camel(prop);
       return `${key}: ${str(val)}`;
     });
   return `{{ ${entries.join(", ")} }}`;
@@ -67,7 +100,8 @@ function attrs(el) {
       if (el.name === "select" && k === "value") key = "defaultValue";
       if (el.name === "option" && k === "value") key = "value";
       if (BOOLEAN.has(key) && (v === "" || v === key || v === k)) return key;
-      if (["tabIndex", "colSpan", "rowSpan", "maxLength", "minLength"].includes(key) && /^-?\d+$/.test(v)) return `${key}={${v}}`;
+      if (["tabIndex", "colSpan", "rowSpan", "maxLength", "minLength"].includes(key) && /^-?\d+$/.test(v))
+        return `${key}={${v}}`;
       return `${key}=${str(v)}`;
     })
     .join(" ");

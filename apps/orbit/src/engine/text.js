@@ -1,7 +1,7 @@
-const kernCanvas = document.createElement('canvas').getContext('2d');
+const kernCanvas = document.createElement("canvas").getContext("2d");
 function kerning(font, a, b) {
   kernCanvas.font = font;
-  if ('fontKerning' in kernCanvas) kernCanvas.fontKerning = 'normal';
+  if ("fontKerning" in kernCanvas) kernCanvas.fontKerning = "normal";
   const m = (s) => kernCanvas.measureText(s).width;
   return (m(a + b) - m(a) - m(b)) / 100;
 }
@@ -9,11 +9,11 @@ function kerning(font, a, b) {
 export function splitChars(parent, text, fontFamily) {
   const font = `700 100px "${fontFamily}"`;
   const chars = [...text.toUpperCase()];
-  parent.textContent = '';
+  parent.textContent = "";
   return chars.map((char, i) => {
-    const span = document.createElement('span');
-    span.className = 'ch';
-    span.textContent = char === ' ' ? ' ' : char;
+    const span = document.createElement("span");
+    span.className = "ch";
+    span.textContent = char === " " ? " " : char;
     const next = chars[i + 1];
     if (next) {
       const k = kerning(font, char, next);
@@ -54,7 +54,13 @@ export class ScrubText {
     const u = this.relative(position);
 
     const hidden = Math.abs(u) >= 0.5;
-    if (hidden && this.lastU !== null && Math.abs(this.lastU) >= 0.5 && Math.sign(u) === Math.sign(this.lastU)) return;
+    if (
+      hidden &&
+      this.lastU !== null &&
+      Math.abs(this.lastU) >= 0.5 &&
+      Math.sign(u) === Math.sign(this.lastU)
+    )
+      return;
     this.lastU = u;
 
     const lineY = Math.max(-200, Math.min(200, -u * 200));

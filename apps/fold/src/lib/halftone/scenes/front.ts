@@ -35,7 +35,11 @@ export const front: Painter = (ctx, width, height, plate, pose = FRONT_REST, fac
   const leanSin = Math.sin(lean);
   const originX = width * (0.43 - pose.turn * 0.05);
   const originY = height * (0.81 - open * 0.3);
-  const disc = { x: width * (0.74 + pose.turn * 0.07), y: height * 0.48, r: Math.min(width * 0.26, height * 0.6) };
+  const disc = {
+    x: width * (0.74 + pose.turn * 0.07),
+    y: height * 0.48,
+    r: Math.min(width * 0.26, height * 0.6),
+  };
   const focal = sheetW * 3.2;
 
   const rotate = (x: number, y: number, z: number): Vec3 => {
@@ -70,7 +74,11 @@ export const front: Painter = (ctx, width, height, plate, pose = FRONT_REST, fac
 
   const density = Math.max(1, Math.abs(ctx.getTransform().a) * 1.6);
   /** Draws a page flat into `buffer` (origin at the page's top centre), then maps it onto the picture. */
-  const drawMapped = (map: PageMap, buffer: HTMLCanvasElement, draw: (page: CanvasRenderingContext2D) => void) => {
+  const drawMapped = (
+    map: PageMap,
+    buffer: HTMLCanvasElement,
+    draw: (page: CanvasRenderingContext2D) => void,
+  ) => {
     const bufferW = Math.max(1, Math.ceil(sheetW * density));
     const bufferH = Math.max(1, Math.ceil(sheetH * density));
     if (buffer.width !== bufferW) buffer.width = bufferW;
@@ -99,7 +107,8 @@ export const front: Painter = (ctx, width, height, plate, pose = FRONT_REST, fac
       ctx.restore();
     }
   };
-  const fillPage = (page: CanvasRenderingContext2D) => page.fillRect(-sheetW / 2 - 1, -1, sheetW + 2, sheetH + 2);
+  const fillPage = (page: CanvasRenderingContext2D) =>
+    page.fillRect(-sheetW / 2 - 1, -1, sheetW + 2, sheetH + 2);
 
   const thickness = sheetW * 0.024;
   const lowerPage = plane([0, sheetH, 0], [0, -1, 0]);
@@ -148,7 +157,12 @@ export const front: Painter = (ctx, width, height, plate, pose = FRONT_REST, fac
       page.fillStyle = tone(flapShade.coverage + 0.2);
       for (let column = 0; column < 6; column += 1)
         for (let line = 0; 0.08 + line * 0.05 < 0.94; line += 1)
-          page.fillRect(left + column * measure * 0.17, sheetH * (0.08 + line * 0.05), measure * 0.15, sheetH * 0.02);
+          page.fillRect(
+            left + column * measure * 0.17,
+            sheetH * (0.08 + line * 0.05),
+            measure * 0.15,
+            sheetH * 0.02,
+          );
     } else {
       // The bottom half of the front page, upside down as the flap opens: a picture and four columns.
       page.fillStyle = tone(0.34);

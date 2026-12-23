@@ -1,6 +1,6 @@
-import * as THREE from 'three';
-import { bell, DIVIDER, EASE_HIDE, EASE_SHOW, EASE_SPHERE, EASE_ZOOM, factor } from './gallery.js';
-import { applyY3D, createYMaterial, YModel } from './y3d.js';
+import * as THREE from "three";
+import { bell, DIVIDER, EASE_HIDE, EASE_SHOW, EASE_SPHERE, EASE_ZOOM, factor } from "./gallery.js";
+import { applyY3D, createYMaterial, YModel } from "./y3d.js";
 
 export const RINGS = {
   fov: 55,
@@ -70,7 +70,7 @@ function random(seed) {
   };
 }
 
-const VERTEX =  `
+const VERTEX = `
 uniform float uBend;
 uniform float uMorph;
 uniform vec4 uRect;
@@ -112,7 +112,7 @@ void main() {
   gl_Position = projectionMatrix * view;
 }`;
 
-const FRAGMENT =  `
+const FRAGMENT = `
 uniform sampler2D uMap;
 uniform sampler2D uLive;
 uniform float uMix;
@@ -309,7 +309,7 @@ export class Orbit {
     };
     this.pictures.forEach((p, k) => {
       const img = new Image();
-      img.decoding = 'async';
+      img.decoding = "async";
       img.src = p.src;
       img
         .decode()
@@ -362,7 +362,8 @@ export class Orbit {
         const h = w / RINGS.cardAspect;
         const ta = m.width / m.height;
         const cover = ta >= RINGS.cardAspect ? [RINGS.cardAspect / ta, 1] : [1, ta / RINGS.cardAspect];
-        const radius = RINGS.radius + rand(-RINGS.radius * RINGS.radiusJitter, RINGS.radius * RINGS.radiusJitter);
+        const radius =
+          RINGS.radius + rand(-RINGS.radius * RINGS.radiusJitter, RINGS.radius * RINGS.radiusJitter);
         const uniforms = {
           uMap: { value: this.blank },
           uLive: { value: this.blank },
@@ -397,7 +398,24 @@ export class Orbit {
         mesh.frustumCulled = false;
         const jitter = rand(-RINGS.angleJitter, RINGS.angleJitter);
         const angle = (middle ? (-i * TAU) / count : i) + jitter;
-        const card = { slide, picture, ring, mesh, uniforms, radius, jitter, angle, dy: -w / 2, alpha: 0, mix: 0, mixTo: 0, lift: 0, flat: null, h, arc: arc(w, sag) };
+        const card = {
+          slide,
+          picture,
+          ring,
+          mesh,
+          uniforms,
+          radius,
+          jitter,
+          angle,
+          dy: -w / 2,
+          alpha: 0,
+          mix: 0,
+          mixTo: 0,
+          lift: 0,
+          flat: null,
+          h,
+          arc: arc(w, sag),
+        };
         mesh.userData.card = card;
         this.applyTexture(card);
         this.shift.add(mesh);
@@ -409,11 +427,14 @@ export class Orbit {
   }
 
   bindEvents() {
-    window.addEventListener('mousemove', (e) => {
-      this.pointer = { x: (e.clientX / window.innerWidth) * 2 - 1, y: -(e.clientY / window.innerHeight) * 2 + 1 };
+    window.addEventListener("mousemove", (e) => {
+      this.pointer = {
+        x: (e.clientX / window.innerWidth) * 2 - 1,
+        y: -(e.clientY / window.innerHeight) * 2 + 1,
+      };
     });
     window.addEventListener(
-      'wheel',
+      "wheel",
       (e) => {
         if (!this.enabled) return;
         let dy = e.deltaY;
@@ -423,9 +444,9 @@ export class Orbit {
       { passive: true },
     );
     let touchY = null;
-    window.addEventListener('touchstart', (e) => (touchY = e.touches[0].clientY), { passive: true });
+    window.addEventListener("touchstart", (e) => (touchY = e.touches[0].clientY), { passive: true });
     window.addEventListener(
-      'touchmove',
+      "touchmove",
       (e) => {
         const y = e.touches[0].clientY;
         if (this.enabled && touchY !== null) this.T += MOTION.wheel * -(y - touchY) * MOTION.touch;
@@ -436,9 +457,14 @@ export class Orbit {
   }
 
   async prepare() {
-    await Promise.race([Promise.all(this.media.map((m) => m.ready)), new Promise((resolve) => setTimeout(resolve, 1500))]);
+    await Promise.race([
+      Promise.all(this.media.map((m) => m.ready)),
+      new Promise((resolve) => setTimeout(resolve, 1500)),
+    ]);
     const r = this.renderer;
-    new Set(this.cards.flatMap((c) => [c.uniforms.uMap.value, c.uniforms.uLive.value])).forEach((t) => r.initTexture(t));
+    new Set(this.cards.flatMap((c) => [c.uniforms.uMap.value, c.uniforms.uLive.value])).forEach((t) =>
+      r.initTexture(t),
+    );
     r.compile(this.scene, this.cam);
     r.render(this.scene, this.cam);
     r.clear();
@@ -501,7 +527,7 @@ export class Orbit {
     gsap.to(this.morph, {
       p: 1,
       duration,
-      ease: 'none',
+      ease: "none",
       onComplete: () => {
         this.cards.forEach((c) => (c.flat = null));
         this.morph = null;
@@ -583,7 +609,7 @@ export class Orbit {
     gsap.to(this, { yAlpha: 0, duration: MORPH.othersOut, ease: EASE_HIDE });
     gsap.to(this.logo.rotation, { y: MORPH.logoFrom, duration, ease: EASE_ZOOM });
     this.morph = { p: 0, out: true, sphere, divider };
-    gsap.to(this.morph, { p: 1, duration, ease: 'none', onComplete });
+    gsap.to(this.morph, { p: 1, duration, ease: "none", onComplete });
   }
 
   wipeToCover(card, open, duration) {
@@ -593,10 +619,20 @@ export class Orbit {
     const m = this.media[card.slide];
     const ta = m.width / m.height;
     u.uNext.value = t.live || t.still;
-    u.uNextCover.value.set(...(ta >= RINGS.cardAspect ? [RINGS.cardAspect / ta, 1] : [1, ta / RINGS.cardAspect]));
+    u.uNextCover.value.set(
+      ...(ta >= RINGS.cardAspect ? [RINGS.cardAspect / ta, 1] : [1, ta / RINGS.cardAspect]),
+    );
     const k = duration / (open.wipe.delay + open.wipe.duration);
-    gsap.fromTo(u.uWipe, { value: 0 }, { value: 1, duration: open.wipe.duration * k, delay: open.wipe.delay * k, ease: open.wipe.ease });
-    gsap.fromTo(u.uWipeZoom, { value: 0 }, { value: 1, duration: open.zoom.duration * k, delay: open.zoom.delay * k, ease: open.zoom.ease });
+    gsap.fromTo(
+      u.uWipe,
+      { value: 0 },
+      { value: 1, duration: open.wipe.duration * k, delay: open.wipe.delay * k, ease: open.wipe.ease },
+    );
+    gsap.fromTo(
+      u.uWipeZoom,
+      { value: 0 },
+      { value: 1, duration: open.zoom.duration * k, delay: open.zoom.delay * k, ease: open.zoom.ease },
+    );
   }
 
   killTweens() {
@@ -658,7 +694,9 @@ export class Orbit {
   surfaceClip(card, segments) {
     const row = segments + 1;
     if (!this.clip || this.clip.length !== row * row * 4) this.clip = new Float32Array(row * row * 4);
-    const m = new THREE.Matrix4().multiplyMatrices(this.cam.projectionMatrix, this.cam.matrixWorldInverse).multiply(card.mesh.matrixWorld);
+    const m = new THREE.Matrix4()
+      .multiplyMatrices(this.cam.projectionMatrix, this.cam.matrixWorldInverse)
+      .multiply(card.mesh.matrixWorld);
     const t = new THREE.Vector2();
     const p = new THREE.Vector4();
     let k = 0;
@@ -684,7 +722,11 @@ export class Orbit {
     const view = this.cam.matrixWorldInverse;
     const axis = -new THREE.Vector3().applyMatrix4(view).z;
     const depth = -card.mesh.getWorldPosition(new THREE.Vector3()).applyMatrix4(view).z;
-    const t = clamp((depth - axis - MOTION.fadeFrom * MOTION.unit) / ((MOTION.fadeTo - MOTION.fadeFrom) * MOTION.unit), 0, 1);
+    const t = clamp(
+      (depth - axis - MOTION.fadeFrom * MOTION.unit) / ((MOTION.fadeTo - MOTION.fadeFrom) * MOTION.unit),
+      0,
+      1,
+    );
     return card.alpha * this.fade * (1 + (MOTION.fade - 1) * t * t * (3 - 2 * t));
   }
 
@@ -720,7 +762,10 @@ export class Orbit {
     if (this.enabled && this.canHover && this.pointer) {
       this.scene.updateMatrixWorld();
       this.raycaster.setFromCamera(this.pointer, this.cam);
-      const hit = this.raycaster.intersectObjects(this.meshes.filter((m) => m.visible), false)[0];
+      const hit = this.raycaster.intersectObjects(
+        this.meshes.filter((m) => m.visible),
+        false,
+      )[0];
       this.setHovered(hit ? hit.object.userData.card : null);
     } else if (!this.enabled) {
       this.setHovered(null);
@@ -847,7 +892,11 @@ export class Orbit {
     if (!this.active) return;
     const { T, H } = this.morphUniforms();
     const axis = -new THREE.Vector3().applyMatrix4(this.cam.matrixWorldInverse).z;
-    this.depthFade.value.set(MOTION.fade, axis + MOTION.fadeFrom * MOTION.unit, axis + MOTION.fadeTo * MOTION.unit);
+    this.depthFade.value.set(
+      MOTION.fade,
+      axis + MOTION.fadeFrom * MOTION.unit,
+      axis + MOTION.fadeTo * MOTION.unit,
+    );
     this.cards.forEach((c) => {
       const a = c.alpha * this.fade;
       c.uniforms.uAlpha.value = a;
@@ -862,7 +911,10 @@ export class Orbit {
     if (this.morph && this.morph.divider && this.dividerBox) {
       const d = 1 - T;
       const b = this.dividerBox();
-      const color = new THREE.Color().setRGB(...PAGE.map((a, i) => a + (DIVIDER.color[i] - a) * d), THREE.SRGBColorSpace);
+      const color = new THREE.Color().setRGB(
+        ...PAGE.map((a, i) => a + (DIVIDER.color[i] - a) * d),
+        THREE.SRGBColorSpace,
+      );
       r.setScissorTest(true);
       r.setScissor(b.x, H - b.bottom, 1, b.bottom - b.top);
       r.setClearColor(color, 1);

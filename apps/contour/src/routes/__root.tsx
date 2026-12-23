@@ -20,12 +20,22 @@ export const Route = createRootRoute({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Contour — An atlas of the Varden Range" },
-      { name: "description", content: "A trail atlas of the Varden Range: maps, the Ridge Route in relief, trail profiles and conditions." },
+      {
+        name: "description",
+        content:
+          "A trail atlas of the Varden Range: maps, the Ridge Route in relief, trail profiles and conditions.",
+      },
     ],
     links: [
       { rel: "icon", href: `${BASE_PATH}/favicon.ico` },
       // The faces the first screen is set in, fetched with the page rather than once its CSS is parsed.
-      ...[fraunces, sourceSerif, plexMono].map((href) => ({ rel: "preload", href, as: "font", type: "font/woff2", crossOrigin: "anonymous" as const })),
+      ...[fraunces, sourceSerif, plexMono].map((href) => ({
+        rel: "preload",
+        href,
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous" as const,
+      })),
     ],
   }),
   component: RootDocument,
@@ -57,7 +67,8 @@ function NotFound() {
         <p className="lost-code">404 · off the map</p>
         <h1>This sheet was never surveyed.</h1>
         <p>
-          The page you asked for lies outside the Varden Range. Head back to the <Link to="/">trailhead</Link>.
+          The page you asked for lies outside the Varden Range. Head back to the <Link to="/">trailhead</Link>
+          .
         </p>
       </section>
     </main>

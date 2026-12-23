@@ -121,7 +121,8 @@ export function runPlainUnfold(view: HTMLElement): () => void {
   let ready = false;
   const below = () => {
     const elements: Element[] = [];
-    for (let element = fold.nextElementSibling; element; element = element.nextElementSibling) elements.push(element);
+    for (let element = fold.nextElementSibling; element; element = element.nextElementSibling)
+      elements.push(element);
     return elements;
   };
   const place = () => {
@@ -136,7 +137,14 @@ export function runPlainUnfold(view: HTMLElement): () => void {
     place();
     const ratio = Math.min(2, window.devicePixelRatio || 1);
     const most = Math.min(4096, gl.getParameter(gl.MAX_TEXTURE_SIZE) as number);
-    const image = rasterize(below(), width, height, 0, Math.min(ratio, most / width, most / height), fold.getBoundingClientRect().bottom);
+    const image = rasterize(
+      below(),
+      width,
+      height,
+      0,
+      Math.min(ratio, most / width, most / height),
+      fold.getBoundingClientRect().bottom,
+    );
     gl.bindTexture(gl.TEXTURE_2D, texture);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image.canvas);
     freeCanvas(image.canvas);
@@ -168,7 +176,11 @@ export function runPlainUnfold(view: HTMLElement): () => void {
     canvas.style.width = `${width}px`;
     canvas.style.height = `${height}px`;
     gl.viewport(0, 0, canvas.width, canvas.height);
-    gl.uniformMatrix4fv(uniforms.view, false, viewMatrix([0, 0, distance], [0, 0, 0], 0, fov, width / height, distance * 0.05, distance * 6));
+    gl.uniformMatrix4fv(
+      uniforms.view,
+      false,
+      viewMatrix([0, 0, distance], [0, 0, 0], 0, fov, width / height, distance * 0.05, distance * 6),
+    );
     gl.uniform1f(uniforms.deep, height);
     place();
   };
@@ -226,7 +238,11 @@ export function runPlainUnfold(view: HTMLElement): () => void {
     listeners.forEach(([target, type, listener]) => target.removeEventListener(type, listener));
     sheet.removeAttribute("data-folded");
     canvas
-      .animate([{ opacity: 1 }, { opacity: 0 }], { duration: cssTime("--t-snap") || 120, easing: "linear", fill: "forwards" })
+      .animate([{ opacity: 1 }, { opacity: 0 }], {
+        duration: cssTime("--t-snap") || 120,
+        easing: "linear",
+        fill: "forwards",
+      })
       .finished.finally(() => {
         canvas.remove();
         gl.getExtension("WEBGL_lose_context")?.loseContext();
@@ -310,7 +326,9 @@ export function runPlainUnfold(view: HTMLElement): () => void {
   let startFrame = 0;
   document.fonts.ready.then(() => {
     if (!live) return;
-    startFrame = requestAnimationFrame(() => (startFrame = requestAnimationFrame(() => (startFrame = requestAnimationFrame(makePlate)))));
+    startFrame = requestAnimationFrame(
+      () => (startFrame = requestAnimationFrame(() => (startFrame = requestAnimationFrame(makePlate)))),
+    );
   });
 
   return () => {

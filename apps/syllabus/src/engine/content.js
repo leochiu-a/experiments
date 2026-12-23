@@ -74,10 +74,30 @@ export const ABOUT_COPY = [
   "and pictures cut from the experiments.",
 ];
 export const ABOUT_ROWS = [
-  { n: "01", lines: ["Motion S01:", "18 lectures and an hour", "of reading on motion."], say: "Read the Notes", href: NOTES },
-  { n: "02", lines: ["All Experiments:", "Five pages, one", "Worker, one repo."], say: "See All", href: SITE },
-  { n: "03", lines: ["The Original:", "Grids S03 by Obys,", "the motion studied here."], say: "Visit Grids", href: ORIGINAL },
-  { n: "04", lines: ["Source Code:", "Every module of this page,", "open on GitHub."], say: "Read Code", href: SOURCE },
+  {
+    n: "01",
+    lines: ["Motion S01:", "18 lectures and an hour", "of reading on motion."],
+    say: "Read the Notes",
+    href: NOTES,
+  },
+  {
+    n: "02",
+    lines: ["All Experiments:", "Five pages, one", "Worker, one repo."],
+    say: "See All",
+    href: SITE,
+  },
+  {
+    n: "03",
+    lines: ["The Original:", "Grids S03 by Obys,", "the motion studied here."],
+    say: "Visit Grids",
+    href: ORIGINAL,
+  },
+  {
+    n: "04",
+    lines: ["Source Code:", "Every module of this page,", "open on GitHub."],
+    say: "Read Code",
+    href: SOURCE,
+  },
 ];
 export const CREDITS = [
   ["Motion:", "Obys, Grids S03"],

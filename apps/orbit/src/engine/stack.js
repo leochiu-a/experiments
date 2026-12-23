@@ -2,9 +2,9 @@ const { gsap } = window;
 
 // Screenshots of each experiment, shown in a stack while the pointer is on its name.
 const STACK_MEDIA = {
-  contour: ['01.webp', '02.webp', '03.webp', '04.webp', '05.webp', '06.webp'],
-  fold: ['01.webp', '02.webp', '03.webp', '04.webp', '05.webp', '06.webp'],
-  crumb: ['01.webp', '02.webp', '03.webp', '04.webp', '05.webp'],
+  contour: ["01.webp", "02.webp", "03.webp", "04.webp", "05.webp", "06.webp"],
+  fold: ["01.webp", "02.webp", "03.webp", "04.webp", "05.webp", "06.webp"],
+  crumb: ["01.webp", "02.webp", "03.webp", "04.webp", "05.webp"],
 };
 
 const STACK = {
@@ -13,25 +13,27 @@ const STACK = {
   fromY: 50,
   tilt: 10,
   inDuration: 0.4,
-  inEase: 'power4.out',
+  inEase: "power4.out",
   outDelay: 0.5,
   outDuration: 0.25,
   outScale: 0.9,
-  outEase: 'back.in(3)',
+  outEase: "back.in(3)",
   box: 248,
 };
 
 const unit = () => Math.min(window.innerWidth, 2560) / 1440;
-const canHover = window.matchMedia('(hover: hover)');
+const canHover = window.matchMedia("(hover: hover)");
 
 export class HoverStack {
   constructor(layer, page) {
     this.layer = layer;
     this.page = page;
     this.apply();
-    this.words = [...page.querySelectorAll('[data-stack]')]
+    this.words = [...page.querySelectorAll("[data-stack]")]
       .map((el) => {
-        const srcs = (STACK_MEDIA[el.dataset.stack] || []).map((name) => `${import.meta.env.BASE_URL}media/profile/hover/${el.dataset.stack}/${name}`);
+        const srcs = (STACK_MEDIA[el.dataset.stack] || []).map(
+          (name) => `${import.meta.env.BASE_URL}media/profile/hover/${el.dataset.stack}/${name}`,
+        );
         return { el, srcs, interval: null };
       })
       .filter((word) => word.srcs.length);
@@ -42,9 +44,9 @@ export class HoverStack {
         img.src = src;
         img.decode().catch(() => {});
       });
-      word.el.addEventListener('mouseenter', () => canHover.matches && this.start(word));
-      word.el.addEventListener('mouseleave', () => canHover.matches && this.stop(word));
-      word.el.addEventListener('click', () => {
+      word.el.addEventListener("mouseenter", () => canHover.matches && this.start(word));
+      word.el.addEventListener("mouseleave", () => canHover.matches && this.stop(word));
+      word.el.addEventListener("click", () => {
         if (canHover.matches) return;
         this.stop(word);
         this.start(word, word.srcs.length);
@@ -70,11 +72,11 @@ export class HoverStack {
 
   add(src, x, y) {
     const u = unit();
-    const wrapper = document.createElement('div');
-    wrapper.className = 'p-stack-item';
-    const img = document.createElement('img');
-    img.className = 'p-stack-img';
-    img.alt = '';
+    const wrapper = document.createElement("div");
+    wrapper.className = "p-stack-item";
+    const img = document.createElement("img");
+    img.className = "p-stack-img";
+    img.alt = "";
     img.src = src;
     wrapper.appendChild(img);
     this.layer.appendChild(wrapper);
@@ -100,7 +102,7 @@ export class HoverStack {
   }
 
   apply() {
-    this.layer.style.setProperty('--stack-box', STACK.box);
+    this.layer.style.setProperty("--stack-box", STACK.box);
   }
 
   scroll(s) {

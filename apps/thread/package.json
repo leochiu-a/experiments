@@ -2,6 +2,7 @@
   "name": "thread",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",
@@ -28,6 +29,5 @@
     "prettier": "^3.10.2",
     "typescript": "^5",
     "vite": "^8.4.2"
-  },
-  "type": "module"
+  }
 }

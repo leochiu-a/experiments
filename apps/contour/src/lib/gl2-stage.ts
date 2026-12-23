@@ -7,7 +7,11 @@
 // - destroy() frees GPU memory now (loseContext) instead of waiting for GC, and zeroes the canvas.
 
 export type Program = { program: WebGLProgram; at: (uniform: string) => WebGLUniformLocation | null };
-export type Target = { framebuffer: WebGLFramebuffer; colour: WebGLTexture; resize: (w: number, h: number) => void };
+export type Target = {
+  framebuffer: WebGLFramebuffer;
+  colour: WebGLTexture;
+  resize: (w: number, h: number) => void;
+};
 
 export type Stage = {
   gl: WebGL2RenderingContext;
@@ -36,7 +40,11 @@ export function createStage(
   canvas: HTMLCanvasElement,
   width: number,
   height: number,
-  attributes: WebGLContextAttributes = { antialias: false, alpha: false, powerPreference: "high-performance" },
+  attributes: WebGLContextAttributes = {
+    antialias: false,
+    alpha: false,
+    powerPreference: "high-performance",
+  },
   onLost?: () => void,
 ): Stage | null {
   const gl = canvas.getContext("webgl2", attributes);
@@ -77,7 +85,13 @@ export function createStage(
       gl.compileShader(shader);
       if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
         // Shader errors are silent unless logged: always print the log with the source line numbers.
-        console.warn(gl.getShaderInfoLog(shader), source.split("\n").map((line, i) => `${i + 1}: ${line}`).join("\n"));
+        console.warn(
+          gl.getShaderInfoLog(shader),
+          source
+            .split("\n")
+            .map((line, i) => `${i + 1}: ${line}`)
+            .join("\n"),
+        );
         return null;
       }
       gl.attachShader(linked, shader);
@@ -147,7 +161,12 @@ export function createStage(
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     // Text on a plane seen at a grazing angle smears without anisotropic filtering.
     const aniso = gl.getExtension("EXT_texture_filter_anisotropic");
-    if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+    if (aniso)
+      gl.texParameterf(
+        gl.TEXTURE_2D,
+        aniso.TEXTURE_MAX_ANISOTROPY_EXT,
+        Math.min(8, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)),
+      );
     return made;
   };
 

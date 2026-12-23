@@ -9,7 +9,15 @@ import { contour, fitView, metres, noise, PEAKS, pointAlong, RIDGE_ROUTE, type T
 const FLOOR = 1000;
 const CEILING = 2600;
 
-export function paintProfile(ctx: CanvasRenderingContext2D, w: number, h: number, trail: Trail, open: number, palette: Palette, highlight: boolean) {
+export function paintProfile(
+  ctx: CanvasRenderingContext2D,
+  w: number,
+  h: number,
+  trail: Trail,
+  open: number,
+  palette: Palette,
+  highlight: boolean,
+) {
   const left = 40;
   const right = 8;
   const top = 10;
@@ -59,7 +67,11 @@ export function paintProfile(ctx: CanvasRenderingContext2D, w: number, h: number
   for (let mark = 0; mark <= trail.length; mark += 2) {
     if (mark > end + 0.01) break;
     ctx.fillRect(Math.round(x(mark)), h - bottom + 2, 1, 4);
-    ctx.fillText(mark === 0 ? "0 km" : `${mark}`, Math.min(w - 14, Math.max(left + 10, x(mark))), h - bottom + 14);
+    ctx.fillText(
+      mark === 0 ? "0 km" : `${mark}`,
+      Math.min(w - 14, Math.max(left + 10, x(mark))),
+      h - bottom + 14,
+    );
   }
   ctx.textAlign = "start";
 
@@ -105,7 +117,15 @@ export function loopBase(kind: LoopKind, w: number, h: number, palette: Palette)
   return { model, base };
 }
 
-export function paintLoop(kind: LoopKind, ctx: CanvasRenderingContext2D, w: number, h: number, phase: number, { model, base }: LoopBase, palette: Palette) {
+export function paintLoop(
+  kind: LoopKind,
+  ctx: CanvasRenderingContext2D,
+  w: number,
+  h: number,
+  phase: number,
+  { model, base }: LoopBase,
+  palette: Palette,
+) {
   ctx.drawImage(base, 0, 0, w, h);
   if (kind === "wind") paintWind(ctx, w, h, phase, palette);
   else if (kind === "snowline") paintSnow(ctx, w, h, phase, model, palette);
@@ -139,7 +159,14 @@ function paintWind(ctx: CanvasRenderingContext2D, w: number, h: number, phase: n
   ctx.globalAlpha = 1;
 }
 
-function paintSnow(ctx: CanvasRenderingContext2D, w: number, h: number, phase: number, model: MapModel, palette: Palette) {
+function paintSnow(
+  ctx: CanvasRenderingContext2D,
+  w: number,
+  h: number,
+  phase: number,
+  model: MapModel,
+  palette: Palette,
+) {
   const level = 1950 + 350 * Math.sin(TAU * phase);
   const { cols, rows, cell, values } = model.grid;
   const mask = document.createElement("canvas");

@@ -10,12 +10,21 @@ import { createRequire } from "node:module";
 const { chromium } = createRequire(`${process.cwd()}/`)("playwright");
 const args = process.argv.slice(2);
 const webgl = !args.includes("--no-webgl");
-const [base = "http://localhost:3201/contour/", outDir = "qa/motion"] = args.filter((arg) => !arg.startsWith("--"));
+const [base = "http://localhost:3201/contour/", outDir = "qa/motion"] = args.filter(
+  (arg) => !arg.startsWith("--"),
+);
 fs.mkdirSync(outDir, { recursive: true });
-const browser = await chromium.launch({ args: webgl ? ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] : ["--disable-webgl", "--disable-3d-apis"] });
+const browser = await chromium.launch({
+  args: webgl
+    ? ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
+    : ["--disable-webgl", "--disable-3d-apis"],
+});
 const report = { webgl };
 
-for (const [width, height] of [[1440, 900], [390, 844]]) {
+for (const [width, height] of [
+  [1440, 900],
+  [390, 844],
+]) {
   const page = await browser.newPage({ viewport: { width, height } });
   const errors = [];
   page.on("pageerror", (error) => errors.push(String(error)));
@@ -25,20 +34,37 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
 
   if (webgl) {
     // Record when the intro starts (data-intro becomes "run"), to within one polling frame.
-    await page.waitForFunction(() => document.documentElement.dataset.intro === "run" && (window.__introAt = performance.now()), null, { polling: 16, timeout: 15000 });
+    await page.waitForFunction(
+      () => document.documentElement.dataset.intro === "run" && (window.__introAt = performance.now()),
+      null,
+      { polling: 16, timeout: 15000 },
+    );
     for (const at of [900, 2000, 3600]) {
-      await page.waitForFunction((at) => performance.now() - window.__introAt >= at, at, { polling: 16, timeout: 15000 });
+      await page.waitForFunction((at) => performance.now() - window.__introAt >= at, at, {
+        polling: 16,
+        timeout: 15000,
+      });
       const took = await page.evaluate(() => Math.round(performance.now() - window.__introAt));
       await page.screenshot({ path: path.join(outDir, `intro-${at}-${width}.png`) });
-      row.intro[at] = { shotAtMs: took, intro: await page.evaluate(() => document.documentElement.dataset.intro ?? null) };
+      row.intro[at] = {
+        shotAtMs: took,
+        intro: await page.evaluate(() => document.documentElement.dataset.intro ?? null),
+      };
     }
   }
-  await page.waitForFunction(() => !document.documentElement.hasAttribute("data-intro"), null, { timeout: 15000 });
+  await page.waitForFunction(() => !document.documentElement.hasAttribute("data-intro"), null, {
+    timeout: 15000,
+  });
 
   const geometry = await page.evaluate(() => {
     const gap = document.querySelector(".ridge-gap");
     const sheet = document.querySelector(".ridge-sheet");
-    return { top: gap.getBoundingClientRect().top + scrollY, gap: gap.offsetHeight, sheet: sheet.offsetHeight, flight: document.documentElement.dataset.flight ?? null };
+    return {
+      top: gap.getBoundingClientRect().top + scrollY,
+      gap: gap.offsetHeight,
+      sheet: sheet.offsetHeight,
+      flight: document.documentElement.dataset.flight ?? null,
+    };
   });
   row.geometry = geometry;
   const shots = {};
@@ -95,13 +121,22 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
         let total = 0;
         let worst = 0;
         for (let i = 0; i < x.length; i += 4) {
-          const d = Math.max(Math.abs(x[i] - y[i]), Math.abs(x[i + 1] - y[i + 1]), Math.abs(x[i + 2] - y[i + 2]));
+          const d = Math.max(
+            Math.abs(x[i] - y[i]),
+            Math.abs(x[i + 1] - y[i + 1]),
+            Math.abs(x[i + 2] - y[i + 2]),
+          );
           total += d;
           worst = Math.max(worst, d);
           if (d > 8) differ += 1;
         }
         const pixels = x.length / 4;
-        out[name] = { pixelsOver8: differ, share: `${((differ / pixels) * 100).toFixed(3)}%`, meanDiff: +(total / pixels).toFixed(3), worst };
+        out[name] = {
+          pixelsOver8: differ,
+          share: `${((differ / pixels) * 100).toFixed(3)}%`,
+          meanDiff: +(total / pixels).toFixed(3),
+          worst,
+        };
       }
       // Clear colour (sky above the sheet) at p = 0.75, 70 px below the top centre: must equal --paper.
       const skyPixels = await decode(sky.src);
@@ -109,7 +144,13 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
       out.sky = [skyPixels[i], skyPixels[i + 1], skyPixels[i + 2]];
       return out;
     },
-    { pairs: [["start: DOM p0 vs WebGL p0.03", png(shots[0]), png(shots[0.03])], ["end: DOM p1 vs WebGL p0.97", png(shots[1]), png(shots[0.97])]], sky: { src: png(shots[0.75]), width } },
+    {
+      pairs: [
+        ["start: DOM p0 vs WebGL p0.03", png(shots[0]), png(shots[0.03])],
+        ["end: DOM p1 vs WebGL p0.97", png(shots[1]), png(shots[0.97])],
+      ],
+      sky: { src: png(shots[0.75]), width },
+    },
   );
   await page.close();
 }

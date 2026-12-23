@@ -155,7 +155,10 @@ export function createScissorsHand(sheet: HTMLElement, onStrokeWord: (id: number
     if (travelled > 1.5)
       hand.want = Math.max(
         -0.6,
-        Math.min(0.6, -Math.atan2((hand.y - lastY) * Math.sign(hand.x - lastX || 1), Math.abs(hand.x - lastX))),
+        Math.min(
+          0.6,
+          -Math.atan2((hand.y - lastY) * Math.sign(hand.x - lastX || 1), Math.abs(hand.x - lastX)),
+        ),
       );
     schedule();
   };
@@ -179,7 +182,11 @@ export function createScissorsHand(sheet: HTMLElement, onStrokeWord: (id: number
     hand.down = false;
     hand.pointer = -1;
     hand.want = REST_TURN;
-    show(event.pointerType !== "touch" && event.type !== "pointercancel" && overSheet(event.clientX, event.clientY));
+    show(
+      event.pointerType !== "touch" &&
+        event.type !== "pointercancel" &&
+        overSheet(event.clientX, event.clientY),
+    );
     schedule();
   };
 

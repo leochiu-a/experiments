@@ -42,7 +42,11 @@ const flag = (on: boolean) => (on ? "" : undefined);
 /** The sudoku or the crossword. Empty on the server; made from the reader's date once on the client. */
 export function GridPuzzle({ name }: { name: Name }) {
   const day = usePuzzleDay();
-  return day ? <LiveGridPuzzle name={name} day={day} /> : <GridPuzzleView name={name} game={null} state={null} />;
+  return day ? (
+    <LiveGridPuzzle name={name} day={day} />
+  ) : (
+    <GridPuzzleView name={name} game={null} state={null} />
+  );
 }
 
 function LiveGridPuzzle({ name, day }: { name: Name; day: PuzzleDay }) {
@@ -159,7 +163,13 @@ function GridPuzzleView({ name, game, state }: ViewProps) {
                     {crossword ? "⌫" : "Rub out"}
                   </button>
                 ) : (
-                  <button type="button" className="pkey" data-key={key} key={key} onClick={() => game?.press(key)}>
+                  <button
+                    type="button"
+                    className="pkey"
+                    data-key={key}
+                    key={key}
+                    onClick={() => game?.press(key)}
+                  >
                     {key}
                   </button>
                 ),
@@ -218,7 +228,15 @@ function GridPuzzleView({ name, game, state }: ViewProps) {
   );
 }
 
-function Squares({ puzzle, state, onPick }: { puzzle: GridPuzzleData; state: GridState; onPick: (cell: number) => void }) {
+function Squares({
+  puzzle,
+  state,
+  onPick,
+}: {
+  puzzle: GridPuzzleData;
+  state: GridState;
+  onPick: (cell: number) => void;
+}) {
   const { size, printed, numbers } = puzzle;
   const crossword = puzzle.name === "crossword";
   const off = misfits(puzzle, state);

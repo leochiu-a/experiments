@@ -24,7 +24,7 @@ export const DEFAULTS = {
     duration: 1.8,
   },
   sound: {
-    file: 'switch.wav',
+    file: "switch.wav",
     volume: 0.2,
   },
 };

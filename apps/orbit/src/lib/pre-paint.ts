@@ -24,10 +24,12 @@ function prePaint(home: boolean) {
       document.referrer &&
       new URL(document.referrer).origin === location.origin &&
       new URL(document.referrer).pathname !== location.pathname;
-    if (nav && nav.type !== "reload" && (nav.type === "back_forward" || fromSite)) root.classList.add("is-preloaded");
+    if (nav && nav.type !== "reload" && (nav.type === "back_forward" || fromSite))
+      root.classList.add("is-preloaded");
   } catch {}
   // The work page's preloader is about to play: the site bar waits for it (routes/__root.tsx).
-  if (home && root.dataset.motion === "on" && !root.classList.contains("is-preloaded")) root.dataset.loading = "";
+  if (home && root.dataset.motion === "on" && !root.classList.contains("is-preloaded"))
+    root.dataset.loading = "";
 
   // transition.js, as on the original.
   const DEFAULTS = { out: 0.4, in: 1 };
@@ -71,7 +73,11 @@ function prePaint(home: boolean) {
       }
       el.classList.add("ui-mask");
       gsap.set(inner, { yPercent: 110 });
-      gsap.fromTo(inner, { yPercent: 110 }, { yPercent: 0, duration: 1.5, ease: "expo.out", onComplete: () => el.classList.remove("ui-mask") });
+      gsap.fromTo(
+        inner,
+        { yPercent: 110 },
+        { yPercent: 0, duration: 1.5, ease: "expo.out", onComplete: () => el.classList.remove("ui-mask") },
+      );
     });
   }
 
@@ -80,12 +86,16 @@ function prePaint(home: boolean) {
     entered = true;
     if (veilIn) {
       swapIn();
-      gsapOf().fromTo(document.querySelector("[data-veil]"), { opacity: 1 }, {
-        opacity: 0,
-        duration: params.in,
-        ease: "power2.out",
-        onComplete: () => root.classList.remove("veil-on"),
-      });
+      gsapOf().fromTo(
+        document.querySelector("[data-veil]"),
+        { opacity: 1 },
+        {
+          opacity: 0,
+          duration: params.in,
+          ease: "power2.out",
+          onComplete: () => root.classList.remove("veil-on"),
+        },
+      );
       root.classList.remove("veil-in");
     }
   }
@@ -111,7 +121,9 @@ function prePaint(home: boolean) {
   const path = (href: string) => new URL(href, location.href).pathname.replace(/index\.html$/, "");
 
   document.addEventListener("click", (e) => {
-    const link = (e.target as Element).closest<HTMLAnchorElement>(".menu a[href], a[data-home], a[data-back]");
+    const link = (e.target as Element).closest<HTMLAnchorElement>(
+      ".menu a[href], a[data-home], a[data-back]",
+    );
     if (!link || link.hasAttribute("data-stub") || e.defaultPrevented) return;
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     const url = new URL(link.href, location.href);
@@ -127,14 +139,20 @@ function prePaint(home: boolean) {
     e.preventDefault();
     if (leaving) return;
     const pills = [...document.querySelectorAll<HTMLAnchorElement>(".menu .pill")];
-    pills.forEach((p) => p.classList.toggle("is-active", p === link || (home && path(p.href) === path(link.href))));
+    pills.forEach((p) =>
+      p.classList.toggle("is-active", p === link || (home && path(p.href) === path(link.href))),
+    );
     root.classList.add("veil-on");
-    gsap.fromTo(document.querySelector("[data-veil]"), { opacity: 0 }, {
-      opacity: 1,
-      duration: params.out,
-      ease: "none",
-      onComplete: () => go(link, KEY_VEIL, page(link.href)),
-    });
+    gsap.fromTo(
+      document.querySelector("[data-veil]"),
+      { opacity: 0 },
+      {
+        opacity: 1,
+        duration: params.out,
+        ease: "none",
+        onComplete: () => go(link, KEY_VEIL, page(link.href)),
+      },
+    );
     leaving = { timer: 0 };
   });
 

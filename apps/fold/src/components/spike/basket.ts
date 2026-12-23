@@ -211,7 +211,13 @@ export function buildBasket({ stage, pages, arriving, onRead, onFollow }: Basket
     gl.bindRenderbuffer(gl.RENDERBUFFER, colourBuffer);
     gl.renderbufferStorageMultisample(gl.RENDERBUFFER, samples, gl.RGBA8, canvas.width, canvas.height);
     gl.bindRenderbuffer(gl.RENDERBUFFER, depthBuffer);
-    gl.renderbufferStorageMultisample(gl.RENDERBUFFER, samples, gl.DEPTH_COMPONENT24, canvas.width, canvas.height);
+    gl.renderbufferStorageMultisample(
+      gl.RENDERBUFFER,
+      samples,
+      gl.DEPTH_COMPONENT24,
+      canvas.width,
+      canvas.height,
+    );
     gl.bindFramebuffer(gl.FRAMEBUFFER, drawn);
     gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, colourBuffer);
     gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, depthBuffer);
@@ -257,7 +263,8 @@ export function buildBasket({ stage, pages, arriving, onRead, onFollow }: Basket
     dice = (dice * 16807) % 2147483647;
     return dice / 2147483647;
   };
-  const randomTurn = (): Quat => normalizeQuat([random() - 0.5, random() - 0.5, random() - 0.5, random() - 0.5]);
+  const randomTurn = (): Quat =>
+    normalizeQuat([random() - 0.5, random() - 0.5, random() - 0.5, random() - 0.5]);
 
   // The balls: two landed on the floor beside the basket, the rest dropped in from above.
   const balls: Ball[] = pages.slice(0, 8).map((page, n) => ({
@@ -310,7 +317,8 @@ export function buildBasket({ stage, pages, arriving, onRead, onFollow }: Basket
     spread = Math.tan(FOV / 2) * aspect;
     // The picture is lifted clear of the headline over it.
     const head = stage.querySelector<HTMLElement>(".spike__head");
-    lift = -(head ? clamp((head.offsetTop + head.offsetHeight) / height, 0, 0.5) : 0) * (aspect < 1 ? 0.94 : 0.5);
+    lift =
+      -(head ? clamp((head.offsetTop + head.offsetHeight) / height, 0, 0.5) : 0) * (aspect < 1 ? 0.94 : 0.5);
     const target: Vec3 = [0, BASKET.tall * 0.52, 0];
     return { eye: add(target, [0, away * Math.sin(PITCH), away * Math.cos(PITCH)]), target };
   };
@@ -325,7 +333,8 @@ export function buildBasket({ stage, pages, arriving, onRead, onFollow }: Basket
     const fitWide = SHEET.wide / (margin * 2 * Math.tan(FOV / 2) * aspect);
     const fitTall = SHEET.tall / (1.2 * Math.tan(FOV / 2));
     let away = Math.max(fitWide, fitTall);
-    const at = (d: number) => add(add(seen.eye, scale(back, -d)), scale(up, d * Math.tan(FOV / 2) * (0.16 - lift)));
+    const at = (d: number) =>
+      add(add(seen.eye, scale(back, -d)), scale(up, d * Math.tan(FOV / 2) * (0.16 - lift)));
     const level = normalize([back[0], 0, back[2]]);
     // Nearer, if it can be, as long as it stays clear of the basket's rim.
     for (let i = 0; i < 40; i += 1) {
@@ -463,7 +472,10 @@ export function buildBasket({ stage, pages, arriving, onRead, onFollow }: Basket
     const t = Math.tan(FOV / 2);
     const way = normalize(
       add(
-        add(scale(right, ((x / width) * 2 - 1) * t * (width / height)), scale(up, (1 - (y / height) * 2 - lift) * t)),
+        add(
+          scale(right, ((x / width) * 2 - 1) * t * (width / height)),
+          scale(up, (1 - (y / height) * 2 - lift) * t),
+        ),
         scale(back, -1),
       ),
     );
@@ -490,7 +502,10 @@ export function buildBasket({ stage, pages, arriving, onRead, onFollow }: Basket
     if (!reading) return false;
     const { from, way } = ray(x, y);
     const { back, right, up } = axes(view);
-    const hit = sub(add(from, scale(way, dot(sub(reading.place, from), back) / dot(way, back))), reading.place);
+    const hit = sub(
+      add(from, scale(way, dot(sub(reading.place, from), back) / dot(way, back))),
+      reading.place,
+    );
     return Math.abs(dot(hit, right)) < SHEET.wide / 2 && Math.abs(dot(hit, up)) < SHEET.tall / 2;
   };
   /** Where the held ball is pulled to: under the pointer, coming forward as it is raised. */
@@ -551,7 +566,8 @@ export function buildBasket({ stage, pages, arriving, onRead, onFollow }: Basket
   };
   const release = () => {
     if (!hold) return;
-    const tap = performance.now() - hold.at < 320 && Math.hypot(hold.x - hold.startX, hold.y - hold.startY) < 10;
+    const tap =
+      performance.now() - hold.at < 320 && Math.hypot(hold.x - hold.startX, hold.y - hold.startY) < 10;
     const ball = held;
     const { startX, startY } = hold;
     hold = null;
@@ -620,7 +636,10 @@ export function buildBasket({ stage, pages, arriving, onRead, onFollow }: Basket
     const angle = (31 * Math.PI) / 180;
     const target = add(home.target, [0, 0.06, 0]);
     return {
-      eye: add(add(target, [0, away * 0.94 * Math.sin(angle), away * 0.94 * Math.cos(angle)]), scale(right, 0.06)),
+      eye: add(
+        add(target, [0, away * 0.94 * Math.sin(angle), away * 0.94 * Math.cos(angle)]),
+        scale(right, 0.06),
+      ),
       target,
     };
   };
@@ -687,7 +706,10 @@ export function buildBasket({ stage, pages, arriving, onRead, onFollow }: Basket
     gl.uniform2f(room.at("uSize"), canvas.width, canvas.height);
     const raised = balls.reduce(
       (most, ball) =>
-        Math.max(most, ball.mode === "free" || ball.mode === "held" || ball.mode === "waiting" ? 0 : ball.open),
+        Math.max(
+          most,
+          ball.mode === "free" || ball.mode === "held" || ball.mode === "waiting" ? 0 : ball.open,
+        ),
       0,
     );
     gl.uniform1f(room.at("uHeld"), raised);

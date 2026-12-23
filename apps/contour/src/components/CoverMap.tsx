@@ -31,7 +31,8 @@ export function CoverMap() {
     let state: MapState = intro ? introPose(0) : {};
     let model: MapModel | undefined;
     const picture = plate(ref.current!, (ctx, w, h) => {
-      if (model?.width !== w || model.height !== h) model = buildMap(w, h, fitView(w, h, { x: 0, y: 0, ...RANGE }, 0.02));
+      if (model?.width !== w || model.height !== h)
+        model = buildMap(w, h, fitView(w, h, { x: 0, y: 0, ...RANGE }, 0.02));
       drawMap(ctx, model, readPalette(), state);
     });
     if (!intro) {
@@ -68,5 +69,12 @@ export function CoverMap() {
     };
   }, [motion]);
 
-  return <canvas ref={ref} className="cover-map" role="img" aria-label="Contour map of the Varden Range with the Ridge Route in red" />;
+  return (
+    <canvas
+      ref={ref}
+      className="cover-map"
+      role="img"
+      aria-label="Contour map of the Varden Range with the Ridge Route in red"
+    />
+  );
 }

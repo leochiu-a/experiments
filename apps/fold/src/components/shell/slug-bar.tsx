@@ -169,7 +169,11 @@ export function SlugBar({ at }: { at: RollPath | null }) {
           />
           <b className="slug__contents">Contents</b>
           {reading ? (
-            <span className="slug__name" data-slug-page="" data-long={reading.word.length > 9 ? "" : undefined}>
+            <span
+              className="slug__name"
+              data-slug-page=""
+              data-long={reading.word.length > 9 ? "" : undefined}
+            >
               <span className="slug__no">{reading.no}</span>
               <span className="slug__dot" aria-hidden="true">
                 ·
@@ -186,7 +190,12 @@ export function SlugBar({ at }: { at: RollPath | null }) {
         <SlugWhere />
       </div>
       <div className="slug__group">
-        <button type="button" className="slug__press" data-press-view="" title="Step back and see the whole paper on the press">
+        <button
+          type="button"
+          className="slug__press"
+          data-press-view=""
+          title="Step back and see the whole paper on the press"
+        >
           {PRESS_ICON}
           <span className="slug__label">
             <b>Press</b>
@@ -198,7 +207,13 @@ export function SlugBar({ at }: { at: RollPath | null }) {
       </div>
       {/* The contents. They come up from behind the bar, and go back behind it. */}
       <div ref={panel} className="contents" data-contents="" data-open={open ? "" : undefined} inert={!open}>
-        <nav ref={sheet} className="contents__sheet" id="contents" aria-label="Contents" data-lenis-prevent="">
+        <nav
+          ref={sheet}
+          className="contents__sheet"
+          id="contents"
+          aria-label="Contents"
+          data-lenis-prevent=""
+        >
           <div className="contents__in">
             <p className="contents__head">
               <span className="label contents__mask">

@@ -15,7 +15,10 @@ function isForecast(value: unknown): value is Forecast {
 
 async function askForForecast(): Promise<Forecast | null> {
   try {
-    const kept = JSON.parse(sessionStorage.getItem(CACHE_KEY) ?? "null") as { at: number; forecast: Forecast } | null;
+    const kept = JSON.parse(sessionStorage.getItem(CACHE_KEY) ?? "null") as {
+      at: number;
+      forecast: Forecast;
+    } | null;
     if (kept && Date.now() - kept.at < FRESH_FOR_MS) return kept.forecast;
   } catch {}
   try {

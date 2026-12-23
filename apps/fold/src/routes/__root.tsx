@@ -64,7 +64,13 @@ export const Route = createRootRoute({
     links: [
       { rel: "icon", href: withBase("/favicon.svg"), type: "image/svg+xml" },
       // The faces the first screen is set in, fetched with the page rather than once its CSS is parsed.
-      ...[newsreader, instrumentSerif, instrumentSans, gloock].map((href) => ({ rel: "preload", href, as: "font", type: "font/woff2", crossOrigin: "anonymous" as const })),
+      ...[newsreader, instrumentSerif, instrumentSans, gloock].map((href) => ({
+        rel: "preload",
+        href,
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous" as const,
+      })),
     ],
   }),
   component: RootDocument,

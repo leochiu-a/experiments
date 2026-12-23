@@ -68,7 +68,13 @@ export function EditionSwitch() {
     announceProof();
   };
   return (
-    <button type="button" data-switch="edition" aria-pressed={night} aria-label={`${name} edition`} onClick={toggle}>
+    <button
+      type="button"
+      data-switch="edition"
+      aria-pressed={night}
+      aria-label={`${name} edition`}
+      onClick={toggle}
+    >
       {night ? NIGHT_ICON : DAY_ICON}
       <span className="slug__label">
         <b>{name}</b>

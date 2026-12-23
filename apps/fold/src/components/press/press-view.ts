@@ -5,7 +5,17 @@ import { routeOf, withBase } from "@/lib/base-path";
 
 import { PRESS_PAGES } from "@/lib/pages";
 import { motionOn } from "@/lib/proof";
-import { cameraAlong, currentPath, degrees, frames, paperColour, rollElement, smoother, type CameraKey, type Vec3 } from "./motion-maths";
+import {
+  cameraAlong,
+  currentPath,
+  degrees,
+  frames,
+  paperColour,
+  rollElement,
+  smoother,
+  type CameraKey,
+  type Vec3,
+} from "./motion-maths";
 import { createPress, type Press, type Shot } from "./press-gl";
 import { freeCanvas, rasterize } from "./rasterize";
 
@@ -39,7 +49,14 @@ function goTo(path: string) {
   });
 }
 
-const UNPRINTED_MARKS = ["data-rule", "data-unprinted", "data-apart", "data-slipping", "data-inking", "data-arriving"];
+const UNPRINTED_MARKS = [
+  "data-rule",
+  "data-unprinted",
+  "data-apart",
+  "data-slipping",
+  "data-inking",
+  "data-arriving",
+];
 
 export function runPressView(): () => void {
   const root = document.documentElement;
@@ -54,7 +71,12 @@ export function runPressView(): () => void {
   const sizeKey = () =>
     `${window.innerWidth}x${window.innerHeight}|${root.dataset.edition ?? ""}|${getComputedStyle(root).getPropertyValue("--dot-pitch").trim()}`;
   const pageScale = () =>
-    Math.min(2, window.devicePixelRatio || 1, 8192 / window.innerWidth, 8192 / (count * (window.innerHeight + GAP)));
+    Math.min(
+      2,
+      window.devicePixelRatio || 1,
+      8192 / window.innerWidth,
+      8192 / (count * (window.innerHeight + GAP)),
+    );
 
   // The first screen of a page, printed from a copy of it set off screen (as the original fetched it).
   const printPage = async (path: string): Promise<HTMLCanvasElement | null> => {
@@ -91,7 +113,14 @@ export function runPressView(): () => void {
     document.body.append(stage);
     await document.fonts.ready;
     await frames(4);
-    const image = rasterize([stage], width, height, GAP, pageScale(), stage.getBoundingClientRect().top).canvas;
+    const image = rasterize(
+      [stage],
+      width,
+      height,
+      GAP,
+      pageScale(),
+      stage.getBoundingClientRect().top,
+    ).canvas;
     stage.querySelectorAll("canvas").forEach((canvas) => freeCanvas(canvas));
     stage.remove();
     return image;
@@ -189,7 +218,11 @@ export function runPressView(): () => void {
 
   const close = async () => {
     if (!press) return;
-    const fading = press.canvas.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, easing: "linear", fill: "forwards" });
+    const fading = press.canvas.animate([{ opacity: 1 }, { opacity: 0 }], {
+      duration: 140,
+      easing: "linear",
+      fill: "forwards",
+    });
     overlay?.remove();
     overlay = null;
     await fading.finished.catch(() => {});
@@ -394,9 +427,11 @@ export function runPressView(): () => void {
   document.addEventListener("click", onPressViewClick);
 
   // On a desktop with data to spare, the other pages are printed ahead of time.
-  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+  const saveData =
+    (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
   const small = matchMedia("(pointer: coarse)").matches || window.innerWidth < 768;
-  const prepareTimer = !saveData && !small ? window.setTimeout(() => void document.fonts.ready.then(prepare), 2200) : 0;
+  const prepareTimer =
+    !saveData && !small ? window.setTimeout(() => void document.fonts.ready.then(prepare), 2200) : 0;
 
   return () => {
     alive = false;

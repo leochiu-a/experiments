@@ -9,8 +9,15 @@ export type Plate = { redraw: () => void; stop: () => void };
 /** Resolves when the faces the canvases draw with are loaded (they may not be used by any DOM text yet). */
 export function fontsReady(): Promise<unknown> {
   const style = getComputedStyle(document.documentElement);
-  const faces = ["--font-display", "--font-mono"].map((name) => style.getPropertyValue(name).trim()).filter(Boolean);
-  return Promise.all(faces.flatMap((family) => [document.fonts.load(`500 13px ${family}`), document.fonts.load(`italic 500 13px ${family}`)]));
+  const faces = ["--font-display", "--font-mono"]
+    .map((name) => style.getPropertyValue(name).trim())
+    .filter(Boolean);
+  return Promise.all(
+    faces.flatMap((family) => [
+      document.fonts.load(`500 13px ${family}`),
+      document.fonts.load(`italic 500 13px ${family}`),
+    ]),
+  );
 }
 
 export function plate(canvas: HTMLCanvasElement, paint: Paint): Plate {

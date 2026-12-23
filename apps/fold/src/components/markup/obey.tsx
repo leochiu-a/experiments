@@ -62,7 +62,10 @@ function holdWidths(legs: HTMLElement, words: HTMLElement[]) {
   words.forEach((word, n) => {
     const plain = word.getBoundingClientRect().width;
     const letters = Math.max(1, (word.textContent ?? "").length);
-    word.style.setProperty("--obey-track", `${Math.max(0, ((obeyed[n] - plain) / letters) * 0.5).toFixed(2)}px`);
+    word.style.setProperty(
+      "--obey-track",
+      `${Math.max(0, ((obeyed[n] - plain) / letters) * 0.5).toFixed(2)}px`,
+    );
     word.style.width = `${Math.ceil(obeyed[n] * 100) / 100}px`;
   });
 }
@@ -172,7 +175,17 @@ type Tag = "i" | "b" | "span";
  * A word carrying an editor's mark. `trail` is the punctuation that follows it, kept on the same
  * line as the word.
  */
-export function Obey({ kind, as: Tag = "span", trail, children }: { kind: ObeyKind; as?: Tag; trail?: string; children: string }) {
+export function Obey({
+  kind,
+  as: Tag = "span",
+  trail,
+  children,
+}: {
+  kind: ObeyKind;
+  as?: Tag;
+  trail?: string;
+  children: string;
+}) {
   const desk = use(ObeyContext);
   const live = desk?.live ?? false;
   const register = desk?.register;

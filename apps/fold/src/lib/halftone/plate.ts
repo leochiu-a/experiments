@@ -84,10 +84,28 @@ function sample(plating: Plating, pitch: number): Samples {
 }
 
 /** Screens every plate, the second ink first and black overprinting it. */
-function print(ctx: CanvasRenderingContext2D, plating: Plating, samples: Samples, pitch: number, within?: Circle) {
+function print(
+  ctx: CanvasRenderingContext2D,
+  plating: Plating,
+  samples: Samples,
+  pitch: number,
+  within?: Circle,
+) {
   plating.inks.forEach(({ plate, degrees, ink }, index) => {
-    ctx.globalCompositeOperation = plate === "k" && plating.inks.length > 1 ? plating.overprint : "source-over";
-    screenPlate(ctx, samples.sources[index], samples.scale, plating.w, plating.h, pitch, degrees, ink, plating.gain, within);
+    ctx.globalCompositeOperation =
+      plate === "k" && plating.inks.length > 1 ? plating.overprint : "source-over";
+    screenPlate(
+      ctx,
+      samples.sources[index],
+      samples.scale,
+      plating.w,
+      plating.h,
+      pitch,
+      degrees,
+      ink,
+      plating.gain,
+      within,
+    );
   });
   ctx.globalCompositeOperation = "source-over";
 }
@@ -122,7 +140,10 @@ export function plate(canvas: HTMLCanvasElement) {
     ratio,
     gain: canvas.dataset.gain !== "off",
     painter: scenes[scene],
-    faces: { mast: css(style, "--font-mast") || "Georgia, serif", hed: css(style, "--font-hed") || "Georgia, serif" },
+    faces: {
+      mast: css(style, "--font-mast") || "Georgia, serif",
+      hed: css(style, "--font-hed") || "Georgia, serif",
+    },
     inks,
     overprint: (css(style, "--overprint") || "multiply") as GlobalCompositeOperation,
     rim: css(style, "--ink"),
@@ -204,7 +225,8 @@ function drawLoupe(canvas: HTMLCanvasElement, at: Point) {
   const plating = drawRest(canvas);
   if (!plating) return;
   const finePitch = Math.max(2, plating.pitch / 2);
-  const settling = plating.coarse !== undefined && performance.now() - (plating.posedAt ?? -Infinity) < SETTLE;
+  const settling =
+    plating.coarse !== undefined && performance.now() - (plating.posedAt ?? -Infinity) < SETTLE;
   clearTimeout(plating.sharpen);
   // While the scene moves, magnify the coarse samples; sharpen once it has been still a moment.
   if (settling) plating.sharpen = window.setTimeout(() => present(canvas), 180);

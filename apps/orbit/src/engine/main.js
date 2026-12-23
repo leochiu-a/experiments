@@ -1,18 +1,18 @@
-import { startClock } from './clock.js';
-import { OVERLAY, PARAMS as params } from './config.js';
-import { meta, PRELOADER_TILES, SLIDES } from './data.js';
-import { EASE_HIDE, EASE_SHOW, EASE_ZOOM, Gallery, SPHERE } from './gallery.js';
-import { Renderer } from './gl.js';
-import { loadBytes, maskUI, PARAMS as PRELOADER, Preloader, revealUI, shouldPreload } from './preloader.js';
-import { SlideScroll } from './scroll.js';
-import { Ruler } from './ruler.js';
-import { playOnClicks, SwitchSound } from './sound.js';
-import { ScrubText, splitChars } from './text.js';
-import { CURSOR, OPEN, Work } from './work.js';
-import { knockoutPills } from './knockout.js';
-import { prefetchPage } from './prefetch.js';
-import { SEGMENTS as OPEN_SEGMENTS } from './project-open.js';
-import { isMobile } from './mobile.js';
+import { startClock } from "./clock.js";
+import { OVERLAY, PARAMS as params } from "./config.js";
+import { meta, PRELOADER_TILES, SLIDES } from "./data.js";
+import { EASE_HIDE, EASE_SHOW, EASE_ZOOM, Gallery, SPHERE } from "./gallery.js";
+import { Renderer } from "./gl.js";
+import { loadBytes, maskUI, PARAMS as PRELOADER, Preloader, revealUI, shouldPreload } from "./preloader.js";
+import { SlideScroll } from "./scroll.js";
+import { Ruler } from "./ruler.js";
+import { playOnClicks, SwitchSound } from "./sound.js";
+import { ScrubText, splitChars } from "./text.js";
+import { CURSOR, OPEN, Work } from "./work.js";
+import { knockoutPills } from "./knockout.js";
+import { prefetchPage } from "./prefetch.js";
+import { SEGMENTS as OPEN_SEGMENTS } from "./project-open.js";
+import { isMobile } from "./mobile.js";
 
 const { gsap } = window;
 const COUNT = SLIDES.length;
@@ -20,31 +20,31 @@ const mod = (n) => ((n % COUNT) + COUNT) % COUNT;
 
 const MEDIA_WAIT = 3000;
 
-document.querySelectorAll('[data-stub]').forEach((el) => {
-  el.addEventListener('click', (e) => e.preventDefault());
+document.querySelectorAll("[data-stub]").forEach((el) => {
+  el.addEventListener("click", (e) => e.preventDefault());
 });
 
-knockoutPills([...document.querySelectorAll('.menu .pill')]);
+knockoutPills([...document.querySelectorAll(".menu .pill")]);
 
 const preload = shouldPreload();
-const loadRoot = document.querySelector('[data-load]');
-const uiInners = preload ? maskUI([...document.querySelectorAll('[data-ui]')]) : [];
+const loadRoot = document.querySelector("[data-load]");
+const uiInners = preload ? maskUI([...document.querySelectorAll("[data-ui]")]) : [];
 if (!preload) loadRoot.remove();
 
-const clockEl = document.querySelector('[data-clock]');
-startClock(clockEl.querySelector('.ui-in') || clockEl);
+const clockEl = document.querySelector("[data-clock]");
+startClock(clockEl.querySelector(".ui-in") || clockEl);
 
-const textsRoot = document.querySelector('[data-texts]');
+const textsRoot = document.querySelector("[data-texts]");
 
 function line(className, text) {
-  const outer = document.createElement('span');
+  const outer = document.createElement("span");
   outer.className = `line ${className}`;
-  const mid = document.createElement('span');
-  mid.className = 'line-mid';
+  const mid = document.createElement("span");
+  mid.className = "line-mid";
   outer.appendChild(mid);
   if (text === null) return { outer, mid };
-  const inner = document.createElement('span');
-  inner.className = 'line-inner';
+  const inner = document.createElement("span");
+  inner.className = "line-inner";
   inner.textContent = text;
   mid.appendChild(inner);
   return { outer, mid, inner };
@@ -53,7 +53,7 @@ function line(className, text) {
 function block(tag, className, top) {
   const el = document.createElement(tag);
   el.className = `blend ${className}`;
-  el.style.setProperty('--y', top);
+  el.style.setProperty("--y", top);
   textsRoot.appendChild(el);
   return el;
 }
@@ -64,16 +64,16 @@ function buildTexts() {
     text.titleMids = [];
     text.lineMids = [];
 
-    const title = block('h2', 'slide-title', slide.layout.title);
+    const title = block("h2", "slide-title", slide.layout.title);
     slide.title.forEach((value) => {
-      const { outer, mid } = line('title-line', null);
+      const { outer, mid } = line("title-line", null);
       title.appendChild(outer);
-      text.addTitleLine(splitChars(mid, value, 'Hanken Grotesk Variable'));
+      text.addTitleLine(splitChars(mid, value, "Hanken Grotesk Variable"));
       text.titleMids.push(mid);
     });
 
-    const l = line('', meta(slide));
-    block('p', 'slide-meta', slide.layout.meta).appendChild(l.outer);
+    const l = line("", meta(slide));
+    block("p", "slide-meta", slide.layout.meta).appendChild(l.outer);
     text.addLine(l.inner);
     text.lineMids.push(l.mid);
 
@@ -81,19 +81,33 @@ function buildTexts() {
   });
 }
 
-const INTRO = { from: 140, duration: 1.5, ease: 'expo.out' };
+const INTRO = { from: 140, duration: 1.5, ease: "expo.out" };
 function introReveal(text, titleDelay = 0.1) {
   const { from, duration, ease } = INTRO;
   gsap.fromTo(text.lineMids, { yPercent: from }, { yPercent: 0, duration, ease, stagger: 0.05 });
-  gsap.fromTo(text.titleMids, { yPercent: from }, { yPercent: 0, duration, ease, stagger: 0.04, delay: titleDelay });
+  gsap.fromTo(
+    text.titleMids,
+    { yPercent: from },
+    { yPercent: 0, duration, ease, stagger: 0.04, delay: titleDelay },
+  );
 }
 
 function hideTexts(text, onComplete) {
-  gsap.to([...text.lineMids, ...text.titleMids], { yPercent: -110, duration: 0.7, ease: EASE_HIDE, overwrite: true, onComplete });
+  gsap.to([...text.lineMids, ...text.titleMids], {
+    yPercent: -110,
+    duration: 0.7,
+    ease: EASE_HIDE,
+    overwrite: true,
+    onComplete,
+  });
 }
 
 function showTexts(text) {
-  gsap.fromTo(text.lineMids, { yPercent: 110 }, { yPercent: 0, duration: 1.4, ease: EASE_SHOW, stagger: 0.05, delay: 0.8, overwrite: true });
+  gsap.fromTo(
+    text.lineMids,
+    { yPercent: 110 },
+    { yPercent: 0, duration: 1.4, ease: EASE_SHOW, stagger: 0.05, delay: 0.8, overwrite: true },
+  );
   gsap.fromTo(
     text.titleMids,
     { yPercent: 110 },
@@ -103,27 +117,33 @@ function showTexts(text) {
 
 function loadMedia(slide, src = slide.media.src) {
   const { media } = slide;
-  const item = { width: media.width, height: media.height, zoom: slide.zoom, uploaded: false, isVideo: media.type === 'video' };
+  const item = {
+    width: media.width,
+    height: media.height,
+    zoom: slide.zoom,
+    uploaded: false,
+    isVideo: media.type === "video",
+  };
 
   if (item.isVideo) {
-    const video = document.createElement('video');
+    const video = document.createElement("video");
     video.muted = true;
     video.loop = true;
     video.playsInline = true;
-    video.preload = 'auto';
-    video.crossOrigin = 'anonymous';
+    video.preload = "auto";
+    video.crossOrigin = "anonymous";
     video.src = src;
-    video.setAttribute('muted', '');
-    video.setAttribute('playsinline', '');
+    video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
     item.el = video;
-    video.addEventListener('loadeddata', () => (item.still = stillFrame(video)), { once: true });
+    video.addEventListener("loadeddata", () => (item.still = stillFrame(video)), { once: true });
     item.ready = new Promise((resolve) => {
       if (video.readyState >= 2) resolve();
-      else video.addEventListener('loadeddata', resolve, { once: true });
+      else video.addEventListener("loadeddata", resolve, { once: true });
     });
   } else {
     const img = new Image();
-    img.decoding = 'async';
+    img.decoding = "async";
     img.src = src;
     item.el = img;
     item.ready = img.decode().catch(() => {});
@@ -134,7 +154,7 @@ function loadMedia(slide, src = slide.media.src) {
 function loadTile(src) {
   const item = { width: 1440, height: 900, zoom: 1, uploaded: false, isVideo: false };
   const img = new Image();
-  img.decoding = 'async';
+  img.decoding = "async";
   img.src = src;
   item.el = img;
   item.ready = img.decode().catch(() => {});
@@ -143,10 +163,10 @@ function loadTile(src) {
 
 function stillFrame(video) {
   const k = Math.min(1, 1280 / video.videoWidth);
-  const c = document.createElement('canvas');
+  const c = document.createElement("canvas");
   c.width = Math.round(video.videoWidth * k);
   c.height = Math.round(video.videoHeight * k);
-  c.getContext('2d').drawImage(video, 0, 0, c.width, c.height);
+  c.getContext("2d").drawImage(video, 0, 0, c.width, c.height);
   return c;
 }
 
@@ -209,19 +229,19 @@ class Transition {
 }
 
 function initCursor() {
-  const el = document.querySelector('[data-cursor]');
-  const x = gsap.quickTo(el, 'x', { duration: CURSOR.duration, ease: CURSOR.ease });
-  const y = gsap.quickTo(el, 'y', { duration: CURSOR.duration, ease: CURSOR.ease });
-  const scaleX = gsap.quickTo(el, 'scaleX', { duration: 0.4, ease: 'power3' });
-  const scaleY = gsap.quickTo(el, 'scaleY', { duration: 0.4, ease: 'power3' });
+  const el = document.querySelector("[data-cursor]");
+  const x = gsap.quickTo(el, "x", { duration: CURSOR.duration, ease: CURSOR.ease });
+  const y = gsap.quickTo(el, "y", { duration: CURSOR.duration, ease: CURSOR.ease });
+  const scaleX = gsap.quickTo(el, "scaleX", { duration: 0.4, ease: "power3" });
+  const scaleY = gsap.quickTo(el, "scaleY", { duration: 0.4, ease: "power3" });
   const scale = (v) => (scaleX(v), scaleY(v));
   gsap.set(el, { scaleX: 0, scaleY: 0, xPercent: -50, yPercent: -50 });
 
   const cursor = { enabled: true, hover: false };
   let placed = false;
   let overUi = false;
-  window.addEventListener('mousemove', (e) => {
-    const offset = el.classList.contains('cursor--pill') ? CURSOR.offset : 0;
+  window.addEventListener("mousemove", (e) => {
+    const offset = el.classList.contains("cursor--pill") ? CURSOR.offset : 0;
     const px = e.clientX + offset;
     const py = e.clientY + offset;
     if (placed) {
@@ -231,16 +251,16 @@ function initCursor() {
       placed = true;
       gsap.set(el, { x: px, y: py });
     }
-    overUi = Boolean(e.target.closest('[data-ui]'));
+    overUi = Boolean(e.target.closest("[data-ui]"));
     scale(overUi || !(cursor.enabled || cursor.hover) ? 0 : 1);
   });
-  document.documentElement.addEventListener('mouseleave', () => scale(0));
+  document.documentElement.addEventListener("mouseleave", () => scale(0));
   cursor.setEnabled = (on) => {
     cursor.enabled = on;
     if (!on && !cursor.hover) scale(0);
   };
   cursor.setPill = (on) => {
-    el.classList.toggle('cursor--pill', on);
+    el.classList.toggle("cursor--pill", on);
     gsap.set(el, { xPercent: on ? 0 : -50, yPercent: on ? 0 : -50 });
   };
   cursor.setHover = (on) => {
@@ -251,31 +271,33 @@ function initCursor() {
 }
 
 function maskOf(el) {
-  let inner = el.querySelector(':scope > .ui-in');
+  let inner = el.querySelector(":scope > .ui-in");
   if (!inner) {
-    inner = document.createElement('span');
-    inner.className = 'ui-in';
+    inner = document.createElement("span");
+    inner.className = "ui-in";
     while (el.firstChild) inner.appendChild(el.firstChild);
     el.appendChild(inner);
   }
-  el.classList.add('ui-mask');
+  el.classList.add("ui-mask");
   return inner;
 }
 
 async function boot() {
-  const canvas = document.querySelector('[data-gl]');
+  const canvas = document.querySelector("[data-gl]");
   const renderer = new Renderer(canvas, { overlay: OVERLAY });
   renderer.setParams(params.transition);
 
   let preloader = null;
-  const orbitModule = isMobile() ? null : import('./orbit.js');
+  const orbitModule = isMobile() ? null : import("./orbit.js");
   if (preload && orbitModule) orbitModule.then((module) => module.buildLogo()).catch(() => {});
   let srcs = SLIDES.map((s) => s.media.src);
   const workPages = SLIDES.filter((s) => s.work).map((s) => s.work);
   let tiles = [];
   if (preload) {
     preloader = new Preloader({ root: loadRoot, renderer, media: null, overlay: OVERLAY });
-    const loaded = await loadBytes([...srcs, ...(isMobile() ? [] : PRELOADER_TILES)],(p) => preloader.setProgress(p));
+    const loaded = await loadBytes([...srcs, ...(isMobile() ? [] : PRELOADER_TILES)], (p) =>
+      preloader.setProgress(p),
+    );
     srcs = loaded.slice(0, srcs.length);
     tiles = loaded.slice(srcs.length).map(loadTile);
   }
@@ -298,9 +320,9 @@ async function boot() {
     params: params.gallery,
     zoomParams: params.zoom,
     overlay: OVERLAY,
-    labelsRoot: document.querySelector('[data-gallery]'),
+    labelsRoot: document.querySelector("[data-gallery]"),
   });
-  const rulerEl = document.querySelector('[data-ruler]');
+  const rulerEl = document.querySelector("[data-ruler]");
   const ruler = new Ruler(rulerEl, COUNT);
   const sound = new SwitchSound(params.sound);
   playOnClicks(sound);
@@ -316,7 +338,7 @@ async function boot() {
   let busy = false;
   let queuedView = null;
   const view = {
-    mode: 'slider',
+    mode: "slider",
     flat: true,
     get busy() {
       return busy;
@@ -333,14 +355,17 @@ async function boot() {
 
   (preload ? media : [media[0]]).forEach(play);
   await Promise.race([
-    Promise.all([displacement.decode().catch(() => {}), ...(preload ? [...media, ...tiles].map((m) => m.ready) : [media[0].ready])]),
+    Promise.all([
+      displacement.decode().catch(() => {}),
+      ...(preload ? [...media, ...tiles].map((m) => m.ready) : [media[0].ready]),
+    ]),
     new Promise((resolve) => setTimeout(resolve, MEDIA_WAIT)),
   ]);
-  prefetchPage('profile/');
+  prefetchPage("profile/");
   const workPictures = [];
   const preloadPicture = (src) => {
     const img = new Image();
-    img.decoding = 'async';
+    img.decoding = "async";
     img.src = src;
     workPictures.push(img);
     return img.decode().catch(() => {});
@@ -356,9 +381,11 @@ async function boot() {
     }
   });
   renderer.setDisplacement(displacement);
-  const workHeader = [...document.querySelectorAll('[data-ui]')].filter((el) => !el.matches('[data-view], .view-switch'));
+  const workHeader = [...document.querySelectorAll("[data-ui]")].filter(
+    (el) => !el.matches("[data-view], .view-switch"),
+  );
   const work = new Work({
-    root: document.querySelector('[data-work]'),
+    root: document.querySelector("[data-work]"),
     renderer,
     overlay: OVERLAY,
     header: workHeader,
@@ -368,7 +395,7 @@ async function boot() {
   tiles.forEach((m) => renderer.upload(m));
   texts.forEach((t) => t.update(scroll.position));
 
-  const orbitCanvas = document.querySelector('[data-orbit]');
+  const orbitCanvas = document.querySelector("[data-orbit]");
   let orbit = null;
   let MORPH = null;
   let RINGS = null;
@@ -381,9 +408,22 @@ async function boot() {
         MORPH = module.MORPH;
         RINGS = module.RINGS;
         const pictures = SLIDES.flatMap((s, i) =>
-          s.work ? [s.work.cover, ...s.work.media].map((p) => ({ src: p.src.replace(/\/([^/]+)$/, '/orbit/$1'), slide: i, width: 1280, height: 796 })) : [],
+          s.work
+            ? [s.work.cover, ...s.work.media].map((p) => ({
+                src: p.src.replace(/\/([^/]+)$/, "/orbit/$1"),
+                slide: i,
+                width: 1280,
+                height: 796,
+              }))
+            : [],
         );
-        orbit = new module.Orbit({ canvas: orbitCanvas, media, pictures, overlay: OVERLAY, dividerBox: () => gallery.dividerBox() });
+        orbit = new module.Orbit({
+          canvas: orbitCanvas,
+          media,
+          pictures,
+          overlay: OVERLAY,
+          dividerBox: () => gallery.dividerBox(),
+        });
         orbit.onHover = (card) => cursor.setHover(Boolean(card));
         return orbit;
       });
@@ -394,14 +434,14 @@ async function boot() {
   if (preload && orbitModule) await warmOrbit().catch(() => {});
 
   if (preload && isMobile()) {
-    document.documentElement.removeAttribute('data-loading');
+    document.documentElement.removeAttribute("data-loading");
     transition.playOnly(0);
     gsap.set(canvas, { opacity: 1 });
-    loadRoot.style.pointerEvents = 'none';
+    loadRoot.style.pointerEvents = "none";
     gsap.to(loadRoot, {
       opacity: 0,
       duration: window.pageTransition.params.in,
-      ease: 'power2.out',
+      ease: "power2.out",
       onComplete: () => loadRoot.remove(),
     });
     introReveal(texts[0], 0);
@@ -415,27 +455,24 @@ async function boot() {
     media.forEach(play);
     gsap.ticker.tick();
     gsap.set(canvas, { opacity: 1 });
-    preloader.play(
-      () => {
-        document.documentElement.removeAttribute('data-loading');
-        transition.playOnly(0);
-        view.busy = false;
-        const mode = pendingView;
-        pendingView = null;
-        if (mode) setView(mode);
-      },
+    preloader.play(() => {
+      document.documentElement.removeAttribute("data-loading");
+      transition.playOnly(0);
+      view.busy = false;
+      const mode = pendingView;
+      pendingView = null;
+      if (mode) setView(mode);
+    }, [
+      [PRELOADER.cues.title, () => introReveal(texts[0])],
+      [PRELOADER.cues.ui, () => revealUI(uiInners, 0)],
       [
-        [PRELOADER.cues.title, () => introReveal(texts[0])],
-        [PRELOADER.cues.ui, () => revealUI(uiInners, 0)],
-        [
-          PRELOADER.cues.unlock,
-          () => {
-            scroll.enabled = true;
-            cursor.setEnabled(true);
-          },
-        ],
+        PRELOADER.cues.unlock,
+        () => {
+          scroll.enabled = true;
+          cursor.setEnabled(true);
+        },
       ],
-    );
+    ]);
   } else {
     const byVeil = window.pageTransition.arrivingByVeil;
     play(media[0]);
@@ -450,11 +487,11 @@ async function boot() {
       if (orbitModule) gsap.delayedCall(1.5, () => warmOrbit().catch(() => {}));
       if (!byVeil) return;
       introReveal(texts[0], 0);
-      gsap.to(arrive, { extra: 0, duration: 1.3, ease: 'expo.out' });
+      gsap.to(arrive, { extra: 0, duration: 1.3, ease: "expo.out" });
     });
   }
 
-  window.addEventListener('resize', () => {
+  window.addEventListener("resize", () => {
     renderer.resize();
     if (orbit) orbit.resize();
     gallery.layout();
@@ -462,8 +499,8 @@ async function boot() {
     if (preloader && preloader.active) preloader.layout();
   });
 
-  const sliderTexts = document.querySelectorAll('.slide-title, .slide-meta');
-  const switchButtons = document.querySelectorAll('[data-view]');
+  const sliderTexts = document.querySelectorAll(".slide-title, .slide-meta");
+  const switchButtons = document.querySelectorAll("[data-view]");
 
   function markSwitch(mode) {
     const shown = queuedView || mode;
@@ -471,9 +508,9 @@ async function boot() {
     document.documentElement.dataset.view = shown;
     switchButtons.forEach((b) => {
       const on = b.dataset.view === shown;
-      b.classList.toggle('is-active', on);
-      if (on) b.setAttribute('aria-current', 'page');
-      else b.removeAttribute('aria-current');
+      b.classList.toggle("is-active", on);
+      if (on) b.setAttribute("aria-current", "page");
+      else b.removeAttribute("aria-current");
     });
   }
 
@@ -490,10 +527,10 @@ async function boot() {
       return;
     }
     if (mode === view.mode) return;
-    if (mode === 'orbit' || view.mode === 'orbit') {
+    if (mode === "orbit" || view.mode === "orbit") {
       view.busy = true;
       await orbitReady();
-      if (mode === 'orbit') toOrbit(view.mode);
+      if (mode === "orbit") toOrbit(view.mode);
       else fromOrbit(mode);
       return;
     }
@@ -501,7 +538,7 @@ async function boot() {
     view.busy = true;
     markSwitch(mode);
 
-    if (mode === 'gallery') {
+    if (mode === "gallery") {
       scroll.enabled = false;
       const index = Math.round(scroll.target);
       scroll.jump(index);
@@ -539,10 +576,22 @@ async function boot() {
   function sliderCards(centre) {
     const W = window.innerWidth;
     const H = window.innerHeight;
-    const list = [{ slide: centre, rect: { x: 0, y: 0, w: W, h: H }, zoom: SLIDES[centre].zoom, overlay: OVERLAY.opacity }];
+    const list = [
+      {
+        slide: centre,
+        rect: { x: 0, y: 0, w: W, h: H },
+        zoom: SLIDES[centre].zoom,
+        overlay: OVERLAY.opacity,
+      },
+    ];
     [-1, 1, -2, 2].forEach((k) => {
       const cx = Math.sign(k) * (3 * Math.abs(k) + 1) * gallery.slot;
-      const rect = { x: W / 2 + cx - gallery.cardW / 2, y: (H - gallery.cardH) / 2, w: gallery.cardW, h: gallery.cardH };
+      const rect = {
+        x: W / 2 + cx - gallery.cardW / 2,
+        y: (H - gallery.cardH) / 2,
+        w: gallery.cardW,
+        h: gallery.cardH,
+      };
       list.push({ slide: mod(centre + k), rect, zoom: 1, overlay: 0 });
     });
     return list;
@@ -553,18 +602,24 @@ async function boot() {
     const H = window.innerHeight;
     return gallery
       .cards()
-      .map(({ i, key, rect: [cx, cy, w, h] }) => ({ key, slide: i, rect: { x: W / 2 + cx - w / 2, y: H / 2 - cy - h / 2, w, h }, zoom: 1, overlay: 0 }))
+      .map(({ i, key, rect: [cx, cy, w, h] }) => ({
+        key,
+        slide: i,
+        rect: { x: W / 2 + cx - w / 2, y: H / 2 - cy - h / 2, w, h },
+        zoom: 1,
+        overlay: 0,
+      }))
       .sort((a, b) => (b.key === centre) - (a.key === centre));
   }
 
   function toOrbit(from) {
-    view.mode = 'orbit';
-    markSwitch('orbit');
+    view.mode = "orbit";
+    markSwitch("orbit");
     cursor.setPill(true);
     let sources;
     let centre;
     let duration;
-    if (from === 'slider') {
+    if (from === "slider") {
       scroll.enabled = false;
       const index = Math.round(scroll.target);
       scroll.jump(index);
@@ -596,7 +651,7 @@ async function boot() {
       centre,
       duration,
       sphere: -SPHERE.gallery,
-      divider: from === 'gallery',
+      divider: from === "gallery",
       onComplete: () => (view.busy = false),
     });
     view.flat = false;
@@ -611,7 +666,7 @@ async function boot() {
     const index = card.slide;
     let targets;
     let duration;
-    if (to === 'slider') {
+    if (to === "slider") {
       gallery.resetZoom();
       scroll.jump(index);
       texts.forEach((t) => t.update(index));
@@ -633,10 +688,10 @@ async function boot() {
       duration,
       wipe: OPEN,
       sphere: SPHERE.slider,
-      divider: to === 'gallery',
+      divider: to === "gallery",
       onComplete: () => {
         orbit.leave();
-        if (to === 'slider') {
+        if (to === "slider") {
           transition.playOnly(index);
           transition.update(index);
           const m = media[index];
@@ -671,20 +726,20 @@ async function boot() {
         ease: EASE_SHOW,
         delay: 0.8,
         overwrite: true,
-        onComplete: () => gsap.getProperty(inner, 'yPercent') === 0 && inEl.classList.remove('ui-mask'),
+        onComplete: () => gsap.getProperty(inner, "yPercent") === 0 && inEl.classList.remove("ui-mask"),
       },
     );
   }
 
   switchButtons.forEach((b) =>
-    b.addEventListener('click', (e) => {
+    b.addEventListener("click", (e) => {
       e.preventDefault();
       setView(b.dataset.view);
     }),
   );
 
   const bottomOf = { slider: [], gallery: [rulerEl], orbit: [] };
-  const workHidden = () => [document.querySelector('.view-switch'), ...bottomOf[view.mode]];
+  const workHidden = () => [document.querySelector(".view-switch"), ...bottomOf[view.mode]];
   function hiddenInners() {
     return workHidden().map(maskOf);
   }
@@ -706,13 +761,13 @@ async function boot() {
       {
         yPercent: 0,
         duration: 1.2,
-        ease: 'expo.out',
+        ease: "expo.out",
         stagger: 0.05,
         overwrite: true,
         onComplete: () =>
           workHidden().forEach((el) => {
-            const inner = el.querySelector(':scope > .ui-in');
-            if (inner && gsap.getProperty(inner, 'yPercent') === 0) el.classList.remove('ui-mask');
+            const inner = el.querySelector(":scope > .ui-in");
+            if (inner && gsap.getProperty(inner, "yPercent") === 0) el.classList.remove("ui-mask");
           }),
       },
     );
@@ -720,13 +775,13 @@ async function boot() {
       gsap.fromTo(
         text.titleMids,
         { yPercent: 120 },
-        { yPercent: 0, duration: 1.2, ease: 'expo.out', stagger: 0.04, delay: 0.1, overwrite: true },
+        { yPercent: 0, duration: 1.2, ease: "expo.out", stagger: 0.04, delay: 0.1, overwrite: true },
       );
     }
     view.busy = false;
-    if (view.mode === 'gallery') {
+    if (view.mode === "gallery") {
       gallery.enabled = true;
-    } else if (view.mode === 'orbit') {
+    } else if (view.mode === "orbit") {
       orbit.close();
     } else {
       scroll.enabled = true;
@@ -744,7 +799,6 @@ async function boot() {
     work.open(SLIDES[mod(index)], media[mod(index)]);
   }
 
-
   work.onCloseStart = (old) => {
     if (!old.isVideo) return;
     try {
@@ -754,18 +808,18 @@ async function boot() {
   };
 
   work.onCloseSettle = (source) => {
-    if (source.kind !== 'slide' || !gallery.opening) return;
+    if (source.kind !== "slide" || !gallery.opening) return;
     gallery.opening.reveal = true;
     gallery.revealDivider();
   };
 
   work.onClosed = (source) => {
-    if (source.kind === 'orbit') {
+    if (source.kind === "orbit") {
       orbitOpening = false;
       showHome(null);
       return;
     }
-    if (source.kind === 'slide') {
+    if (source.kind === "slide") {
       const revealed = gallery.opening && gallery.opening.reveal;
       gallery.opening = null;
       if (!revealed) gallery.revealDivider();
@@ -773,8 +827,8 @@ async function boot() {
       return;
     }
     const index = Math.round(scroll.target);
-    view.mode = 'slider';
-    markSwitch('slider');
+    view.mode = "slider";
+    markSwitch("slider");
     transition.update(index);
     transition.playOnly(mod(index));
     showHome(texts[mod(index)]);
@@ -799,7 +853,7 @@ async function boot() {
     hideForWork(null);
     work
       .open(SLIDES[i], m, {
-        kind: 'orbit',
+        kind: "orbit",
         start,
         overlay,
         fit: { w: RINGS.cardAspect, h: 1 },
@@ -826,9 +880,9 @@ async function boot() {
     return orbitPictures.get(card.picture);
   }
 
-  document.addEventListener('click', (e) => {
-    if (e.target.closest('[data-ui], [data-work]')) return;
-    if (view.mode === 'orbit') {
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-ui], [data-work]")) return;
+    if (view.mode === "orbit") {
       const card = orbit && orbit.hovered;
       if (view.busy || work.isOpen || !card || !SLIDES[card.slide].work) return;
       view.busy = true;
@@ -836,7 +890,7 @@ async function boot() {
       openFromOrbit(card);
       return;
     }
-    if (view.mode !== 'slider' || view.busy || work.isOpen) return;
+    if (view.mode !== "slider" || view.busy || work.isOpen) return;
     const index = Math.round(scroll.target);
     if (!SLIDES[mod(index)].work) return;
     view.busy = true;
@@ -845,14 +899,14 @@ async function boot() {
   });
 
   gallery.onOpen = (index) => {
-    if (view.mode !== 'gallery' || view.busy || work.isOpen || !SLIDES[mod(index)].work) return false;
+    if (view.mode !== "gallery" || view.busy || work.isOpen || !SLIDES[mod(index)].work) return false;
     view.busy = true;
     sound.play();
     gallery.enabled = false;
     hideForWork(null);
     work
       .open(SLIDES[mod(index)], media[mod(index)], {
-        kind: 'slide',
+        kind: "slide",
         get start() {
           return gallery.cardRect(index);
         },
@@ -920,7 +974,7 @@ async function boot() {
       renderer.clear(true);
     } else if (gallery.visible) {
       renderer.clear();
-      if (view.mode === 'gallery') syncGalleryVideos();
+      if (view.mode === "gallery") syncGalleryVideos();
       gallery.visibleMedia().forEach(uploadVideo);
       gallery.render();
       step(mod(Math.round(gallery.position)));

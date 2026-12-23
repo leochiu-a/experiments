@@ -19,7 +19,11 @@ let listening = false;
 
 function locate() {
   under = pointer ? document.elementFromPoint(pointer.x, pointer.y) : null;
-  target = pointer ? (redirect && under === redirect.element ? redirect.onPage(pointer.x, pointer.y) : pointer) : null;
+  target = pointer
+    ? redirect && under === redirect.element
+      ? redirect.onPage(pointer.x, pointer.y)
+      : pointer
+    : null;
 }
 
 function notify() {
@@ -62,7 +66,11 @@ function listen() {
 }
 
 const inside = (box: DOMRect, point: Point | null): point is Point =>
-  point !== null && point.x >= box.left && point.x <= box.right && point.y >= box.top && point.y <= box.bottom;
+  point !== null &&
+  point.x >= box.left &&
+  point.x <= box.right &&
+  point.y >= box.top &&
+  point.y <= box.bottom;
 
 /** Lets the loupe follow the pointer over this canvas. Returns the cleanup. */
 export function followPointer(canvas: HTMLCanvasElement): () => void {

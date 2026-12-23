@@ -17,7 +17,8 @@ export const SUDOKU_PEERS: readonly (readonly number[])[] = (() => {
       const r = Math.floor(other / size);
       const c = other % size;
       const sameBox =
-        Math.floor(r / boxRows) === Math.floor(row / boxRows) && Math.floor(c / boxCols) === Math.floor(col / boxCols);
+        Math.floor(r / boxRows) === Math.floor(row / boxRows) &&
+        Math.floor(c / boxCols) === Math.floor(col / boxCols);
       if (r === row || c === col || sameBox) peers.push(other);
     }
     return peers;

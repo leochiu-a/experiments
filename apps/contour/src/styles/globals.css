@@ -160,7 +160,9 @@ section[id] {
 .masthead {
   font-size: clamp(76px, 17.5vw, 250px);
   font-weight: 800;
-  font-variation-settings: "opsz" 144, "SOFT" 30;
+  font-variation-settings:
+    "opsz" 144,
+    "SOFT" 30;
   letter-spacing: -0.035em;
   line-height: 0.82;
   margin-left: -0.04em;

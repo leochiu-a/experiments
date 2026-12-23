@@ -38,7 +38,7 @@
 }
 
 .nf-r {
-  font-feature-settings: 'ss01' 1;
+  font-feature-settings: "ss01" 1;
 }
 
 .nf-r1 {
@@ -109,7 +109,7 @@
 }
 
 .nf-link::after {
-  content: '';
+  content: "";
   position: absolute;
   left: 0;
   right: 0;

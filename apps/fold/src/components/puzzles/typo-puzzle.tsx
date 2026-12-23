@@ -24,7 +24,12 @@ type ViewProps = { game: TypoGame; state: TypoState } | { game: null; state: nul
 function TypoPuzzleView({ game, state }: ViewProps) {
   const copy = useRef<HTMLParagraphElement>(null);
   const time = formatTime(state?.seconds ?? 0);
-  const left = !game || !state ? "5 to find" : state.done ? "All found" : `${game.slips.length - state.found.size} to find`;
+  const left =
+    !game || !state
+      ? "5 to find"
+      : state.done
+        ? "All found"
+        : `${game.slips.length - state.found.size} to find`;
 
   const strike = (event: MouseEvent<HTMLButtonElement>, index: number) => {
     if (game?.strike(index) !== "miss") return;
@@ -61,8 +66,8 @@ function TypoPuzzleView({ game, state }: ViewProps) {
         </p>
       </header>
       <p className="agate puzzle__how">
-        Five slips have been set into this paragraph of the paper. Tap each word that is wrong, and the blue pencil puts it
-        right. A word that was right costs five seconds.
+        Five slips have been set into this paragraph of the paper. Tap each word that is wrong, and the blue
+        pencil puts it right. A word that was right costs five seconds.
       </p>
       <div className="markup__sheet" data-time={game ? time : undefined}>
         <p className="markup__copy typo__copy" data-typo-copy="" ref={copy}>

@@ -1,7 +1,16 @@
 // The desk: pick up the blue pencil (bundle `wn`, lines 7287–7520).
 // Choose a mark, tap a word; the pencil draws, and a beat later the typesetter sets the tag.
 
-import { Fragment, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
+import {
+  Fragment,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type MouseEvent,
+  type ReactNode,
+} from "react";
 import { motionOn } from "@/lib/proof";
 import { MARKS, MARK_SAID, MARK_TAG, clearFresh, cleanCopy, runs, type Mark, type Word } from "./copy";
 import { drawPencil } from "./pencil";
@@ -35,7 +44,8 @@ export function MarkupDesk() {
   // Draw the pencil over the copy as laid out by this render.
   useLayoutEffect(() => {
     wordsRef.current = words;
-    if (copyRef.current && pencilRef.current) drawPencil(copyRef.current, pencilRef.current, words, motionOn());
+    if (copyRef.current && pencilRef.current)
+      drawPencil(copyRef.current, pencilRef.current, words, motionOn());
   }, [words]);
 
   // Redraw when the copy rewraps (new width, late fonts). Nothing is drawn on afresh.
@@ -168,7 +178,8 @@ export function MarkupDesk() {
           Pick up the blue pencil
         </p>
         <p className="agate">
-          Choose a mark, then tap a word. The HTML it stands for is set underneath. Tap a marked word with the same mark to rub it out. There are four things wrong with this copy.
+          Choose a mark, then tap a word. The HTML it stands for is set underneath. Tap a marked word with the
+          same mark to rub it out. There are four things wrong with this copy.
         </p>
       </header>
       <div className="markup__tools" role="group" aria-label="Marks">
@@ -190,7 +201,12 @@ export function MarkupDesk() {
             </span>
           </button>
         ))}
-        <button type="button" className="markup__tool markup__tool--reset" data-markup-reset="" onClick={reset}>
+        <button
+          type="button"
+          className="markup__tool markup__tool--reset"
+          data-markup-reset=""
+          onClick={reset}
+        >
           Clean copy
         </button>
       </div>
@@ -236,7 +252,8 @@ export function MarkupDesk() {
           )}
         </p>
         <p className="agate visually-hidden" id="markup-keys">
-          With a keyboard: the left and right arrows move the pencil from word to word. Enter makes the mark. The keys 1 to 4 choose the mark.
+          With a keyboard: the left and right arrows move the pencil from word to word. Enter makes the mark.
+          The keys 1 to 4 choose the mark.
         </p>
       </div>
       <p className="agate markup__said" data-markup-said="" aria-live="polite">
@@ -273,15 +290,30 @@ export function MarkupDesk() {
 }
 
 const TOOLS: { mark: Mark; title: string; label: string; sign: string }[] = [
-  { mark: "strike", title: "A line through the word. Take it out", label: "Strike", sign: "M2 10 C14 7, 30 12, 42 8" },
-  { mark: "italic", title: "One line under. Set it in italic", label: "Underline", sign: "M3 14 C16 13, 28 15, 41 14" },
+  {
+    mark: "strike",
+    title: "A line through the word. Take it out",
+    label: "Strike",
+    sign: "M2 10 C14 7, 30 12, 42 8",
+  },
+  {
+    mark: "italic",
+    title: "One line under. Set it in italic",
+    label: "Underline",
+    sign: "M3 14 C16 13, 28 15, 41 14",
+  },
   {
     mark: "bold",
     title: "A wavy line under. Set it in bold",
     label: "Wavy line",
     sign: "M3 13 q4.75 -5 9.5 0 q4.75 5 9.5 0 q4.75 -5 9.5 0 q4.75 5 9.5 0",
   },
-  { mark: "insert", title: "A word is missing before this one. Write it in", label: "Caret", sign: "M15 16 L22 4 L29 16" },
+  {
+    mark: "insert",
+    title: "A word is missing before this one. Write it in",
+    label: "Caret",
+    sign: "M15 16 L22 4 L29 16",
+  },
 ];
 
 /**

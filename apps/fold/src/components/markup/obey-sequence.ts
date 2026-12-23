@@ -49,10 +49,14 @@ async function draw(stage: ObeyStage, svg: SVGSVGElement, d: string, duration = 
   svg.append(path);
   if (dotted) {
     path.setAttribute("class", "obey__dots");
-    await stage.animate(path, [{ clipPath: "inset(-4px 100% -4px 0)" }, { clipPath: "inset(-4px 0 -4px 0)" }], {
-      duration,
-      easing: "linear",
-    });
+    await stage.animate(
+      path,
+      [{ clipPath: "inset(-4px 100% -4px 0)" }, { clipPath: "inset(-4px 0 -4px 0)" }],
+      {
+        duration,
+        easing: "linear",
+      },
+    );
     return;
   }
   const length = path.getTotalLength();
@@ -154,12 +158,20 @@ export async function playObey(kind: ObeyKind, word: HTMLElement, stage: ObeySta
     stage.cancel(letters);
     await Promise.all(
       letters.map((letter, n) =>
-        stage.animate(letter, [{ transform: fallen(n) }, { transform: "translateY(-0.1em)", offset: 0.85 }, { transform: "none" }], {
-          duration: 430,
-          delay: n * 45,
-          easing: "cubic-bezier(0.2, 0.8, 0.3, 1)",
-          fill: "backwards",
-        }),
+        stage.animate(
+          letter,
+          [
+            { transform: fallen(n) },
+            { transform: "translateY(-0.1em)", offset: 0.85 },
+            { transform: "none" },
+          ],
+          {
+            duration: 430,
+            delay: n * 45,
+            easing: "cubic-bezier(0.2, 0.8, 0.3, 1)",
+            fill: "backwards",
+          },
+        ),
       ),
     );
     if (!stage.alive()) return;

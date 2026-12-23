@@ -61,9 +61,30 @@ export function rollerMesh(): Float32Array {
     round(from, 0.5);
     for (const end of [-0.5, 0.5]) {
       data.push(
-        0, 0, end, 0, 0, end * 2, 0, 0,
-        Math.cos(from), Math.sin(from), end, 0, 0, end * 2, 0, 0,
-        Math.cos(to), Math.sin(to), end, 0, 0, end * 2, 0, 0,
+        0,
+        0,
+        end,
+        0,
+        0,
+        end * 2,
+        0,
+        0,
+        Math.cos(from),
+        Math.sin(from),
+        end,
+        0,
+        0,
+        end * 2,
+        0,
+        0,
+        Math.cos(to),
+        Math.sin(to),
+        end,
+        0,
+        0,
+        end * 2,
+        0,
+        0,
       );
     }
   }
@@ -73,12 +94,8 @@ export function rollerMesh(): Float32Array {
 /** The proof: a sheet one unit square, facing +z. */
 export function sheetMesh(): Float32Array {
   return new Float32Array([
-    -0.5, -0.5, 0, 0, 0, 1, 0, 0,
-    0.5, -0.5, 0, 0, 0, 1, 1, 0,
-    -0.5, 0.5, 0, 0, 0, 1, 0, 1,
-    0.5, -0.5, 0, 0, 0, 1, 1, 0,
-    0.5, 0.5, 0, 0, 0, 1, 1, 1,
-    -0.5, 0.5, 0, 0, 0, 1, 0, 1,
+    -0.5, -0.5, 0, 0, 0, 1, 0, 0, 0.5, -0.5, 0, 0, 0, 1, 1, 0, -0.5, 0.5, 0, 0, 0, 1, 0, 1, 0.5, -0.5, 0, 0,
+    0, 1, 1, 0, 0.5, 0.5, 0, 0, 0, 1, 1, 1, -0.5, 0.5, 0, 0, 0, 1, 0, 1,
   ]);
 }
 

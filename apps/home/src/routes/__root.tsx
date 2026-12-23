@@ -16,7 +16,13 @@ export const Route = createRootRoute({
       { name: "robots", content: "noindex, nofollow" },
     ],
     // The faces the first screen is set in, fetched with the page rather than once its CSS is parsed.
-    links: [sourceSerif, plexMono].map((href) => ({ rel: "preload", href, as: "font", type: "font/woff2", crossOrigin: "anonymous" as const })),
+    links: [sourceSerif, plexMono].map((href) => ({
+      rel: "preload",
+      href,
+      as: "font",
+      type: "font/woff2",
+      crossOrigin: "anonymous" as const,
+    })),
   }),
   component: RootDocument,
   notFoundComponent: NotFound,

@@ -33,5 +33,19 @@ for (const [id, shots] of Object.entries(WORKS)) {
   console.log(id);
 }
 // Crumb's cover is its film: the oven, looped, without sound.
-ffmpeg("-i", join(orbit, "crumb.mp4"), "-an", "-c:v", "libx264", "-crf", "24", "-preset", "slow", "-pix_fmt", "yuv420p",
-  "-movflags", "+faststart", dir(join(out, "crumb/loop.mp4")));
+ffmpeg(
+  "-i",
+  join(orbit, "crumb.mp4"),
+  "-an",
+  "-c:v",
+  "libx264",
+  "-crf",
+  "24",
+  "-preset",
+  "slow",
+  "-pix_fmt",
+  "yuv420p",
+  "-movflags",
+  "+faststart",
+  dir(join(out, "crumb/loop.mp4")),
+);

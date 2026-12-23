@@ -46,7 +46,9 @@ function report(note: number[], done?: Done): Pick<Desk, "said" | "source"> {
   if (done?.did === "back") {
     const word = WORDS[done.id].text;
     return {
-      said: note.length ? `Put “${word}” back. The note reads: ${reads}` : `Put “${word}” back. The note is blank.`,
+      said: note.length
+        ? `Put “${word}” back. The note reads: ${reads}`
+        : `Put “${word}” back. The note is blank.`,
       source: KEYS,
     };
   }
@@ -267,8 +269,8 @@ export function CutDesk({ children }: { children: ReactNode }) {
         ))}
       </div>
       <p className="agate visually-hidden" id="cut-keys">
-        With a keyboard: the left and right arrows move the scissors from word to word. Enter cuts the word out, or puts
-        it back.
+        With a keyboard: the left and right arrows move the scissors from word to word. Enter cuts the word
+        out, or puts it back.
       </p>
       <div className="cut__board" data-cut-board="">
         <div className="cut__bar">

@@ -46,11 +46,19 @@ export function SpikeAndBasket({ pages }: { pages: SpikedPageLink[] }) {
 
     const entries: SpikedEntry[] = [
       ...pages,
-      { hed: arriving ? "Read it again from the top" : "Go to the front page", page: "", href: "/", lost: true },
+      {
+        hed: arriving ? "Read it again from the top" : "Go to the front page",
+        page: "",
+        href: "/",
+        lost: true,
+      },
     ];
 
     // Lay the stage out first: the scene takes its size from it.
-    stage.style.setProperty("--stage-top", `${Math.round(stage.getBoundingClientRect().top + window.scrollY)}px`);
+    stage.style.setProperty(
+      "--stage-top",
+      `${Math.round(stage.getBoundingClientRect().top + window.scrollY)}px`,
+    );
     stage.setAttribute("data-live", "");
     const box = stage.getBoundingClientRect();
 
@@ -65,7 +73,11 @@ export function SpikeAndBasket({ pages }: { pages: SpikedPageLink[] }) {
         : undefined,
       onRead(entry) {
         if (!entry) return setReading(null);
-        const label = entry.lost ? (arriving ? "The last copy" : "Not in this edition") : `Page ${entry.page}`;
+        const label = entry.lost
+          ? arriving
+            ? "The last copy"
+            : "Not in this edition"
+          : `Page ${entry.page}`;
         setReading({ ...entry, label });
       },
       onFollow: () => linkRef.current?.click(),
@@ -145,7 +157,9 @@ export function SpikeAndBasket({ pages }: { pages: SpikedPageLink[] }) {
           <h1 className="banner" data-fit="2">
             This page was spiked
           </h1>
-          <p className="dek">No page of that name is in this edition. The ones that are have ended up in the basket</p>
+          <p className="dek">
+            No page of that name is in this edition. The ones that are have ended up in the basket
+          </p>
         </header>
         <p className="agate spike__how">Pick up a ball of paper and throw it. Tap one to smooth it out.</p>
         <div className="spike__read" data-spike-read="" aria-live="polite" hidden={!reading}>
@@ -156,13 +170,23 @@ export function SpikeAndBasket({ pages }: { pages: SpikedPageLink[] }) {
             {reading?.hed}
           </a>
           <p className="spike__keys">
-            <button type="button" className="spike__key" data-spike-go="" onClick={() => linkRef.current?.click()}>
+            <button
+              type="button"
+              className="spike__key"
+              data-spike-go=""
+              onClick={() => linkRef.current?.click()}
+            >
               {"Read it "}
               <span className="manicule" aria-hidden="true">
                 ☞
               </span>
             </button>
-            <button type="button" className="spike__key" data-spike-back="" onClick={() => sceneRef.current?.putBack()}>
+            <button
+              type="button"
+              className="spike__key"
+              data-spike-back=""
+              onClick={() => sceneRef.current?.putBack()}
+            >
               Screw it up again
             </button>
           </p>

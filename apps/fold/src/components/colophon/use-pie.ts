@@ -111,7 +111,11 @@ function pieTheType(section: HTMLElement, stage: HTMLElement, text: HTMLElement)
     if (sides.length === 2) {
       fitTheV(text, sides);
       let size = 1;
-      for (let step = 0; step < 8 && text.getBoundingClientRect().height > stage.offsetHeight * 0.56; step += 1) {
+      for (
+        let step = 0;
+        step < 8 && text.getBoundingClientRect().height > stage.offsetHeight * 0.56;
+        step += 1
+      ) {
         size *= 0.93;
         text.style.setProperty("--pie-size", size.toFixed(3));
         fitTheV(text, sides);

@@ -20,7 +20,11 @@ export const smooth = (value: number) => {
 };
 
 const catmullRom = (p0: number, p1: number, p2: number, p3: number, t: number) =>
-  0.5 * (2 * p1 + (p2 - p0) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (3 * p1 - p0 - 3 * p2 + p3) * t * t * t);
+  0.5 *
+  (2 * p1 +
+    (p2 - p0) * t +
+    (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t +
+    (3 * p1 - p0 - 3 * p2 + p3) * t * t * t);
 
 export type CameraKey = { at: number; eye: Vec3; target: Vec3; fov: number; roll: number };
 export type CameraPose = { eye: Vec3; target: Vec3; fov: number; roll: number };
@@ -37,7 +41,9 @@ export function cameraAlong(keys: CameraKey[], at: number): CameraPose {
   ];
   const t = (at - k1.at) / (k2.at - k1.at);
   const vector = (pick: (key: CameraKey) => Vec3) =>
-    [0, 1, 2].map((axis) => catmullRom(pick(k0)[axis], pick(k1)[axis], pick(k2)[axis], pick(k3)[axis], t)) as Vec3;
+    [0, 1, 2].map((axis) =>
+      catmullRom(pick(k0)[axis], pick(k1)[axis], pick(k2)[axis], pick(k3)[axis], t),
+    ) as Vec3;
   return {
     eye: vector((key) => key.eye),
     target: vector((key) => key.target),
@@ -46,7 +52,8 @@ export function cameraAlong(keys: CameraKey[], at: number): CameraPose {
   };
 }
 
-export const cssValue = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+export const cssValue = (name: string) =>
+  getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
 /** A CSS custom property holding a time, in milliseconds. */
 export function cssTime(name: string) {
@@ -81,7 +88,8 @@ export function fadeOut(element: Element, duration = cssTime("--t-snap") || 120)
 }
 
 /** The roll of pages: the element holding every page view. */
-export const rollElement = () => document.querySelector<HTMLElement>("[data-taxi]") ?? document.querySelector<HTMLElement>("#stories");
+export const rollElement = () =>
+  document.querySelector<HTMLElement>("[data-taxi]") ?? document.querySelector<HTMLElement>("#stories");
 
 /** The page path in view, with a trailing slash. */
 export const currentPath = () => {

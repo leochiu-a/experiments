@@ -17,9 +17,21 @@ const TRAIL_NOTES: Record<string, string> = {
 };
 
 const CONDITIONS = [
-  { kind: "wind", title: "Wind", text: "Westerlies cross the Ostgrat shoulder at 30–50 km/h most afternoons." },
-  { kind: "snowline", title: "Snowline", text: "The line moves daily between 1 600 and 2 300 m through the shoulder season." },
-  { kind: "cloud", title: "Cloud shadow", text: "Cumulus builds over Kessel Horn by noon; its shadow is a fair clock." },
+  {
+    kind: "wind",
+    title: "Wind",
+    text: "Westerlies cross the Ostgrat shoulder at 30–50 km/h most afternoons.",
+  },
+  {
+    kind: "snowline",
+    title: "Snowline",
+    text: "The line moves daily between 1 600 and 2 300 m through the shoulder season.",
+  },
+  {
+    kind: "cloud",
+    title: "Cloud shadow",
+    text: "Cumulus builds over Kessel Horn by noon; its shadow is a fair clock.",
+  },
 ] as const;
 
 function Home() {
@@ -35,7 +47,12 @@ function Home() {
         <section id="cover" className="cover">
           <h1 className="masthead" aria-label={MASTHEAD}>
             {[...MASTHEAD].map((letter, i) => (
-              <span key={i} className="masthead-letter" style={{ "--i": i } as React.CSSProperties} aria-hidden="true">
+              <span
+                key={i}
+                className="masthead-letter"
+                style={{ "--i": i } as React.CSSProperties}
+                aria-hidden="true"
+              >
                 {letter}
               </span>
             ))}
@@ -46,7 +63,10 @@ function Home() {
           </p>
           <figure className="cover-figure">
             <CoverMap />
-            <figcaption>Sheet 1. The range from the Lowe valley to Ostgrat. Contours every 100 m, index contours every 500 m.</figcaption>
+            <figcaption>
+              Sheet 1. The range from the Lowe valley to Ostgrat. Contours every 100 m, index contours every
+              500 m.
+            </figcaption>
           </figure>
         </section>
 
@@ -54,13 +74,13 @@ function Home() {
           <div className="range-text">
             <h2>The range</h2>
             <p>
-              The Varden is a short, steep range: twenty-four kilometres of granite between the Lowe valley and the
-              Ostgrat shoulder. Its contours crowd together on the north faces and loosen into meadow on the south, which is
-              where every trail in this atlas begins.
+              The Varden is a short, steep range: twenty-four kilometres of granite between the Lowe valley
+              and the Ostgrat shoulder. Its contours crowd together on the north faces and loosen into meadow
+              on the south, which is where every trail in this atlas begins.
             </p>
             <p>
-              The maps here are drawn from a single survey of the range. Every sheet, profile and relief model reads the same
-              heights, so a line on one page is the same line on the next.
+              The maps here are drawn from a single survey of the range. Every sheet, profile and relief model
+              reads the same heights, so a line on one page is the same line on the next.
             </p>
           </div>
           <dl className="range-figures">
@@ -86,8 +106,8 @@ function Home() {
           <div className="section ridge-intro">
             <h2 id="ridge-title">The Ridge Route</h2>
             <p>
-              {km(RIDGE_ROUTE.length)} from the trailhead at {metres(top)} to the summit of Mt. Varden at {metres(summit)}, with{" "}
-              {metres(RIDGE_ROUTE.ascent)} of climbing. Scroll to walk it.
+              {km(RIDGE_ROUTE.length)} from the trailhead at {metres(top)} to the summit of Mt. Varden at{" "}
+              {metres(summit)}, with {metres(RIDGE_ROUTE.ascent)} of climbing. Scroll to walk it.
             </p>
           </div>
           <RidgeScene summary={summary} />
@@ -126,8 +146,8 @@ function Home() {
 
         <footer className="section colophon">
           <p>
-            Contour is a fictional atlas. The Varden Range, its trails and huts are drawn from a seeded height field; no
-            route here exists.
+            Contour is a fictional atlas. The Varden Range, its trails and huts are drawn from a seeded height
+            field; no route here exists.
           </p>
           <p className="colophon-small">Set in Fraunces, Source Serif 4 and IBM Plex Mono.</p>
         </footer>

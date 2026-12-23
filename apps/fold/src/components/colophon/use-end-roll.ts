@@ -30,9 +30,9 @@ const smoother = (value: number) => {
  * False when nothing on the roll links there.
  */
 async function goToPage(path: string): Promise<boolean> {
-  const link = [...document.querySelectorAll<HTMLAnchorElement>(`#stories a[href="${CSS.escape(withBase(path))}"]`)].find(
-    (anchor) => !anchor.hasAttribute("data-taxi-ignore"),
-  );
+  const link = [
+    ...document.querySelectorAll<HTMLAnchorElement>(`#stories a[href="${CSS.escape(withBase(path))}"]`),
+  ].find((anchor) => !anchor.hasAttribute("data-taxi-ignore"));
   if (!link) return false;
   link.click();
   return true;
@@ -82,7 +82,14 @@ function foldTheLastCopy(
     if (!created || !press) return null;
     created.canvas.classList.add("endroll__press");
     plateScale = created.plateScale(1);
-    print = press.printViews([view], created.width, created.height, created.gap, plateScale, section.getBoundingClientRect().top);
+    print = press.printViews(
+      [view],
+      created.width,
+      created.height,
+      created.gap,
+      plateScale,
+      section.getBoundingClientRect().top,
+    );
     created.mount(print, 1);
     return created;
   };

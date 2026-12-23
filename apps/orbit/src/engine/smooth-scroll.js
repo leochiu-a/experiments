@@ -1,7 +1,14 @@
 const clamp = (min, v, max) => Math.max(min, Math.min(v, max));
 
 export class SmoothScroll {
-  constructor({ duration = 1.2, easing = (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), wheelMultiplier = 1, normalizeWheel = true, limit = null, enabled = null } = {}) {
+  constructor({
+    duration = 1.2,
+    easing = (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    wheelMultiplier = 1,
+    normalizeWheel = true,
+    limit = null,
+    enabled = null,
+  } = {}) {
     this.options = { duration, easing, wheelMultiplier, normalizeWheel, limit, enabled };
     this.virtual = Boolean(limit);
     this.targetScroll = this.animatedScroll = this.virtual ? 0 : window.scrollY;
@@ -10,8 +17,8 @@ export class SmoothScroll {
     this.animation = null;
     this.time = null;
 
-    window.addEventListener('wheel', (e) => this.onWheel(e), { passive: false });
-    if (!this.virtual) window.addEventListener('scroll', () => this.onScroll(), { passive: false });
+    window.addEventListener("wheel", (e) => this.onWheel(e), { passive: false });
+    if (!this.virtual) window.addEventListener("scroll", () => this.onScroll(), { passive: false });
   }
 
   get limit() {

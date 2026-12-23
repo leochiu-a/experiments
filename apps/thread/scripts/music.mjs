@@ -37,11 +37,13 @@ function render({ bpm, bars, barsPerChord, chords, seed, arp, kickFrom, hatFrom 
   // Pad: three detuned saws per note, stereo spread, one-pole lowpass whose cutoff breathes.
   const voices = 3;
   const phase = new Float64Array(8 * voices).map(() => rnd());
-  let lpL = 0, lpR = 0;
+  let lpL = 0,
+    lpR = 0;
   for (let i = 0; i < n; i++) {
     const t = i / RATE;
     const chord = chordAt(t);
-    let l = 0, r = 0;
+    let l = 0,
+      r = 0;
     chord.forEach((note, k) => {
       for (let v = 0; v < voices; v++) {
         const j = k * voices + v;
@@ -94,7 +96,8 @@ function render({ bpm, bars, barsPerChord, chords, seed, arp, kickFrom, hatFrom 
   }
   // Air: filtered noise on the off-beats.
   for (let b = hatFrom * 4; b < bars * 4; b++) {
-    let hp = 0, prev = 0;
+    let hp = 0,
+      prev = 0;
     const pan = rnd() * 0.6 - 0.3;
     add((b + 0.5) * beat, 0.09, (t) => {
       const x = rnd() * 2 - 1;
@@ -111,7 +114,11 @@ function render({ bpm, bars, barsPerChord, chords, seed, arp, kickFrom, hatFrom 
     const chord = chordAt(t0);
     const note = chord[arp.order[e % arp.order.length] % chord.length] + 12;
     const f = midi(note);
-    for (const [delay, gl, gr] of [[0, 0.06, 0.06], [beat * 0.75, 0.035, 0], [beat * 1.5, 0, 0.022]]) {
+    for (const [delay, gl, gr] of [
+      [0, 0.06, 0.06],
+      [beat * 0.75, 0.035, 0],
+      [beat * 1.5, 0, 0.022],
+    ]) {
       add(t0 + delay, 0.6, (t) => {
         const p = (f * t) % 1;
         const tri = 4 * Math.abs(p - 0.5) - 1;
@@ -138,21 +145,45 @@ function render({ bpm, bars, barsPerChord, chords, seed, arp, kickFrom, hatFrom 
   return pcm;
 }
 
-const D = 50, E = 52, F = 53, G = 55, A = 57, Bb = 58, C = 60;
+const D = 50,
+  E = 52,
+  F = 53,
+  G = 55,
+  A = 57,
+  Bb = 58,
+  C = 60;
 const LOOPS = {
   // D minor, i – VI – III – VII
   "thread-a": {
-    bpm: 84, bars: 32, barsPerChord: 2, seed: 7,
-    chords: [[D, F, A, C], [Bb - 12, D, F, A], [F, A, C, C + 4], [C - 12, G, C, C + 2]],
+    bpm: 84,
+    bars: 32,
+    barsPerChord: 2,
+    seed: 7,
+    chords: [
+      [D, F, A, C],
+      [Bb - 12, D, F, A],
+      [F, A, C, C + 4],
+      [C - 12, G, C, C + 2],
+    ],
     arp: { from: 8, rest: 0.18, order: [0, 2, 1, 3, 2, 1] },
-    kickFrom: 8, hatFrom: 16,
+    kickFrom: 8,
+    hatFrom: 16,
   },
   // D minor, i – iv – VI – V, slower and sparer
   "thread-b": {
-    bpm: 76, bars: 28, barsPerChord: 2, seed: 19,
-    chords: [[D, F, A, C], [G - 12, Bb - 12, D, F], [Bb - 12, D, F, A], [A - 12, C + 1 - 12, E, G]],
+    bpm: 76,
+    bars: 28,
+    barsPerChord: 2,
+    seed: 19,
+    chords: [
+      [D, F, A, C],
+      [G - 12, Bb - 12, D, F],
+      [Bb - 12, D, F, A],
+      [A - 12, C + 1 - 12, E, G],
+    ],
     arp: { from: 4, rest: 0.35, order: [3, 1, 2, 0] },
-    kickFrom: 12, hatFrom: 20,
+    kickFrom: 12,
+    hatFrom: 20,
   },
 };
 
@@ -161,8 +192,24 @@ mkdirSync(out, { recursive: true });
 for (const [name, loop] of Object.entries(LOOPS)) {
   const raw = join(out, `${name}.raw`);
   writeFileSync(raw, render(loop));
-  execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "s16le", "-ar", String(RATE), "-ac", "2", "-i", raw,
-    "-c:a", "libmp3lame", "-b:a", "128k", join(out, `${name}.mp3`)]);
+  execFileSync("ffmpeg", [
+    "-v",
+    "error",
+    "-y",
+    "-f",
+    "s16le",
+    "-ar",
+    String(RATE),
+    "-ac",
+    "2",
+    "-i",
+    raw,
+    "-c:a",
+    "libmp3lame",
+    "-b:a",
+    "128k",
+    join(out, `${name}.mp3`),
+  ]);
   rmSync(raw);
   console.log(name);
 }

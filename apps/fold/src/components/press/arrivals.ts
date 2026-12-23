@@ -53,16 +53,24 @@ export function runArrivals(view: HTMLElement): () => void {
       const text = walker.currentNode as Text;
       if (!/\S\S/.test(text.data)) continue;
       let block = text.parentElement;
-      while (block && block !== sheet && getComputedStyle(block).display.startsWith("inline")) block = block.parentElement;
+      while (block && block !== sheet && getComputedStyle(block).display.startsWith("inline"))
+        block = block.parentElement;
       if (
         block &&
         block !== sheet &&
         !blocks.has(block) &&
-        !(/flex|grid/.test(getComputedStyle(block).display) || !block.closest(".band") || block.closest(NOT_INKED) || block.closest(HEADLINES))
+        !(
+          /flex|grid/.test(getComputedStyle(block).display) ||
+          !block.closest(".band") ||
+          block.closest(NOT_INKED) ||
+          block.closest(HEADLINES)
+        )
       )
         blocks.add(block);
     }
-    return [...blocks].filter((block) => ![...blocks].some((other) => other !== block && other.contains(block)));
+    return [...blocks].filter(
+      (block) => ![...blocks].some((other) => other !== block && other.contains(block)),
+    );
   };
 
   const topOf = (element: Element) => element.getBoundingClientRect().top;
@@ -72,7 +80,8 @@ export function runArrivals(view: HTMLElement): () => void {
       sheet.querySelectorAll(selector).forEach((element) => {
         if (topOf(element) < below) return;
         if (kind === "rule") element.setAttribute("data-rule", "");
-        if (kind === "hed" || kind === "text" || kind === "object") element.setAttribute("data-unprinted", "");
+        if (kind === "hed" || kind === "text" || kind === "object")
+          element.setAttribute("data-unprinted", "");
         waiting.set(element, kind);
       });
     hold(":scope > hr", "rule");
@@ -105,7 +114,12 @@ export function runArrivals(view: HTMLElement): () => void {
       [
         { color: "transparent", textShadow: shadows("transparent", 1), easing: "steps(1, end)" },
         { offset: 0.24, color: "transparent", textShadow: shadows(magenta, 1), easing: "steps(1, end)" },
-        { offset: 0.48, color: colour, textShadow: shadows(magenta, 1), easing: "cubic-bezier(0.2, 0.9, 0.25, 1)" },
+        {
+          offset: 0.48,
+          color: colour,
+          textShadow: shadows(magenta, 1),
+          easing: "cubic-bezier(0.2, 0.9, 0.25, 1)",
+        },
         { color: colour, textShadow: shadows(magenta, 0) },
       ],
       { duration: 680 },

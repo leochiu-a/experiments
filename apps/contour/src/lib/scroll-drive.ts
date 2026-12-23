@@ -35,7 +35,10 @@ type DriveOptions = {
   budget?: number;
 };
 
-export function drive(element: Element, { target, apply, ease = 0.25, budget = 9 }: DriveOptions): () => void {
+export function drive(
+  element: Element,
+  { target, apply, ease = 0.25, budget = 9 }: DriveOptions,
+): () => void {
   let current = target();
   let frame = 0;
   let seen = false;

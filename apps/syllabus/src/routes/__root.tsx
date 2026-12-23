@@ -1,5 +1,12 @@
 import { SiteBar } from "@experiments/site-bar";
-import { createRootRoute, HeadContent, Outlet, ScriptOnce, Scripts, useLocation } from "@tanstack/react-router";
+import {
+  createRootRoute,
+  HeadContent,
+  Outlet,
+  ScriptOnce,
+  Scripts,
+  useLocation,
+} from "@tanstack/react-router";
 import "@fontsource-variable/inter-tight/wght.css";
 import interTight from "@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2?url";
 import { NotFound } from "@/components/not-found";

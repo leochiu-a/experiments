@@ -18,7 +18,12 @@ function Connect() {
       <main className="c-stage" data-stage>
         <section className="c-screen" data-screen>
           <div className="c-center">
-            <a className="c-row c-row--phone" href="https://github.com/leochiu-a" target="_blank" rel="noopener">
+            <a
+              className="c-row c-row--phone"
+              href="https://github.com/leochiu-a"
+              target="_blank"
+              rel="noopener"
+            >
               <span className="c-mask">
                 <span className="c-move" data-reveal-block="0">
                   <span className="c-text">
@@ -41,16 +46,24 @@ function Connect() {
           </div>
 
           <div className="c-block c-block--top">
-            <p className="blend h3 c-note c-note--l" data-reveal="2">No forms</p>
-            <p className="blend h3 c-note c-note--r" data-reveal="2">Open source</p>
+            <p className="blend h3 c-note c-note--l" data-reveal="2">
+              No forms
+            </p>
+            <p className="blend h3 c-note c-note--r" data-reveal="2">
+              Open source
+            </p>
           </div>
 
           <div className="c-block c-block--bottom">
             <div className="c-globe">
               <img src={`${BASE_PATH}/globe.svg`} alt="" />
             </div>
-            <p className="blend h3 c-foot c-foot--top" data-reveal="3">Curious, careful, patient</p>
-            <p className="blend h3 c-foot c-foot--bottom" data-reveal="4">2026 — NOW</p>
+            <p className="blend h3 c-foot c-foot--top" data-reveal="3">
+              Curious, careful, patient
+            </p>
+            <p className="blend h3 c-foot c-foot--bottom" data-reveal="4">
+              2026 — NOW
+            </p>
           </div>
         </section>
       </main>

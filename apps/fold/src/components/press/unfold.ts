@@ -72,7 +72,8 @@ export function runUnfold(view: HTMLElement): () => void {
     ctx.drawImage(upper.canvas, 0, 0);
     freeCanvas(upper.canvas);
     const below: Element[] = [fold];
-    for (let element = fold.nextElementSibling; element; element = element.nextElementSibling) below.push(element);
+    for (let element = fold.nextElementSibling; element; element = element.nextElementSibling)
+      below.push(element);
     const lower = rasterize(below, width, height, 0, plateScale, foldLine).canvas;
     ctx.drawImage(lower, 0, half);
     freeCanvas(lower);
@@ -169,7 +170,9 @@ export function runUnfold(view: HTMLElement): () => void {
     if (on === redirecting) return;
     redirecting = on;
     // The loupe treats a null point as "not over the page".
-    setLoupeRedirect(on && press ? { element: press.canvas, onPage: onPage as LoupeRedirect["onPage"] } : null);
+    setLoupeRedirect(
+      on && press ? { element: press.canvas, onPage: onPage as LoupeRedirect["onPage"] } : null,
+    );
   };
 
   let shown = 0; // how open the copy is drawn
@@ -335,7 +338,12 @@ export function runUnfold(view: HTMLElement): () => void {
     }
     const busy = sheet
       .getAnimations({ subtree: true })
-      .some((animation) => !(animation instanceof CSSAnimation) && !(animation instanceof CSSTransition) && animation.playState === "running");
+      .some(
+        (animation) =>
+          !(animation instanceof CSSAnimation) &&
+          !(animation instanceof CSSTransition) &&
+          animation.playState === "running",
+      );
     if (busy && waits < 14) {
       waits += 1;
       retry = window.setTimeout(build, 140);
@@ -448,7 +456,9 @@ export function runUnfold(view: HTMLElement): () => void {
   let startFrame = 0;
   document.fonts.ready.then(() => {
     if (!live) return;
-    startFrame = requestAnimationFrame(() => (startFrame = requestAnimationFrame(() => (startFrame = requestAnimationFrame(build)))));
+    startFrame = requestAnimationFrame(
+      () => (startFrame = requestAnimationFrame(() => (startFrame = requestAnimationFrame(build)))),
+    );
   });
 
   return () => {

@@ -2,7 +2,11 @@ import { meta, SLIDES } from "@/engine/data.js";
 
 type Row = { key: string; label: string; value: string; href?: string };
 type Picture = { src: string; width: number; height: number };
-type Slide = { id: string; title: string[]; work: { overview: string; cover: Picture; info: Row[]; media: Picture[] } };
+type Slide = {
+  id: string;
+  title: string[];
+  work: { overview: string; cover: Picture; info: Row[]; media: Picture[] };
+};
 
 /**
  * The work page with motion off: every work as it reads on its case page (title, cover, overview,
@@ -19,7 +23,14 @@ export function WorksStill() {
             ))}
           </h2>
           <p className="mono still-meta">{meta(slide)}</p>
-          <img className="still-cover" src={slide.work.cover.src} alt="" width={slide.work.cover.width} height={slide.work.cover.height} loading="lazy" />
+          <img
+            className="still-cover"
+            src={slide.work.cover.src}
+            alt=""
+            width={slide.work.cover.width}
+            height={slide.work.cover.height}
+            loading="lazy"
+          />
           <div className="still-side">
             <p className="mono still-label">Overview</p>
             <p className="still-overview">{slide.work.overview}</p>

@@ -16,7 +16,14 @@ export function wobble(seed: number): () => number {
 }
 
 /** The path for one line box of a marked word, in the copy's coordinates. */
-function stroke(mark: Word["mark"], left: number, right: number, top: number, height: number, jitter: () => number) {
+function stroke(
+  mark: Word["mark"],
+  left: number,
+  right: number,
+  top: number,
+  height: number,
+  jitter: () => number,
+) {
   const width = right - left;
   if (mark === "strike") {
     const y = top + height * 0.56;
@@ -54,7 +61,17 @@ export function drawPencil(copy: HTMLElement, pencil: SVGSVGElement, words: Word
     const jitter = wobble(index + 1);
     for (const rect of span.getClientRects()) {
       const path = document.createElementNS(SVG_NS, "path");
-      path.setAttribute("d", stroke(word.mark, rect.left - box.left, rect.right - box.left, rect.top - box.top, rect.height, jitter));
+      path.setAttribute(
+        "d",
+        stroke(
+          word.mark,
+          rect.left - box.left,
+          rect.right - box.left,
+          rect.top - box.top,
+          rect.height,
+          jitter,
+        ),
+      );
       path.setAttribute("pathLength", "1");
       if (drawOn && word.fresh) path.setAttribute("class", "pencil__new");
       paths.push(path);

@@ -1,2 +1,2 @@
-import './globals.js';
-import './profile.js';
+import "./globals.js";
+import "./profile.js";

@@ -1,6 +1,6 @@
-import * as THREE from 'three';
-import { o6 } from './ease.js';
-import { GLYPH } from './glyph-y.js';
+import * as THREE from "three";
+import { o6 } from "./ease.js";
+import { GLYPH } from "./glyph-y.js";
 
 const BASE_INK = 90;
 const MARK_SIZE = 40;
@@ -25,27 +25,22 @@ const Y3D = {
   ambient: 0,
   grain: 0.12,
   grainScale: 0.9,
-  green: '#cee49f',
+  green: "#cee49f",
   greenFrom: 0.45,
   greenTo: 0.85,
   exposure: 1.15,
   horizon: 3,
   env: {
     top: [
-      180, 140, 128, 120, 120, 110, 100, 90, 80, 70, 60, 60,
-      150, 235, 255, 255, 210, 120, 20, 10, 8, 8, 8, 10,
-      60, 110, 118, 110, 70, 20, 12, 12, 12, 12, 12, 12,
-      12, 12, 12, 12, 12, 12, 12, 12, 10, 15, 30, 60,
-      100, 110, 100, 80, 60, 55, 40, 15, 12, 12, 15, 25,
-      50, 90, 120, 120, 120, 130, 150, 170, 190, 200, 210, 230,
+      180, 140, 128, 120, 120, 110, 100, 90, 80, 70, 60, 60, 150, 235, 255, 255, 210, 120, 20, 10, 8, 8, 8,
+      10, 60, 110, 118, 110, 70, 20, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 10, 15, 30, 60,
+      100, 110, 100, 80, 60, 55, 40, 15, 12, 12, 15, 25, 50, 90, 120, 120, 120, 130, 150, 170, 190, 200, 210,
+      230,
     ],
     bottom: [
-      60, 92, 90, 88, 82, 78, 72, 68, 64, 56, 50, 46,
-      44, 44, 36, 28, 20, 12, 11, 11, 11, 11, 11, 11,
-      11, 6, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
-      3, 3, 3, 3, 3, 3, 3, 3, 4, 10, 12, 15,
-      18, 18, 18, 16, 12, 12, 10, 10, 10, 10, 10, 10,
-      10, 12, 14, 12, 14, 16, 18, 20, 18, 16, 15, 20,
+      60, 92, 90, 88, 82, 78, 72, 68, 64, 56, 50, 46, 44, 44, 36, 28, 20, 12, 11, 11, 11, 11, 11, 11, 11, 6,
+      3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 10, 12, 15, 18, 18, 18, 16, 12, 12, 10, 10, 10,
+      10, 10, 10, 10, 12, 14, 12, 14, 16, 18, 20, 18, 16, 15, 20,
     ],
   },
   dpi: 3,
@@ -145,23 +140,23 @@ function shapePath(d) {
   const path = new THREE.ShapePath();
   const t = d.match(/[MLHVCQZ]|-?\d*\.?\d+(?:e-?\d+)?/g);
   let i = 0;
-  let cmd = '';
+  let cmd = "";
   let x = 0;
   let y = 0;
   const n = () => parseFloat(t[i++]);
   while (i < t.length) {
     if (/[A-Z]/.test(t[i])) cmd = t[i++];
-    if (cmd === 'Z') continue;
-    if (cmd === 'M') {
+    if (cmd === "Z") continue;
+    if (cmd === "M") {
       path.moveTo((x = n()), (y = n()));
-      cmd = 'L';
-    } else if (cmd === 'L') path.lineTo((x = n()), (y = n()));
-    else if (cmd === 'H') path.lineTo((x = n()), y);
-    else if (cmd === 'V') path.lineTo(x, (y = n()));
-    else if (cmd === 'C') {
+      cmd = "L";
+    } else if (cmd === "L") path.lineTo((x = n()), (y = n()));
+    else if (cmd === "H") path.lineTo((x = n()), y);
+    else if (cmd === "V") path.lineTo(x, (y = n()));
+    else if (cmd === "C") {
       const c = [n(), n(), n(), n()];
       path.bezierCurveTo(...c, (x = n()), (y = n()));
-    } else if (cmd === 'Q') {
+    } else if (cmd === "Q") {
       const c = [n(), n()];
       path.quadraticCurveTo(...c, (x = n()), (y = n()));
     }
@@ -222,7 +217,7 @@ function creaseNormals(geometry, angle) {
       normals[i * 3 + 2] = z / l;
     });
   });
-  geometry.setAttribute('normal', new THREE.BufferAttribute(normals, 3));
+  geometry.setAttribute("normal", new THREE.BufferAttribute(normals, 3));
   return geometry;
 }
 
@@ -274,11 +269,19 @@ export class YModel {
     this.material = material;
     this.shapes = GLYPH.paths.flatMap((d) => shapePath(d).toShapes(true));
     this.object = new THREE.Group();
-    this.key = '';
+    this.key = "";
   }
 
   update() {
-    const key = [Y3D.depth, Y3D.bevelThickness, Y3D.bevelSize, Y3D.markBevel, Y3D.bevelSegments, Y3D.curveSegments, Y3D.crease].join();
+    const key = [
+      Y3D.depth,
+      Y3D.bevelThickness,
+      Y3D.bevelSize,
+      Y3D.markBevel,
+      Y3D.bevelSegments,
+      Y3D.curveSegments,
+      Y3D.crease,
+    ].join();
     if (key === this.key) return false;
     this.key = key;
     const k = GLYPH.inkHeight / BASE_INK;
@@ -314,7 +317,12 @@ export class YModel {
 export class Y3d {
   constructor(canvas) {
     this.canvas = canvas;
-    const renderer = (this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, premultipliedAlpha: false }));
+    const renderer = (this.renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: true,
+      alpha: true,
+      premultipliedAlpha: false,
+    }));
     renderer.setClearColor(0, 0);
 
     this.scene = new THREE.Scene();
@@ -349,7 +357,7 @@ export class Y3d {
     const h = canvas.clientHeight;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, Y3D.dpi));
     renderer.setSize(w, h, false);
-    const designH = Number(getComputedStyle(canvas).getPropertyValue('--y-h'));
+    const designH = Number(getComputedStyle(canvas).getPropertyValue("--y-h"));
     const distance = Y3D.distance * GLYPH.inkHeight;
     camera.aspect = w / h;
     camera.fov = (2 * Math.atan(designH / 2 / distance) * 180) / Math.PI;

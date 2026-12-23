@@ -12,7 +12,12 @@ export function ridgeView(w: number, h: number) {
   const route = boundsOf(RIDGE_ROUTE.points);
   // Labels sit east of their marks: leave room for "Mt. Varden" beyond the summit.
   const east = w < 700 ? 4.2 : 2.8; // narrow sheets show the label at a larger share of the width
-  const box = { x: route.x - 0.6, y: route.y - 0.6, width: route.width + 0.6 + east, height: route.height + 1.2 };
+  const box = {
+    x: route.x - 0.6,
+    y: route.y - 0.6,
+    width: route.width + 0.6 + east,
+    height: route.height + 1.2,
+  };
   return fitView(w, h, box, w < 700 ? 0.03 : 0.08);
 }
 
@@ -54,7 +59,9 @@ export function RidgeScene({ summary }: { summary: string }) {
     canvas.className = "ridge-gl";
     canvas.setAttribute("aria-hidden", "true");
     sheet.insertBefore(canvas, mapRef.current!.nextSibling);
-    const flight = createFlight(canvas, mapRef.current!, w, h, ridgeView(w, h), () => setGeneration((n) => n + 1));
+    const flight = createFlight(canvas, mapRef.current!, w, h, ridgeView(w, h), () =>
+      setGeneration((n) => n + 1),
+    );
     if (!flight) {
       canvas.remove();
       keepLine(() => root.setAttribute("data-flight", "none"));
@@ -106,7 +113,12 @@ export function RidgeScene({ summary }: { summary: string }) {
   return (
     <div ref={gapRef} className="ridge-gap">
       <div ref={sheetRef} className="ridge-sheet">
-        <canvas ref={mapRef} className="ridge-map" role="img" aria-label="Map of the Ridge Route from the trailhead to Mt. Varden" />
+        <canvas
+          ref={mapRef}
+          className="ridge-map"
+          role="img"
+          aria-label="Map of the Ridge Route from the trailhead to Mt. Varden"
+        />
         <p className="ridge-hud">
           <span className="ridge-hud-label">Ridge Route</span>
           <span ref={hudRef} className="ridge-hud-value">

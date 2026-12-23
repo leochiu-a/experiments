@@ -91,10 +91,18 @@ export function viewMatrix(
   const depth = (far + near) / (near - far);
   const shift = (2 * far * near) / (near - far);
   const rows = [
-    right[0], up[0], back[0],
-    right[1], up[1], back[1],
-    right[2], up[2], back[2],
-    -dot(right, eye), -dot(up, eye), -dot(back, eye),
+    right[0],
+    up[0],
+    back[0],
+    right[1],
+    up[1],
+    back[1],
+    right[2],
+    up[2],
+    back[2],
+    -dot(right, eye),
+    -dot(up, eye),
+    -dot(back, eye),
   ];
   const matrix = new Float32Array(16);
   for (let column = 0; column < 4; column += 1) {

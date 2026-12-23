@@ -39,7 +39,10 @@ export const spiked: Painter = (ctx, width, height, plate, pose) => {
       const by = Math.sin(angle) * radius * 0.88 + height * 0.05;
       const x = bx + (px - bx) * flat;
       const y = by + (py - by) * flat;
-      points.push([cx + x * Math.cos(spin) - y * Math.sin(spin), cy + x * Math.sin(spin) + y * Math.cos(spin)]);
+      points.push([
+        cx + x * Math.cos(spin) - y * Math.sin(spin),
+        cy + x * Math.sin(spin) + y * Math.cos(spin),
+      ]);
     }
   const at = (column: number, row: number) => points[row * (COLUMNS + 1) + column];
 

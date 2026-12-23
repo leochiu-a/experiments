@@ -20,7 +20,11 @@ const BAND_RULES = 21;
 const BAND_PITCH = 14;
 const BAND_TOP = 266;
 // Where each word of the band sits: from its left (x) or right, on which rule.
-const BAND_WORDS = [{ x: 0, rule: 1 }, { x: 297, rule: 10 }, { right: 0, rule: 19 }].map((at, i) => ({ ...at, say: SAY[i] }));
+const BAND_WORDS = [
+  { x: 0, rule: 1 },
+  { x: 297, rule: 10 },
+  { right: 0, rule: 19 },
+].map((at, i) => ({ ...at, say: SAY[i] }));
 const BAND_NUDGE = 2;
 const POWER_AFTER = 326;
 const WORD_SIZE = 378;

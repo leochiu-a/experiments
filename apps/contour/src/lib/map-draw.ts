@@ -17,7 +17,16 @@ import {
   type View,
 } from "./terrain";
 
-export type Palette = { paper: string; ink: string; inkSoft: string; sepia: string; trail: string; snow: string; display: string; mono: string };
+export type Palette = {
+  paper: string;
+  ink: string;
+  inkSoft: string;
+  sepia: string;
+  trail: string;
+  snow: string;
+  display: string;
+  mono: string;
+};
 
 export function readPalette(): Palette {
   const style = getComputedStyle(document.documentElement);
@@ -46,7 +55,11 @@ export type MapModel = {
 /** Everything about a map that depends only on its size and view: computed once per resize. */
 export function buildMap(width: number, height: number, view: View, cell = 3): MapModel {
   const grid = sampleGrid(width, height, view, cell);
-  const levels = levelsIn(grid).map((level) => ({ level, index: level % INDEX_EVERY === 0, segments: contour(grid, level) }));
+  const levels = levelsIn(grid).map((level) => ({
+    level,
+    index: level % INDEX_EVERY === 0,
+    segments: contour(grid, level),
+  }));
   return { width, height, view, grid, levels, shade: hillshade(grid, view) };
 }
 
@@ -59,7 +72,8 @@ function hillshade({ cols, rows, cell, values }: Grid, view: View) {
   const image = ctx.createImageData(cols + 1, rows + 1);
   const step = cell * view.scale * 1000; // metres between samples
   const light = [-0.5, -0.5, Math.SQRT1_2]; // from the north-west (canvas y runs south), 45° up
-  const at = (col: number, row: number) => values[Math.min(rows, Math.max(0, row)) * (cols + 1) + Math.min(cols, Math.max(0, col))];
+  const at = (col: number, row: number) =>
+    values[Math.min(rows, Math.max(0, row)) * (cols + 1) + Math.min(cols, Math.max(0, col))];
   for (let row = 0; row <= rows; row += 1) {
     for (let col = 0; col <= cols; col += 1) {
       const dx = ((at(col + 1, row) - at(col - 1, row)) / (2 * step)) * 2;
@@ -89,10 +103,16 @@ export type MapState = {
   furniture?: boolean;
 };
 
-export function drawMap(ctx: CanvasRenderingContext2D, model: MapModel, palette: Palette, state: MapState = {}) {
+export function drawMap(
+  ctx: CanvasRenderingContext2D,
+  model: MapModel,
+  palette: Palette,
+  state: MapState = {},
+) {
   const { width, height, view, grid, levels, shade } = model;
   const { levelAlpha, trail = 1, labels = true, furniture = false } = state;
-  const toPx = (point: Point) => [(point.x - view.x0) / view.scale, (point.y - view.y0) / view.scale] as const;
+  const toPx = (point: Point) =>
+    [(point.x - view.x0) / view.scale, (point.y - view.y0) / view.scale] as const;
 
   ctx.fillStyle = palette.paper;
   ctx.fillRect(0, 0, width, height);

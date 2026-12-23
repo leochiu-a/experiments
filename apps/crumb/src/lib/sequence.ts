@@ -10,7 +10,10 @@ const CLIPS = [
 ];
 
 export const FRAME_URLS = CLIPS.flatMap((clip) =>
-  Array.from({ length: clip.count }, (_, i) => `${BASE_PATH}/frames/${clip.dir}/${String(i + 1).padStart(3, "0")}.webp`),
+  Array.from(
+    { length: clip.count },
+    (_, i) => `${BASE_PATH}/frames/${clip.dir}/${String(i + 1).padStart(3, "0")}.webp`,
+  ),
 );
 export const FRAME_COUNT = FRAME_URLS.length;
 

@@ -1,0 +1,69 @@
+/* While the canvas plays, the page underneath is for screen readers only. */
+[data-motion="on"] .still {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+/* Motion off, no WebGL2 or no script: the same story as five pictures and their words. */
+html:not([data-motion="on"]) :is(.stage, .live) {
+  display: none;
+}
+.still {
+  padding: clamp(48px, 9vw, 130px) clamp(16px, 5vw, 80px) 130px;
+  background: radial-gradient(circle at 50% 0, #fff 40%, #dcece4);
+}
+.still h1 {
+  font: 800 clamp(72px, 17vw, 260px) / 0.86 var(--ui);
+  letter-spacing: -0.05em;
+  color: #2b8a72;
+}
+.still__lead {
+  margin: 18px 0 clamp(48px, 8vw, 110px);
+  font: 400 clamp(24px, 3.2vw, 44px) / 1.1 var(--serif);
+}
+.still section {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: clamp(18px, 3vw, 48px);
+  align-items: start;
+  padding-block: clamp(24px, 4vw, 56px);
+  border-top: 1px solid rgb(23 33 29 / 0.18);
+}
+.still img {
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+}
+.still__hour {
+  font: 400 13px/1 var(--mono);
+  color: #2f6f58;
+}
+.still h2 {
+  margin: 12px 0 14px;
+  font: 400 clamp(34px, 4vw, 60px) / 0.98 var(--serif);
+  letter-spacing: -0.01em;
+}
+.still :is(ul, dl) {
+  margin-top: 16px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  font-size: 15px;
+}
+.still b {
+  font: 400 1.5em/1 var(--serif);
+}
+.still dt {
+  font: 400 21px/1.1 var(--serif);
+}
+.still dd {
+  margin: 2px 0 6px;
+}
+@media (max-width: 767px) {
+  .still section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

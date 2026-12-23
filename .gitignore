@@ -19,3 +19,4 @@ dist
 worker-configuration.d.ts
 routeTree.gen.ts
 .cloudflare
+__pycache__/

@@ -16,6 +16,7 @@
     "home": "workspace:*",
     "inkwell": "workspace:*",
     "orbit": "workspace:*",
+    "spare": "workspace:*",
     "syllabus": "workspace:*",
     "thread": "workspace:*"
   },

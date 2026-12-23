@@ -18,6 +18,7 @@ Live at [experiments.leochiu.com](https://experiments.leochiu.com).
 | `apps/syllabus` | `/syllabus/`: a season of lectures on how these experiments move | 3205 |
 | `apps/thread` | `/thread/`: one scroll through six WebGL worlds on a red thread | 3206 |
 | `apps/inkwell` | `/inkwell/`: an uncoloured drawing walks through thirteen woodcut panels to find ink | 3207 |
+| `apps/spare` | `/spare/`: a scrolled story about the hour nobody booked, from a full day to an idle town | 3208 |
 | `apps/site` | all of the above, as the one Worker | 3200 (preview) |
 
 | [Contour](https://experiments.leochiu.com/contour/) | [The Fold](https://experiments.leochiu.com/fold/) |
@@ -27,8 +28,8 @@ Live at [experiments.leochiu.com](https://experiments.leochiu.com).
 | ![Maison Crumb's first frame: "Fold the butter." beside butter and an egg over a bowl](docs/screenshots/crumb.jpg) | ![Orbit's sphere view: screenshots of the experiments as cards around the "L" monogram](docs/screenshots/orbit.jpg) |
 | [Syllabus](https://experiments.leochiu.com/syllabus/) | [One Thread](https://experiments.leochiu.com/thread/) |
 | ![Syllabus's lecture cards: the MOTION S01 header over pictures cut from the experiments](docs/screenshots/syllabus.jpg) | ![One Thread's work world: the Contour card beside a glass egg on the red thread](docs/screenshots/thread.jpg) |
-| [Inkwell](https://experiments.leochiu.com/inkwell/) | |
-| ![Inkwell's desert panel: a robed figure on stone steps before a red disc, drawn in ink lines](docs/screenshots/inkwell.jpg) | |
+| [Inkwell](https://experiments.leochiu.com/inkwell/) | [Spare](https://experiments.leochiu.com/spare/) |
+| ![Inkwell's desert panel: a robed figure on stone steps before a red disc, drawn in ink lines](docs/screenshots/inkwell.jpg) | ![Spare's second act: a raised hand behind panes of broken glass with sums about the hours of a week, on a red curtain](docs/screenshots/spare.jpg) |
 
 Every experiment carries the same bar at the bottom of the page (`packages/site-bar`): back to
 the index, its source on GitHub, and for a clone, a link to the original site.

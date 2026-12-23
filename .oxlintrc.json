@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "react"],
+  "categories": {
+    "correctness": "error"
+  },
+  "env": {
+    "browser": true,
+    "node": true,
+    "es2024": true
+  },
+  "rules": {
+    // The engines write `ready && draw()` and `a(), b()` as statements throughout.
+    "no-unused-expressions": "off"
+  },
+  "ignorePatterns": ["**/docs/**", "**/public/**", "/.agents/", "/.claude/"]
+}

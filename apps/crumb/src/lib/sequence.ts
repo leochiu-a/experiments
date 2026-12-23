@@ -22,7 +22,7 @@ const PLATE_FOCUS_X = 0.3;
 /** Loads coarse-to-fine so any scroll position soon has a close frame; draws the nearest loaded one. */
 export function createSequence(canvas: HTMLCanvasElement) {
   const ctx = canvas.getContext("2d")!;
-  const frames: (HTMLImageElement | null)[] = new Array(FRAME_COUNT).fill(null);
+  const frames: (HTMLImageElement | null)[] = Array.from({ length: FRAME_COUNT }, () => null);
   const state = { frame: 0 };
   let stopped = false;
 

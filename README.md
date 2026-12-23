@@ -46,6 +46,17 @@ In dev each app runs on its own, so links between them (the index to an experime
 back to the index) only work in `pnpm preview`. One app on its own:
 `pnpm turbo run dev --filter=contour`, then open http://localhost:3201/contour/.
 
+## Lint and format
+
+```bash
+pnpm lint       # oxlint over the repository, then tsc in every package
+pnpm lint:fix   # oxlint's safe fixes
+pnpm format     # oxfmt over the repository
+```
+
+A commit runs both on the staged files (husky and lint-staged; `pnpm install` sets up the hook).
+Rules are in `.oxlintrc.json`, formatting in `.oxfmtrc.json`; captured sources in `docs/` are left as they are.
+
 ## Deploy
 
 A push to `main` deploys on its own (`.github/workflows/deploy.yml`), but only when the push changed

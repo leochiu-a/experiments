@@ -486,7 +486,7 @@ export function createMemoryWorld(e: WorldContext): MemoryWorld {
     ue = new Vector3(),
     de = 0;
   return (
-    n.onUpdate(({ t: e, dt: t, local: n, raycaster: r, input: i }) => {
+    n.onUpdate(({ t: e, dt: t, raycaster: r, input: i }) => {
       let a = r.ray.origin,
         o = r.ray.direction;
       for (let n of E) {

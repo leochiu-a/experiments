@@ -151,7 +151,7 @@ export function runReels(view: HTMLElement, spacer: HTMLElement, mode: "held" | 
   };
   const applySlip = () => {
     if (slip === null) {
-      for (const element of [...slipped.keys()]) slipOne(element, null);
+      for (const element of slipped.keys()) slipOne(element, null);
       return;
     }
     for (const reel of reels) {

@@ -144,10 +144,9 @@ export function initPreloader() {
   letters.forEach((e) => {
     e.bottom = viewport.height;
   });
-  letters.forEach((e, t) => {
-    let r = RISE_AT + t * 0;
-    n.to(e, { top: 0, duration: RISE_DURATION, ease: RISE_EASE }, r);
-    i = Math.max(i, r + RISE_DURATION);
+  letters.forEach((e) => {
+    n.to(e, { top: 0, duration: RISE_DURATION, ease: RISE_EASE }, RISE_AT);
+    i = Math.max(i, RISE_AT + RISE_DURATION);
   });
   Object.assign(lens, { x: 0.5, y: 0.5, spread: 0 });
   lens.on = true;

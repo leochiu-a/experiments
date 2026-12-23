@@ -64,7 +64,7 @@ function maskLine(e, t) {
 function buildList(e) {
   let t = document.createElement("div");
   t.className = "intro__list";
-  let n = ENTRIES.map((e, n) => {
+  let n = ENTRIES.map((e) => {
     let r = document.createElement("div");
     r.className = "intro__entry";
     let i = maskLine("intro__n", e.n),

@@ -474,7 +474,7 @@ export function buildWorkWorld(e: WorldContext): WorkWorld {
   let E = new Vector3(),
     D = -1 / 0;
   return (
-    n.onUpdate(({ t: e, dt: t, raycaster: r, camera: i, st: a, awake: o = 0 }) => {
+    n.onUpdate(({ t: e, dt: t, raycaster: r, st: a, awake: o = 0 }) => {
       if (e - D > 0.8) {
         D = e;
         for (let e of _) {

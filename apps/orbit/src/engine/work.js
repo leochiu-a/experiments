@@ -487,7 +487,7 @@ export class Work {
     });
   }
 
-  update(dt) {
+  update() {
     if (!this.isOpen || !this.dom) return;
     this.smooth.raf(performance.now());
     this.drawScroll();

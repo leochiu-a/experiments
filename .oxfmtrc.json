@@ -1,0 +1,18 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 110,
+  "ignorePatterns": [
+    "**/docs/**",
+    "**/public/**",
+    "/.agents/",
+    "/.claude/",
+    "/frames/",
+    "/media/",
+    "/muse-inputs/",
+    "/recordings/",
+    "/index.html",
+    "/apps/fold/src/styles/fold.css",
+    "pnpm-lock.yaml",
+    "*.md"
+  ]
+}

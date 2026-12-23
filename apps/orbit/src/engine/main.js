@@ -2,7 +2,6 @@ import { startClock } from './clock.js';
 import { OVERLAY, PARAMS as params } from './config.js';
 import { meta, PRELOADER_TILES, SLIDES } from './data.js';
 import { EASE_HIDE, EASE_SHOW, EASE_ZOOM, Gallery, SPHERE } from './gallery.js';
-import { bezier } from './ease.js';
 import { Renderer } from './gl.js';
 import { loadBytes, maskUI, PARAMS as PRELOADER, Preloader, revealUI, shouldPreload } from './preloader.js';
 import { SlideScroll } from './scroll.js';
@@ -313,7 +312,6 @@ async function boot() {
   gsap.set(maskOf(rulerEl), { yPercent: 110 });
 
   const arrive = { extra: 0 };
-  const EXIT_UI = { duration: 0.9, ease: bezier(0.64, 0, 0.12, 1) };
 
   let busy = false;
   let queuedView = null;
@@ -891,7 +889,7 @@ async function boot() {
 
     scroll.update();
     gallery.update(dt);
-    work.update(dt);
+    work.update();
 
     if (work.isOpen) {
       const t = work.transition;

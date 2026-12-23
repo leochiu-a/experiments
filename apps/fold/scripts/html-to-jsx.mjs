@@ -52,7 +52,7 @@ function styleObject(css) {
       const i = d.indexOf(":");
       const prop = d.slice(0, i).trim();
       const val = d.slice(i + 1).trim();
-      const key = prop.startsWith("--") ? str(prop) : /^-ms-/.test(prop) ? camel(prop.slice(1)) : camel(prop);
+      const key = prop.startsWith("--") ? str(prop) : prop.startsWith("-ms-") ? camel(prop.slice(1)) : camel(prop);
       return `${key}: ${str(val)}`;
     });
   return `{{ ${entries.join(", ")} }}`;

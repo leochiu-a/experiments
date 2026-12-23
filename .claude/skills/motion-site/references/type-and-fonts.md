@@ -26,6 +26,13 @@ licence notices). Ask the user; the default is free near-matches. Keep free font
 5. Re-run the section-height comparison at 1440 and 390. Target: within a few px at desktop; at
    phone width any remaining gap should come from wrapping, not overflow.
 
+## When no free face has the lettering
+
+If one trait carries the look (perfectly round capitals, say), change a free face instead of settling:
+load an OFL font with `opentype.js`, redraw those glyphs, keep the rest and write a new file
+(`apps/inkwell/scripts/font.mjs`). The licence asks for a new name when the original is a reserved font
+name; ship its licence text beside the file.
+
 ## Fitting headlines
 
 Headlines that must fill a column exactly (`data-fit`): measure at a reference size, scale

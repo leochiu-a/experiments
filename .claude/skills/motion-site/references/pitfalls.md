@@ -39,3 +39,7 @@
 | Page cannot scroll with motion off | Module moves a `position: fixed` page and sets `body` height itself | Still CSS: `position: relative` on that page |
 | Shared bottom bar covers the clone's own bottom-centre UI | Fixed offset for every page | Per-page CSS variable for the bar's offset; check every page at 1440 and 390 |
 | Skill script "Cannot find playwright" at a pnpm repo root | pnpm installs into each package, not the root | Run from the package that depends on Playwright |
+| Caption never appears, though its section is on screen | An element fully clipped with `clip-path` never intersects for `IntersectionObserver` | Observe the wrapper, clip a child |
+| Still page scrolls sideways on phones | A grid's automatic column grows to the picture's natural width | `grid-template-columns: minmax(0, 1fr)` |
+| A model has a few spikes through it | Quantised value 32768 wraps to −32768 in an `Int16Array` | Clamp to ±32767 |
+| Cloth or a generated tube is black | Winding reversed, so normals point inwards | Flip the triangles (`cloth.ts` does for tubes) |

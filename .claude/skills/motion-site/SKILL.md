@@ -1,144 +1,95 @@
 ---
 name: motion-site
-description: Build or clone motion-heavy, editorial websites at production quality — scroll-driven animation, smooth scroll (Lenis), WebGL scenes (raw WebGL2 or three.js), DOM-to-3D page transitions, procedural canvas/halftone illustration, intros, looping pictures, interactive 3D toys, with motion-off/reduced-motion fallbacks and screenshot-verified fidelity. Use when the user asks to build, clone, recreate or improve an animated / immersive / "award-site" style website or section; mentions three.js, WebGL, shaders, GSAP-like scroll effects, Lenis, parallax, page transitions, canvas illustration, or wants a site to match a reference site's motion; or when such work keeps coming out different from what they imagined.
+description: Build or clone motion-heavy, editorial websites at production quality — scroll-driven animation, smooth scroll (Lenis), WebGL scenes (raw WebGL2 or three.js), stories told in 3D panels, comic or ink-drawn 3D, image sequences, DOM-to-3D page transitions, procedural canvas/halftone illustration, intros, looping pictures, interactive 3D toys, with motion-off/reduced-motion fallbacks and screenshot-verified fidelity. Use when the user asks to build, clone, recreate or improve an animated / immersive / "award-site" style website or section; mentions three.js, WebGL, shaders, GSAP-like scroll effects, Lenis, parallax, page transitions, canvas illustration, or wants a site to match a reference site's motion; or when such work keeps coming out different from what they imagined.
 ---
 
 # Motion site
 
-Build animated sites the way a senior motion engineer does: decide the motion precisely before
-coding, copy what can be copied, give every effect a still fallback, and prove the result against
-the reference with screenshots and numbers.
+Decide the motion precisely before coding, build on what exists, give every effect a still fallback,
+and prove the result with screenshots and numbers.
+
+## Start here: what does the user want to make?
+
+Find the closest row, read its references, start from its starters and open the app that already does
+it. Mix rows when a site needs more than one. The apps are in the experiments repository this skill
+lives in; without it, the references stand on their own. If the request is too open to pick a row,
+offer two or three rows as concepts (`references/original-work.md`).
+
+| What they want to make | Feel · main interaction | Read (`references/`) | Start from (`assets/starters/`) | Closest app |
+|---|---|---|---|---|
+| A story or campaign told scene by scene, comic or illustrated | Drawn, dramatic · scroll, press and hold | `scrolling-worlds.md`, `ink-drawing.md`, `figures-in-code.md`, `webgl.md` (interaction) | `scrolling-worlds.ts`, `three-stage.ts`, `cloth.ts` | `apps/inkwell` |
+| One continuous journey through 3D places | Atmospheric, cinematic · scroll moves the camera | `webgl.md` (cameras, post pass), `scroll-and-time.md` | `three-stage.ts`, `camera-path.ts` | `apps/thread` (`engine/story-timeline.ts`, `fog.ts`, `resolution.ts`) |
+| A product shown or made, step by step | Film-like, appetising · scroll scrubs a picture | `pictures-in-motion.md` (scrubbed clip), `scroll-and-time.md` (pinned sections) | `smooth-scroll.ts`, `scroll-drive.ts` | `apps/crumb` (`lib/sequence.ts`) |
+| A portfolio or gallery of work | Sleek, tactile · drag, picture transitions, a sphere of cards | `pictures-in-motion.md`, `webgl.md` (interaction) | `gl2-stage.ts`, `three-stage.ts` | `apps/orbit` (`engine/gl.js`, `gallery.js`, `orbit.js`, `project-open.js`) |
+| An event, course, studio or schedule | Graphic, typographic grid · pinned scenes, pictures that ripple | `scroll-and-time.md`, `type-and-fonts.md`, `pictures-in-motion.md` | `smooth-scroll.ts`, `scroll-drive.ts` | `apps/syllabus` (`engine/story.js`, `media.js`, `preloader.js`) |
+| A magazine, essay or anything on paper | Printed, playful · the page folds, tears, turns | `webgl.md` (page as a plane), `canvas-2d.md`, `type-and-fonts.md` | `gl2-stage.ts`, `plate.ts` | `apps/fold` (`components/press`) |
+| A map, a report or story built on a place or data | Calm, precise · flat picture lifts into 3D and flies | `webgl.md` (page as a plane), `scroll-and-time.md`, `canvas-2d.md` | `camera-path.ts`, `gl2-stage.ts`, `scroll-drive.ts`, `keep-line.ts`, `plate.ts` | `apps/contour` (`lib/flight.ts`, `lib/terrain.ts`) |
+
+## By effect
+
+| Effect | Read | Starter |
+|---|---|---|
+| Value follows scroll (unfold, parallax, progress) | `references/scroll-and-time.md` | `assets/starters/scroll-drive.ts` |
+| Many small loops on one clock | `references/scroll-and-time.md` | `assets/starters/shared-clock.ts` |
+| Layout changes under the reader (motion off, no WebGL) | `references/scroll-and-time.md` | `assets/starters/keep-line.ts` |
+| Many 3D scenes on one scrolling page | `references/scrolling-worlds.md` | `assets/starters/scrolling-worlds.ts` |
+| Page becomes a 3D sheet, camera flies | `references/webgl.md` | `assets/starters/camera-path.ts` |
+| Custom shaders, generated meshes, passes | `references/webgl.md` | `assets/starters/gl2-stage.ts` |
+| Models, lights, many objects | `references/webgl.md` | `assets/starters/three-stage.ts` |
+| 3D that looks drawn | `references/ink-drawing.md` | see `apps/inkwell/src/engine/ink.ts` |
+| Figures, clothes and props without model files | `references/figures-in-code.md` | `assets/starters/cloth.ts` |
+| Picture transitions, ripples, a clip scrubbed by scroll | `references/pictures-in-motion.md` | see the apps it names |
+| Illustration in code, halftone, loupe | `references/canvas-2d.md` | `assets/starters/plate.ts` |
+| Fonts, fitted headlines, animated text | `references/type-and-fonts.md` | `scripts/font-width.mjs` |
+
+Copy starters into the project (keep their file names: they import each other) and build on them; do
+not rewrite their lifecycle. They are type-checked (strict) against three 0.187 / lenis 1.3 and run in
+a browser.
 
 ## Workflow
 
-Pick the path, then follow every step. Skipping step 1 is how work ends up "not what I imagined".
+1. **Pin down the motion.** Skipping this is how work ends up "not what I imagined".
+   - Cloning: the reference is the spec. Capture it first, following `references/clone-workflow.md`.
+     Ask the user only about scope, licensed assets and anything that needs their consent.
+   - Original: agree on a written spec (`references/original-work.md`, `assets/motion-spec-template.md`).
+2. **Build the static page first**: accessible markup that looks right with motion off.
+3. **Set up the architecture before effects**, following `references/architecture.md`: root state on
+   `<html>` with the pre-paint script and motion store (`assets/starters/pre-paint.ts`,
+   `motion-store.ts`), smooth scroll gated on motion (`smooth-scroll.ts`), one shared shell, and written
+   ownership and contracts between modules.
+4. **Build each effect** from the tables above.
+5. **Verify continuously**, following `references/qa.md`: smoke test after every change, then compare
+   screenshots at 1440 and 390 and **open the images and look**.
+6. **Keep what you learned**: `references/growing-this-skill.md`.
 
-### 1. Pin down the motion (both paths)
-
-- **Cloning a reference**: the reference is the spec. Capture it first (step 2A); ask the user only
-  about scope (which pages, which interactions) and licensed assets (fonts: default to free
-  near-matches; never download licensed font files).
-- **Original design**: fill `assets/motion-spec-template.md` with the user (save it as
-  `docs/motion-spec.md`): the page top to bottom, every effect's trigger, property, from→to, timing
-  (a scroll range for scroll-mapped effects, never a duration), easing and what motion-off shows,
-  the phases of each scroll scene, and 3–5 key frames per scene. Get explicit agreement. If the user
-  has a reference site or video, treat it as the reference and capture it.
-- **No theme yet**: offer 2–3 concrete concepts, each naming which section carries which effect
-  (smooth scroll, a scroll-mapped WebGL scene with a DOM ↔ 3D hand-off, canvas illustration, loops,
-  an intro). Recommend the one where one data source drives both the 2D and the 3D view: the
-  hand-off then lines up by construction. Then fill the spec for the chosen one.
-
-### 2A. Clone: capture, map, convert
-
-Follow `references/clone-workflow.md`:
-
-1. `node <skill>/scripts/capture.mjs <origin> docs/research/source / /page/ … /no-such-page/`
-2. Reference screenshots now: `scripts/section-shots.mjs` at 1440 and 390 (reduced motion), plus
-   motion-on shots of intros and scenes.
-3. Map the bundle by **reading module bodies** (selectors, strings, shaders), with line ranges.
-   If the original ships readable ES modules, port them nearly as they are instead (section 2b).
-4. Use the original stylesheet verbatim; convert markup with `scripts/html-to-jsx.mjs`.
-5. Replace the original's content and licensed assets before publishing anything (section 7).
-
-### 2B. Original: scaffold, then build static first
-
-Scaffold into a new folder (it is checked at create-next-app 16; check `--help` for later versions):
-
-```bash
-npx create-next-app@latest <dir> --ts --app --src-dir --no-tailwind --no-react-compiler --no-cache-components --eslint --import-alias "@/*" --use-npm --yes
-```
-
-- `--no-tailwind`: write the design's own stylesheet (utilities collide with hand-named classes).
-  `--no-cache-components`: `--yes` turns Cache Components on, which changes rendering rules the
-  starters don't need. Scaffold before writing `docs/`, so the folder starts empty.
-- The generated `AGENTS.md` tells agents to read `node_modules/next/dist/docs/` before writing
-  Next.js code. Do that for any Next API you are not sure of.
-- Add the project's production server to the workspace's `.claude/launch.json` (see `references/qa.md`).
-
-Lay out every section as static, accessible HTML/CSS that already looks right with motion off.
-Motion is a layer on a page that works.
-
-### 3. Architecture before effects
-
-Read `references/architecture.md`. Set up, in this order:
-
-1. Root state on `<html>` + pre-paint script + `useMotion()` — copy `assets/starters/pre-paint.ts`
-   (server-safe: the root layout calls `prePaintScript()`) and `assets/starters/motion-store.ts`
-   (`"use client"`). Set `PREFIX` in `pre-paint.ts`; every event and storage key derives from it.
-2. Smooth scroll gated on motion — copy `assets/starters/smooth-scroll.ts`.
-3. The shared shell that mounts global modules once.
-4. Ownership table and cross-module contracts (events on `<html>`, typed hand-off functions).
-
-### 4. Build each effect with the right tool
-
-| Effect | Tool | Read | Starter |
-|---|---|---|---|
-| Value follows scroll (unfold, parallax, progress) | rAF + eased follow | `references/scroll-and-time.md` | `assets/starters/scroll-drive.ts` |
-| Many small loops | one shared clock | `references/scroll-and-time.md` | `assets/starters/shared-clock.ts` |
-| Illustration drawn in code, halftone, loupe | 2D canvas | `references/canvas-2d.md` | `assets/starters/plate.ts` |
-| Layout changes under the reader (motion off, no WebGL) | keep the line | `references/scroll-and-time.md` | `assets/starters/keep-line.ts` |
-| Page becomes a 3D sheet / camera flies | WebGL, page-as-plane | `references/webgl.md` | `assets/starters/camera-path.ts` |
-| Custom shaders, generated meshes, passes | raw WebGL2 | `references/webgl.md` | `assets/starters/gl2-stage.ts` |
-| Models, lights, many objects, addons | three.js | `references/webgl.md` | `assets/starters/three-stage.ts` |
-| Fonts, fitted headlines, animated text | CSS + measurement | `references/type-and-fonts.md` | `scripts/font-width.mjs` |
-
-Copy the starters you need into the project (`src/lib/…`, keeping their file names: they import
-each other) and build on them — do not rewrite their lifecycle. They are type-checked (strict)
-against three 0.187 / lenis 1.3, built in a Next 16 app (`next build`), and run in a browser.
-
-### 5. Verify continuously
-
-Read `references/qa.md`. After every merge or fix: `scripts/smoke.mjs` on all routes (motion on).
-At milestones: section shots of reference and build and `scripts/compare-shots.mjs`; motion-on key
-frames with `scripts/motion-shots.mjs`; then **open the images and look**, against the spec's key
-frames. `scripts/states.mjs` covers motion off, reduced motion, no WebGL, deep links and switching
-motion mid-page; check phone width and night theme too. Measure frame times with `scripts/perf.mjs`
-on the real GPU. Exercise every interaction end to end with real wheel/pointer input.
+`references/pitfalls.md` lists failures seen so far with their fixes. Skim it before starting and
+whenever something behaves strangely.
 
 ## Non-negotiable rules
 
 1. **One motion predicate** (`motionOn()`): every module starts only when on, and on runtime
    switch-off stops and restores the still state (no half-animated leftovers, scroll position kept).
-2. **Every scene factory returns `null` on failure** (no WebGL2, shader error, texture too large)
-   and the caller shows a still fallback. Never throw from setup.
-3. **Draw nothing unseen**: IntersectionObserver + `document.hidden`; render on demand; an idle
-   page runs zero frames.
-4. **Clean up everything**: each `start()` returns `stop()` that removes listeners, observers,
-   timers, rAF and GPU resources (`loseContext` / `forceContextLoss`, zero canvas sizes).
-5. **DPR ≤ 2, textures ≤ min(4096, MAX_TEXTURE_SIZE)** per side; compute scale before rasterising.
-6. **Server markup = still state**, so hydration never mismatches; client-only values (dates)
-   replace placeholders after mount.
-7. **Never guess what can be read**: library APIs from installed types/docs, reference behaviour
-   from its source, module identity from its body.
+2. **Every scene factory returns `null` on failure** and the caller shows a still fallback. Never throw
+   from setup.
+3. **Draw nothing unseen**: only on screen, only while the tab is visible. A page where nothing moves
+   draws no frames.
+4. **Clean up everything**: each `start()` returns `stop()` that removes listeners, observers, timers,
+   rAF and GPU resources.
+5. **DPR ≤ 2, textures ≤ min(4096, MAX_TEXTURE_SIZE)** per side.
+6. **Server markup = still state**; client-only values (dates) replace placeholders after mount.
+7. **Never guess what can be read**: library APIs from installed types/docs, reference behaviour from its
+   source, module identity from its body.
 8. **Pre-paint attributes only on routes that clear them** (intro covers on a 404 stay forever).
 9. **No utility framework over an original stylesheet** (generated class names collide).
-10. **Colour must survive the 3D pipeline**: sRGB output and textures, no tone mapping for
-    page-like content; assert with a `readPixels` check.
+10. **Colour must match the page**: no tone mapping for page-like content; check one pixel against the
+    CSS value.
+11. **Ship nothing of a reference's content, media, models or licensed fonts.**
 
-`references/pitfalls.md` lists every failure seen so far with its fix. Skim it before starting and
-whenever something behaves strangely.
+## Done means
 
-## Scripts (run from the project root; they load Playwright/htmlparser2 from the project)
-
-| Script | Purpose |
-|---|---|
-| `scripts/capture.mjs <origin> <outDir> <paths…>` | Save a reference site's HTML, CSS, JS (prettified), inline blocks, and its ES module tree |
-| `scripts/html-to-jsx.mjs <in.html> <out.tsx> <Name>` | Captured fragment → static React component |
-| `scripts/section-shots.mjs <url> <outDir> [--width] [--selector] [--motion] [--hide]` | Per-section screenshots + heights (fixed bars hidden) |
-| `scripts/compare-shots.mjs <refDir> <buildDir> <outDir>` | Height table + side-by-side images |
-| `scripts/smoke.mjs <base> <paths…> [--expect-404 …] [--allow …] [--state expr]` | Motion-on smoke test: errors, open requests, final state |
-| `scripts/motion-shots.mjs <url> <outDir> [--intro-ms …] [--scene sel --at …] [--diff 0:0.03]` | Intro and scroll-scene key frames at rest, hand-off pixel diff, colour sample |
-| `scripts/states.mjs <base> <paths…> [--toggle js] [--deep …]` | Motion on / off / reduced / no WebGL / deep links / runtime toggle report |
-| `scripts/perf.mjs <url>` | Frame times on the real GPU (intro + full scroll) |
-| `scripts/font-width.mjs <refUrl> <buildUrl> --fonts="--font-hed,…"` | Width ratios → `size-adjust` / `font-stretch` values |
-
-Setup once per project: add `playwright htmlparser2 prettier` as dev dependencies with the
-project's package manager, then `npx playwright install chromium`. Run the scripts from that package.
-
-## Definition of done
-
-- Every effect in the spec (or reference) works with motion on, and degrades to its stated still
-  state with motion off, reduced motion and no WebGL.
-- Smoke passes on every route; screenshot pairs reviewed at 1440 and 390 with height deltas reported.
-- Each interaction exercised end to end in a production build.
-- Report to the user: what matches, the numbers, each known difference and its cause, what was not verified.
+- Every effect works with motion on and shows its still state with motion off, reduced motion and no
+  WebGL.
+- Smoke passes on every route; screenshots were compared at 1440 and 390; each interaction was
+  exercised end to end in a production build.
+- The report says what matches, the numbers, each known difference and its cause, and what was not
+  verified.

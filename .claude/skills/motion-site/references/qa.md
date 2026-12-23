@@ -11,6 +11,25 @@ For a project in a subfolder, add a named entry there:
 A hidden preview pane throttles animation frames to about 1 fps: judge motion from Playwright
 shots, not from the pane.
 
+## Scripts
+
+| Script | Purpose |
+|---|---|
+| `capture.mjs <origin> <outDir> <paths…>` | Save a reference site's HTML, CSS, JS (prettified), inline blocks, and its ES module tree |
+| `html-to-jsx.mjs <in.html> <out.tsx> <Name>` | Captured fragment → static React component |
+| `section-shots.mjs <url> <outDir> [--width] [--selector] [--motion] [--hide]` | Per-section screenshots + heights (fixed bars hidden) |
+| `compare-shots.mjs <refDir> <buildDir> <outDir>` | Height table + side-by-side images |
+| `smoke.mjs <base> <paths…> [--expect-404 …] [--allow …] [--state expr]` | Motion-on smoke test: errors, open requests, final state |
+| `motion-shots.mjs <url> <outDir> [--intro-ms …] [--scene sel --at …] [--diff 0:0.03]` | Intro and scroll-scene key frames at rest, hand-off pixel diff, colour sample |
+| `states.mjs <base> <paths…> [--toggle js] [--deep …]` | Motion on / off / reduced / no WebGL / deep links / runtime toggle report |
+| `perf.mjs <url>` | Frame times on the real GPU (intro + full scroll) |
+| `font-width.mjs <refUrl> <buildUrl> --fonts="--font-hed,…"` | Width ratios → `size-adjust` / `font-stretch` values |
+
+They need `playwright`, and `htmlparser2` and `prettier` for capture and conversion, as dev dependencies.
+None of them presses a button first. For a page behind a gate, write a short Playwright script that
+clicks through it, launched with `GPU_LAUNCH` from `scripts/lib.mjs`: heavy scenes are too slow to judge
+under SwiftShader.
+
 ## The loop
 
 1. **Smoke, motion on** (after every merge and every fix):
@@ -47,6 +66,7 @@ shots, not from the pane.
 | Reduced motion | `reducedMotion: "reduce"` | same as off, from first paint |
 | Night theme | the switch | canvases and WebGL repaint with night colours |
 | Phone | 390×844, `pointer: coarse` features off | no overlap in nav bars, folios on one line |
+| Phone, motion off | 390 wide with `reducedMotion: "reduce"` | `document.documentElement.scrollWidth` equals 390 |
 | 404 | an unknown path | status 404, designed page, no stuck intro cover, nav "off the roll" state |
 | No WebGL | launch without `WEBGL_ARGS` | every scene falls back, no errors |
 | Deep link | open each route directly | opens at its section, no flash of the first section |

@@ -15,11 +15,12 @@ keeps page markup static and lets one builder own all drawing.
 Use `assets/starters/plate.ts`: `plate(canvas, paint, faces) → { redraw, stop }`.
 
 - `IntersectionObserver` with `rootMargin: "150% 0px"`: draw when within 1.5 viewports, free
-  (`width = height = 0`) when farther. Redraw on resize (`ResizeObserver`), on theme/state change,
-  once the faces the canvas draws with have loaded (`fontsReady(faces)`), and on the "draw now" event whose `detail` contains the canvas.
+  (`width = height = 0`) when farther. It redraws on resize and once the faces the canvas draws with have
+  loaded (`fontsReady(faces)`). Call `redraw()` yourself on a theme or state change.
 - Backing store: CSS size × `min(2, devicePixelRatio)`.
-- Expose `plate(canvas)`, `unplate(canvas)`, `pose(canvas, { turn, open, tilt, seed })` so other
-  modules (snapshots, page turns) can draw pictures outside React.
+- If other modules must draw pictures too (snapshots, page turns), keep `paint` as a plain function of the
+  context, size and pose, so it works outside React and on any canvas. `apps/fold` exposes `plate`, `unplate` and `pose` this way in
+  `lib/halftone/plate.ts`.
 
 ## Scene functions
 

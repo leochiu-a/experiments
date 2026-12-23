@@ -1,5 +1,8 @@
 # WebGL: raw WebGL2 and three.js
 
+Many scenes in one scrolling page: `scrolling-worlds.md`. A drawn look: `ink-drawing.md`. Models without
+files: `figures-in-code.md`.
+
 Contents: choosing · stage rules (both) · page-as-a-plane (DOM ↔ 3D handoff) · DOM → texture ·
 cameras · post pass (lens, grading, grain) · materials that look printed · interaction (picking,
 physics) · performance · debugging · three.js specifics
@@ -25,7 +28,7 @@ many interactive objects, `@react-three/fiber` with `frameloop="demand"` is fine
    faster and avoids premultiplied-alpha fringes); `antialias: false` when a post pass follows
    (the post pass smooths), `true` for a single pass with hard edges.
 4. Render only when something changed or while animating, only on screen, only while the tab is
-   visible. An idle page draws zero frames.
+   visible. An idle page draws zero frames, unless its picture moves by itself by design.
 5. On destroy: dispose GPU objects, `loseContext()` / `renderer.forceContextLoss()`, zero the canvas.
 6. Handle `webglcontextlost` (prevent default; rebuild by creating a new stage on restore).
 7. Never upload a texture larger than `min(4096, MAX_TEXTURE_SIZE)` on a side; compute the scale
@@ -107,6 +110,13 @@ Render the scene into an offscreen target whose alpha channel stores normalised 
 - Throwing/physics: a few spheres with velocity, gravity, damping and a cylinder/bowl collider in
   JS is enough; a physics engine is overkill for ≤ 50 bodies.
 - Drag to throw: keep the last 80–120 ms of pointer samples; release velocity = displacement / time.
+- Hold to act: ease a 0..1 value towards 1 while the pointer is down and back when it is up, and drive
+  the scene from that value. Set `user-select: none` on the section (a drag selects text otherwise) and
+  prevent the context menu while holding, or a long press on a phone opens it.
+- Liquid in a glass or bottle: discard or recolour the lathed body above a level held in a uniform. Measure
+  the level along the world's up direction turned into the object's space, so it stays flat as the
+  vessel tilts; the pour is a thin tube whose length and width follow the hold value (`pour()` in
+  `apps/inkwell/src/engine/scenes.ts`).
 - Keyboard: every 3D interaction has a DOM equivalent (buttons, focusable list) for keyboard and
   screen readers; the canvas itself is `aria-hidden`.
 
@@ -152,3 +162,6 @@ Render the scene into an offscreen target whose alpha channel stores normalised 
   `#version` or precision yourself. Default mode keeps WebGL1 syntax working (`attribute`/`varying`/
   `gl_FragColor` are `#define`d). With `glslVersion: THREE.GLSL3` write `in`/`out` and declare your own
   `out vec4` in the fragment shader. `RawShaderMaterial` injects nothing: write everything.
+- GLSL shared by both stages: `dFdx`/`fwidth` do not exist in the vertex stage, and macro names starting
+  with `GL_` are reserved. Both fail only when the shader compiles.
+- Compile before showing: `await renderer.compileAsync(scene, camera)` for each scene, then draw it once.

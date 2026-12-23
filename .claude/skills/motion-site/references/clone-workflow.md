@@ -1,6 +1,6 @@
 # Cloning a motion site from a reference
 
-Contents: capture · map the bundle · port readable source · convert markup · plan builders ·
+Contents: capture · map the bundle · port readable source · all-canvas originals · convert markup · plan builders ·
 brief a builder · integrate · content and assets · what to tell the user
 
 ## 1. Capture (never re-type what can be copied)
@@ -50,6 +50,23 @@ by construction. `capture.mjs` follows every relative `import` and saves the tre
 - Bare imports (`three`, `lenis`) that `capture.mjs` lists become npm dependencies at the version
   the original used, or the current one if its API is unchanged (check the types).
 
+## 2c. When the page is one canvas and nothing can be ported
+
+A site from a studio's own engine has almost no DOM, no readable modules and shaders you may not copy.
+Then the screenshots are the spec, and the scenes are built from your own code.
+
+- Capture densely before coding: step the real wheel through the whole page and save one frame per
+  step, named by offset, at 1440 and at 390; then make contact sheets. Do the same for each
+  interaction (before, during a hold, after). Work from these, not from memory.
+- `scrollTo` often does nothing on such sites; use `page.mouse.wheel`, and check that consecutive shots
+  differ. Repeated identical frames mean the capture went stale, not that the page is still.
+- Note the ratio between wheel units and page travel. A lower ratio in your build makes the story feel
+  slow even when each scene matches.
+- List every scene with what moves by itself, what follows the scroll and what follows the pointer.
+- An age gate, cookie wall or form is the user's to answer: ask before pressing anything.
+- Compare your build at the same moment of the story, not at the same pixel offset. After the first
+  pass, crop to details (faces, hands, line weight): whole-page sheets hide what looks wrong.
+
 ## 3. Convert markup mechanically
 
 `node <skill>/scripts/html-to-jsx.mjs page.main.html src/components/pages/page.tsx PageName`
@@ -95,6 +112,8 @@ will be published (with a visible "clone of" credit), replace each of these:
 | Work pictures and covers | Screenshots of the user's own pages, cut by a script to the original's sizes and formats (avif/webp at the exact pixel sizes the modules expect); no cover shared by two slides |
 | Displacement / noise textures | Generated tiling value noise (a few octaves), written as jpg |
 | UI sounds | A short synthesized click written as wav |
+| 3D models and scans | Your own, made in code (`figures-in-code.md`), or freely licensed ones |
+| Music and ambience | Synthesised: live with Web Audio (`apps/inkwell/src/engine/sound.ts`) or rendered to loops by a script (`apps/thread/scripts/music.mjs`); start only after a click |
 | Monogram or logo glyph | The outline of a letter from an OFL font via `opentype.js` (`font.getPath`), centred and scaled to the original's size; flip y for 3D (see pitfalls) |
 
 Keep these generators in `scripts/` (one for media cut from screenshots and clips, one for the

@@ -12,6 +12,7 @@
   "dependencies": {
     "contour": "workspace:*",
     "crumb": "workspace:*",
+    "eave": "workspace:*",
     "fold": "workspace:*",
     "home": "workspace:*",
     "inkwell": "workspace:*",

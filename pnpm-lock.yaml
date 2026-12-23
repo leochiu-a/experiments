@@ -323,6 +323,70 @@ importers:
         specifier: ^8.4.2
         version: 8.4.2(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
 
+  apps/eave:
+    dependencies:
+      '@experiments/site-bar':
+        specifier: workspace:*
+        version: link:../../packages/site-bar
+      '@fontsource-variable/mona-sans':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/imperial-script':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@tanstack/react-router':
+        specifier: ^1.171.0
+        version: 1.171.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@tanstack/react-start':
+        specifier: ^1.170.1
+        version: 1.170.1(@types/react@19.3.3)(esbuild@0.28.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.4.0)(supports-color@10.2.2)(vite@8.4.2(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+      gsap:
+        specifier: ^3.15.1
+        version: 3.15.1
+      lenis:
+        specifier: ^1.3.0
+        version: 1.3.30(react@19.3.1)
+      react:
+        specifier: 19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: 19.3.1
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@cloudflare/vite-plugin':
+        specifier: ^2.0.1
+        version: 2.0.3(@types/node@20.19.43)(vite@8.4.2(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(workerd@1.20261208.1)
+      '@fontsource/bodoni-moda':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@types/node':
+        specifier: ^20
+        version: 20.19.43
+      '@types/react':
+        specifier: ^19
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: ^19
+        version: 19.3.0(@types/react@19.3.3)
+      '@vitejs/plugin-react':
+        specifier: ^6.3.1
+        version: 6.3.1(vite@8.4.2(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+      opentype.js:
+        specifier: ^2.0.2
+        version: 2.0.2
+      playwright:
+        specifier: ^1.66.0
+        version: 1.66.0
+      sharp:
+        specifier: ^0.35.5
+        version: 0.35.5(@types/node@20.19.43)
+      typescript:
+        specifier: ^5
+        version: 5.9.3
+      vite:
+        specifier: ^8.4.2
+        version: 8.4.2(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
+
   apps/fold:
     dependencies:
       '@experiments/site-bar':
@@ -575,6 +639,9 @@ importers:
       crumb:
         specifier: workspace:*
         version: link:../crumb
+      eave:
+        specifier: workspace:*
+        version: link:../eave
       fold:
         specifier: workspace:*
         version: link:../fold
@@ -1141,6 +1208,9 @@ packages:
   '@fontsource-variable/inter-tight@5.3.1':
     resolution: {integrity: sha512-+MF6IfFFDb20tp/oy9Cux6tGv363Li5ctAYrEuSiJHvyTDF18fWzBKRDBfCpo1XYe9qYo3KA3zjJT0q6xP5X9g==}
 
+  '@fontsource-variable/mona-sans@5.3.1':
+    resolution: {integrity: sha512-pPgji4uOmY32JI9zfn8C0mo/l6M0BohPoUkBzE7ZjrkEogAOYzNEBTCBNOnz7Jk2I+qtypDtuYIID+AQ34H87Q==}
+
   '@fontsource-variable/newsreader@5.3.1':
     resolution: {integrity: sha512-4Q0C5ZKVhL2s6H89ZGsbqdSkA7mc4mcbjw1281TLggSU5ukNrCmF4Ut+4FQmirV/uXzqJ8bw68oe6xRs+tDf3A==}
 
@@ -1153,6 +1223,9 @@ packages:
   '@fontsource/amarante@5.3.1':
     resolution: {integrity: sha512-rBkVbv7VqpwD27KRenvccPTlBA0AxHAcTP0we6ONrE5ZOLtcnVFzJUY66naVFmDSPBETSqig25IkCPVqeg0X4A==}
 
+  '@fontsource/bodoni-moda@5.3.1':
+    resolution: {integrity: sha512-SeCxAaiOJ9/tiuM1RikmadXwyIoVyGP4oy8g9gWVCnbKn7ZPySLa9m1V7WPClFedTllxQcKPo4ZXG/8XOZnj3A==}
+
   '@fontsource/cormorant@5.3.1':
     resolution: {integrity: sha512-/HMHhJ30aHzIKfpcvfQNDxc3GLaFvtmVHSCGYGy5ySEw0dfJ4WJWMZdZDyXZDhkm/JOPPv/gxsE7JHdIaf0oZw==}
 
@@ -1164,6 +1237,9 @@ packages:
 
   '@fontsource/ibm-plex-mono@5.3.2':
     resolution: {integrity: sha512-FTiS2Eikv25AeMo5qslJhEAV4VWzREQE37VzgXCd3ekccNCGaegEhJdj+rPTvAIxNbshImF1GzOcLFQR9d6T/w==}
+
+  '@fontsource/imperial-script@5.3.1':
+    resolution: {integrity: sha512-NWkLamHPg5rSHORgbjsgpHCVp6k0wfZUWO7GPzEX2YX3laR7bv/yXvU5hzZzWw7hv4SWBepJHmLxO10qzfRa7w==}
 
   '@fontsource/instrument-serif@5.3.1':
     resolution: {integrity: sha512-Z1xRLMeqGfl774ebhwMG7LeOjheQVb/y8vonL7stYirkT/tKA506JJr2Pa0gwHBaiYMMf6CN+cw9bpPhBKdhHQ==}
@@ -3068,6 +3144,8 @@ snapshots:
 
   '@fontsource-variable/inter-tight@5.3.1': {}
 
+  '@fontsource-variable/mona-sans@5.3.1': {}
+
   '@fontsource-variable/newsreader@5.3.1': {}
 
   '@fontsource-variable/rubik@5.3.1': {}
@@ -3076,6 +3154,8 @@ snapshots:
 
   '@fontsource/amarante@5.3.1': {}
 
+  '@fontsource/bodoni-moda@5.3.1': {}
+
   '@fontsource/cormorant@5.3.1': {}
 
   '@fontsource/dm-mono@5.3.1': {}
@@ -3083,6 +3163,8 @@ snapshots:
   '@fontsource/fragment-mono@5.3.1': {}
 
   '@fontsource/ibm-plex-mono@5.3.2': {}
+
+  '@fontsource/imperial-script@5.3.1': {}
 
   '@fontsource/instrument-serif@5.3.1': {}
 

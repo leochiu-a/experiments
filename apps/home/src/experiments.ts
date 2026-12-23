@@ -10,6 +10,14 @@ export type Experiment = {
 
 export const EXPERIMENTS: Experiment[] = [
   {
+    path: "/eave/",
+    title: "Eave",
+    summary:
+      "A house whose residents are swallows: an arch opens on the pool, evening falls at a click, and the page turns sideways towards the sea.",
+    tools: "GSAP · Lenis · Blender · WebGL · CSS masks",
+    poster: "/posters/eave.jpg",
+  },
+  {
     path: "/spare/",
     title: "Spare",
     summary:

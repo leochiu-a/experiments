@@ -1,0 +1,453 @@
+/* The page's own unit, type, colours and columns. One --u is a pixel of the drawing: 1600 wide on a
+   desktop, 640 on a tablet, 416 on a phone. The root font size is left alone, so the experiments'
+   bar keeps its size. */
+
+@font-face {
+  font-family: "Eave Didone";
+  src: url("/fonts/eave-didone.otf") format("opentype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f3f3ec;
+  --navy: #17233b;
+  --plum: #340c24;
+  --sky: #b5cedb;
+
+  --u: calc(100vw / 416);
+  --off: calc(24 * var(--u));
+  --gap: calc(16 * var(--u));
+  --cell: calc((100vw - 2 * var(--off) - 3 * var(--gap)) / 4);
+  --row: calc(80 * var(--u));
+  --cols: 4;
+  --s32: calc(24 * var(--u));
+  --s48: calc(32 * var(--u));
+  --s64: calc(48 * var(--u));
+  --s96: calc(64 * var(--u));
+  --s160: calc(96 * var(--u));
+  --s272: calc(120 * var(--u));
+  /* The round top of an arch, and how far its section reaches up over the pinned one before it. */
+  --arch: 50vw;
+
+  --fast: 0.4s;
+  --mid: 0.8s;
+  --slow: 1.2s;
+  --in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --out: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@media (min-width: 640px) {
+  :root {
+    --u: calc(100vw / 640);
+  }
+}
+
+@media (min-width: 992px) {
+  :root {
+    --u: calc(100vw / 1600);
+    --off: calc(48 * var(--u));
+    --cell: calc(136 * var(--u));
+    --row: calc(96 * var(--u));
+    --cols: 10;
+    --s32: calc(32 * var(--u));
+    --s48: calc(48 * var(--u));
+    --s64: calc(64 * var(--u));
+    --s96: calc(96 * var(--u));
+    --s160: calc(160 * var(--u));
+    --s272: calc(272 * var(--u));
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ul,
+blockquote {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font: inherit;
+}
+
+b {
+  font-weight: 700;
+}
+
+html {
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  color: var(--navy);
+  font-family: "Mona Sans Variable", "Helvetica Neue", Arial, sans-serif;
+  font-stretch: 125%;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+img,
+svg {
+  display: block;
+}
+
+img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--navy);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+main:focus {
+  outline: none;
+}
+
+/* Colours: a section says what it is, its parts use --ink and --line. */
+.light,
+.sky,
+.dark {
+  background-color: var(--ground);
+  color: var(--ink);
+}
+
+:root,
+.light {
+  --ground: var(--paper);
+  --ink: var(--navy);
+  --line: rgb(23 35 59 / 0.1);
+}
+
+.sky {
+  --ground: var(--sky);
+  --ink: var(--navy);
+  --line: rgb(23 35 59 / 0.16);
+}
+
+.dark {
+  --ground: var(--plum);
+  --ink: var(--paper);
+  --line: rgb(243 243 236 / 0.16);
+}
+
+.on-picture {
+  --ink: var(--paper);
+  --line: rgb(243 243 236 / 0.3);
+  color: var(--ink);
+}
+
+/* Type */
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6,
+.c1 {
+  font-family: "Eave Didone", "Bodoni 72", Didot, "Times New Roman", serif;
+  font-weight: 700;
+  font-stretch: normal;
+  font-kerning: none;
+  font-variant-ligatures: none;
+  text-transform: uppercase;
+}
+
+.h1 {
+  font-size: calc(96 * var(--u));
+  line-height: 0.875;
+  letter-spacing: -0.024em;
+}
+
+.h2 {
+  font-size: calc(73 * var(--u));
+  line-height: 0.882;
+  letter-spacing: -0.024em;
+}
+
+.h3 {
+  font-size: calc(56 * var(--u));
+  line-height: 0.917;
+  letter-spacing: -0.024em;
+}
+
+.h4 {
+  font-size: calc(40 * var(--u));
+  line-height: 0.95;
+  letter-spacing: -0.016em;
+}
+
+.h5,
+.h6 {
+  font-size: calc(28 * var(--u));
+  line-height: 1;
+  letter-spacing: -0.008em;
+}
+
+.c1 {
+  font-size: calc(19 * var(--u));
+  line-height: 1.12;
+  letter-spacing: 0.8em;
+  margin-right: -0.8em;
+}
+
+.a1,
+.a2 {
+  font-family: "Imperial Script", "Snell Roundhand", cursive;
+  font-weight: 400;
+  font-stretch: normal;
+  font-kerning: none;
+  font-variant-ligatures: none;
+  line-height: 0.9;
+  -webkit-text-stroke: 0.008em currentColor;
+  rotate: -12deg;
+}
+
+.a1 {
+  font-size: calc(96 * var(--u));
+}
+
+.a2 {
+  font-size: calc(72 * var(--u));
+}
+
+.p1,
+.p2 {
+  font-weight: 420;
+  letter-spacing: -0.012em;
+}
+
+.p1 {
+  font-size: max(12px, calc(14 * var(--u)));
+  line-height: 1.42;
+}
+
+.p2 {
+  font-size: max(10.5px, calc(11 * var(--u)));
+  line-height: 1.4;
+}
+
+.l1,
+.l2 {
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.l1 {
+  font-size: max(9.5px, calc(11 * var(--u)));
+  line-height: 1.45;
+  letter-spacing: 0.048em;
+}
+
+.l2 {
+  font-size: max(9px, calc(9 * var(--u)));
+  line-height: 1.5;
+  letter-spacing: 0.26em;
+}
+
+.regular {
+  font-weight: 450;
+}
+
+@media (min-width: 992px) {
+  .h1 {
+    font-size: calc(192 * var(--u));
+  }
+
+  .h2 {
+    font-size: calc(136 * var(--u));
+  }
+
+  .h3 {
+    font-size: calc(96 * var(--u));
+  }
+
+  .h4 {
+    font-size: calc(63 * var(--u));
+    line-height: 0.889;
+  }
+
+  .h5 {
+    font-size: calc(40 * var(--u));
+  }
+
+  .c1 {
+    font-size: calc(25 * var(--u));
+  }
+
+  .a1 {
+    font-size: calc(224 * var(--u));
+  }
+
+  .a2 {
+    font-size: calc(128 * var(--u));
+  }
+
+  .p1 {
+    font-size: max(11.5px, calc(13 * var(--u)));
+    line-height: 1.385;
+  }
+}
+
+.h5 {
+  text-wrap: pretty;
+}
+
+.indent {
+  text-indent: calc(var(--cell) + var(--gap));
+}
+
+.motto {
+  max-width: 24em;
+  margin-inline: auto;
+  text-align: center;
+}
+
+/* A section on the page's columns. */
+.hero__row,
+.talk__quote,
+.idea__body,
+.shore,
+.way,
+.kind,
+.amen__text,
+.amen__tabs,
+.amen__go,
+.overhang__foot,
+.last__text,
+.end__foot,
+.lot,
+.find__lines {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--gap);
+  padding-inline: var(--off);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.small-only {
+  display: none;
+}
+
+@media (max-width: 991.98px) {
+  .wide-only {
+    display: none !important;
+  }
+
+  .small-only {
+    display: revert;
+  }
+}
+
+/* What the engine brings in starts unseen, but only where the engine runs. */
+html[data-motion="on"] :is([data-reveal], [data-part], [data-overhang-title]) {
+  visibility: hidden;
+}
+
+:is([data-reveal], [data-part]):is(
+  [data-reveal="head"],
+  [data-part="head"],
+  [data-reveal="script"],
+  [data-part="script"]
+) {
+  perspective: 60vw;
+}
+
+/* Script tails and heavy serifs reach past their letter's box; a masked line must not cut them. */
+.line-mask {
+  padding-block: 0.12em;
+  margin-block: -0.12em;
+}
+
+.zones {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.zone {
+  display: block;
+}
+
+.zones__row {
+  display: flex;
+}
+
+.grow {
+  flex: 1;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.shade--top {
+  bottom: 50%;
+  background: linear-gradient(rgb(10 24 58 / 0.34), transparent);
+}
+
+.shade--foot {
+  top: 45%;
+  background: linear-gradient(transparent, rgb(14 18 30 / 0.62));
+}
+
+.shade--all {
+  background: linear-gradient(rgb(14 18 30 / 0.2), rgb(14 18 30 / 0.5));
+}

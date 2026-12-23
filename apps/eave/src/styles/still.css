@@ -1,0 +1,57 @@
+/* Reduced motion: nothing is pinned, nothing drifts, and every state is reached without moving. */
+
+html[data-motion="off"] {
+  & .hero,
+  & .amen {
+    height: auto;
+  }
+
+  & :is(.hero__stage, .amen__stage) {
+    position: relative;
+  }
+
+  & .hero__stage {
+    height: auto;
+  }
+
+  & .arch {
+    margin-top: 0;
+    border-radius: 0;
+  }
+
+  & .zones--stage {
+    bottom: 0;
+  }
+
+  & .zones--stage > .zone--arch {
+    display: none;
+  }
+
+  & .clouds__track {
+    animation: none;
+  }
+
+  & .end {
+    margin-top: 0;
+    background: var(--plum);
+  }
+
+  &
+    :is(
+      .roll__word > span,
+      .hero__night,
+      .button,
+      .circle__arc,
+      .card .drawing,
+      .lot__shot img,
+      .pin__dot,
+      .pin svg,
+      .round
+    ) {
+    transition: none;
+  }
+
+  & .pager__track {
+    visibility: hidden;
+  }
+}

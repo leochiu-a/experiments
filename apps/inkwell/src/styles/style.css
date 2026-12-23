@@ -771,6 +771,34 @@ button {
 .disc .arrow {
   width: 40px;
 }
+/* What the pointer does, for the keyboard: at the foot of the window while focused. */
+.key {
+  position: fixed;
+  z-index: 8;
+  left: 50%;
+  bottom: 104px; /* clear of the site bar */
+  transform: translateX(-50%);
+  color: var(--ink);
+  outline-color: #fff;
+}
+.key:not(:focus) {
+  opacity: 0;
+  pointer-events: none;
+}
+.key .ink-box {
+  padding: 14px 22px;
+  font-weight: 800;
+  font-size: 13px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.key .ink-box__line path {
+  stroke-width: 4px;
+}
+.key[aria-pressed="true"] .ink-box {
+  color: #fff;
+  background: var(--ink);
+}
 .veil {
   position: fixed;
   inset: 0;

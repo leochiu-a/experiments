@@ -41,6 +41,13 @@ export type Hooks = {
 export type Engine = {
   enter: () => void;
   choose: (ink: number) => void;
+  /** The keyboard's way to what the pointer does: go to a scene, point at a bottle, take it… */
+  show: (scene: string, stop: [number, number]) => void;
+  aim: (ink: number) => void;
+  pick: (ink: number) => void;
+  /** …hold in a zone until told otherwise or the zone is left, and move while holding. */
+  hold: (zone: Zone) => void;
+  nudge: (x: number, y: number) => void;
   sound: (on: boolean) => void;
   go: (selector: string) => void;
   stop: () => void;
@@ -147,6 +154,8 @@ export async function start(canvas: HTMLCanvasElement, hooks: Hooks): Promise<En
   const disc = document.querySelector<HTMLElement>("[data-disc]");
   let zone: Zone = null;
   let mid = "";
+  let aimed = -1;
+  let keyed: Zone = null;
   const at = (e: PointerEvent) => {
     [pointer.x, pointer.y, pointer.seen] = [e.clientX, e.clientY, true];
     trail.move(e.clientX / width, 1 - e.clientY / height);
@@ -182,9 +191,7 @@ export async function start(canvas: HTMLCanvasElement, hooks: Hooks): Promise<En
       if (mid !== "choice" || (e.target as Element).closest("a, button")) return;
       const i = pickAt();
       if (i < 0) return;
-      choose(i);
-      hooks.picked(i);
-      sound?.note(i);
+      pick(i);
     },
     { signal },
   );
@@ -195,6 +202,11 @@ export async function start(canvas: HTMLCanvasElement, hooks: Hooks): Promise<En
   const choose = (i: number) => {
     story.chosen = i;
     dye.setHex(INKS[i].hex);
+  };
+  const pick = (i: number) => {
+    choose(i);
+    hooks.picked(i);
+    sound?.note(i);
   };
   let entered = false;
   let since = 0;
@@ -225,11 +237,15 @@ export async function start(canvas: HTMLCanvasElement, hooks: Hooks): Promise<En
     const under = (y: number) => strips.find((s) => s.top <= scroll + y && s.top + s.height > scroll + y);
     mid = under(height * 0.55)?.name ?? "";
     const next = ZONES[mid] ?? null;
-    if (next !== zone) hooks.zone((zone = next));
-    const held = pointer.down && zone !== null && zone !== "turn";
+    if (next !== zone) {
+      hooks.zone((zone = next));
+      if (keyed !== zone) keyed = null;
+    }
+    const held = zone !== null && zone !== "turn" && (pointer.down || keyed === zone);
     story.hold += ((held ? 1 : 0) - story.hold) * (1 - Math.exp(-dt * (held ? 5 : 3)));
-    story.hovered = mid === "choice" && pointer.seen ? pickAt() : -1;
-    root.style.cursor = story.hovered >= 0 ? "pointer" : "";
+    const over = mid === "choice" && pointer.seen ? pickAt() : -1;
+    story.hovered = aimed >= 0 ? aimed : over;
+    root.style.cursor = over >= 0 ? "pointer" : "";
     if (disc) {
       disc.style.transform = `translate3d(${pointer.x}px, ${pointer.y}px, 0)`;
       disc.toggleAttribute("data-held", held);
@@ -282,6 +298,25 @@ export async function start(canvas: HTMLCanvasElement, hooks: Hooks): Promise<En
       setTimeout(() => !signal.aborted && lenis.start(), 1400);
     },
     choose,
+    show(scene, [wide, narrow]) {
+      const s = strips.find((x) => x.name === scene);
+      if (!s) return;
+      const to = s.top + (width < 768 ? narrow : wide) * height;
+      const far = Math.abs(to - lenis.animatedScroll) > height * 2;
+      lenis.scrollTo(to, { immediate: far, force: true });
+    },
+    aim: (i) => (aimed = i),
+    pick,
+    hold(next) {
+      keyed = next;
+      // The hand starts on the wall, wherever the pointer was left.
+      if (next === "move") [pointer.x, pointer.y] = [width * 0.42, height * 0.45];
+    },
+    nudge(x, y) {
+      pointer.x = clamp(pointer.x + x * width * 0.04, 0, width);
+      pointer.y = clamp(pointer.y + y * height * 0.05, 0, height);
+      trail.move(pointer.x / width, 1 - pointer.y / height);
+    },
     sound(on) {
       sound ??= new Sound();
       sound.set(on);

@@ -3,6 +3,7 @@ import { Caption } from "@/components/caption";
 import { Collection } from "@/components/collection";
 import { Gate, type Phase } from "@/components/gate";
 import { InkBox } from "@/components/ink-box";
+import { Keys } from "@/components/keys";
 import { Arrow, Flourish, Logo } from "@/components/marks";
 import { CAPTIONS, HEIGHTS, SECTIONS } from "@/engine/content";
 import type { Engine, Zone } from "@/engine/main";
@@ -19,6 +20,8 @@ export function Story() {
   const [loaded, setLoaded] = useState(0);
   const [ink, setInk] = useState(0);
   const [zone, setZone] = useState<Zone>(null);
+  // The hold started from the keyboard, if any.
+  const [held, setHeld] = useState<Zone>(null);
   const [place, setPlace] = useState("wander");
   // Where the header sits on something dark, its logo is white.
   const [dark, setDark] = useState(true);
@@ -34,7 +37,7 @@ export function Story() {
       const e = await start(canvas.current!, {
         progress: setLoaded,
         picked: setInk,
-        zone: setZone,
+        zone: (z) => (setZone(z), setHeld((h) => (h === z ? h : null))),
         place: (name, on) => (setPlace(name), setDark(on)),
         failed: motionOff,
       });
@@ -60,6 +63,10 @@ export function Story() {
   const choose = (i: number) => {
     setInk(i);
     engine.current?.choose(i);
+  };
+  const hold = (z: Zone) => {
+    setHeld(z);
+    engine.current?.hold(z);
   };
   // The way between the two halves is long: cut to black instead of flying over it.
   const go = (e: React.MouseEvent, selector: string) => {
@@ -124,6 +131,7 @@ export function Story() {
             {CAPTIONS[name]?.map((c, k) => (
               <Caption key={k} words={c} seed={i * 5 + k * 2 + 20} />
             ))}
+            {phase === "in" && <Keys scene={name} engine={engine} held={held} hold={hold} ink={ink} />}
           </section>
         ))}
         <Collection ink={ink} choose={choose} />

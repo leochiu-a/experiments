@@ -155,6 +155,20 @@ export const CAPTIONS: Partial<Record<SectionName, Caption[]>> = {
   ],
 };
 
+/** Scenes with something to do, and how far into them the page goes for it, in viewports: [wide, narrow]. */
+export const KEY_STOPS: Partial<Record<SectionName, [number, number]>> = {
+  hand: [0.25, 0.25],
+  choice: [1.6, 1.4],
+  pour: [0.6, 0.4],
+  drift: [0.66, 0.56],
+};
+/** Keyboard names for the scenes that are held. */
+export const HOLDS: Partial<Record<SectionName, { zone: "move" | "pour" | "hold"; label: string }>> = {
+  hand: { zone: "move", label: "Reach out, then move with the arrow keys" },
+  pour: { zone: "pour", label: "Pour the ink" },
+  drift: { zone: "hold", label: "Drift higher" },
+};
+
 /** The three inks, in the order they stand on the shelf. */
 export const INK_LIST = [
   { name: ["Harbour", "Thunder", "& Tin"], no: "01", hex: 0x57b7ea },

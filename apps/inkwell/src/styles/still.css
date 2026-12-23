@@ -1,5 +1,5 @@
 /* Motion off: the comic as printed pages. Each scene is one picture with its captions under it. */
-[data-motion="off"] :is(.gate-screen, .stage, .disc, .sound, .read, .veil) {
+[data-motion="off"] :is(.gate-screen, .stage, .disc, .sound, .read, .veil, .key) {
   display: none;
 }
 [data-motion="off"] .head__logo {

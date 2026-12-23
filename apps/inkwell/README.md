@@ -21,6 +21,8 @@ pnpm build    # the page prerendered + Worker in .cloudflare/output
 - `engine/scenes.ts` has the thirteen story panels, `engine/shelf.ts` the poster and the bottle,
   `engine/pilgrim.ts` the figure. His clothes are sheets moved each frame by `engine/cloth.ts`.
 - `engine/content.ts` holds the captions, the inks and the section heights the scenes are laid out on.
+- `components/keys.tsx` gives the keyboard what the pointer does: Tab goes to each scene with something
+  to do, Enter starts and ends a hold, the arrow keys move the hand.
 - Reduced motion or no WebGL2 (`<html data-motion="off">`) shows the comic as still pages.
 
 ## Assets

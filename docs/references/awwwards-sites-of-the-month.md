@@ -4,7 +4,7 @@
 涵蓋 2021-10 到 2026-11；更早的在第 3 到 6 頁，尚未擷取。
 
 - 網站連結照列表抄錄，沒有逐一打開確認。
-- 已有 clone：Grids 是 `apps/syllabus`，Santioni Spirits 是 `apps/inkwell`，Why Zero 是 `apps/spare`，ERA Residence 是 `apps/eave`。
+- 已有 clone：Grids 是 `apps/syllabus`，Santioni Spirits 是 `apps/inkwell`，Why Zero 是 `apps/spare`，ERA Residence 是 `apps/eave`，Lama Lama 是 `apps/flapjack`。
 - 標 `*` 的在列表上只標「Site of the Year」、沒寫月份，月份是依排列位置推測的。
 
 ## 2026

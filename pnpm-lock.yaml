@@ -387,6 +387,64 @@ importers:
         specifier: ^8.4.2
         version: 8.4.2(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
 
+  apps/flapjack:
+    dependencies:
+      '@experiments/site-bar':
+        specifier: workspace:*
+        version: link:../../packages/site-bar
+      '@fontsource-variable/inter-tight':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource-variable/sometype-mono':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@tanstack/react-router':
+        specifier: ^1.171.0
+        version: 1.171.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@tanstack/react-start':
+        specifier: ^1.170.1
+        version: 1.170.1(@types/react@19.3.3)(esbuild@0.28.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.4.0)(supports-color@10.2.2)(vite@8.4.2(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+      gsap:
+        specifier: ^3.15.1
+        version: 3.15.1
+      lenis:
+        specifier: ^1.3.0
+        version: 1.3.30(react@19.3.1)
+      react:
+        specifier: 19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: 19.3.1
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@cloudflare/vite-plugin':
+        specifier: ^2.0.1
+        version: 2.0.3(@types/node@20.19.43)(vite@8.4.2(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(workerd@1.20261208.1)
+      '@types/node':
+        specifier: ^20
+        version: 20.19.43
+      '@types/react':
+        specifier: ^19
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: ^19
+        version: 19.3.0(@types/react@19.3.3)
+      '@vitejs/plugin-react':
+        specifier: ^6.3.1
+        version: 6.3.1(vite@8.4.2(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+      playwright:
+        specifier: ^1.66.0
+        version: 1.66.0
+      sharp:
+        specifier: ^0.35.5
+        version: 0.35.5(@types/node@20.19.43)
+      typescript:
+        specifier: ^5
+        version: 5.9.3
+      vite:
+        specifier: ^8.4.2
+        version: 8.4.2(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
+
   apps/fold:
     dependencies:
       '@experiments/site-bar':
@@ -642,6 +700,9 @@ importers:
       eave:
         specifier: workspace:*
         version: link:../eave
+      flapjack:
+        specifier: workspace:*
+        version: link:../flapjack
       fold:
         specifier: workspace:*
         version: link:../fold
@@ -1216,6 +1277,9 @@ packages:
 
   '@fontsource-variable/rubik@5.3.1':
     resolution: {integrity: sha512-PfzyMlMNqx6JblIFiSv8p3YqDWubKu3HlriB5fy9R+GxsOJw7hUkxoDXxvewPhPmHW6DhIEVLvP+tJyk+cvCIA==}
+
+  '@fontsource-variable/sometype-mono@5.3.1':
+    resolution: {integrity: sha512-FUZD3n1Kc8t4C7NYu5hC3m3I2XcQCMeCztfOwoYkRqICB7ovBtoF23LkS3LTVSh7QRZe9UmQHwT+BWVIzOWwWQ==}
 
   '@fontsource-variable/source-serif-4@5.3.2':
     resolution: {integrity: sha512-Ln8jJcT7PsLnzDs2t3VdebJxi6VLGaRdHSpeuKq5rAj3i4hBLloJtC66t087eMi3SolETmmXKEh8XsmdmLopAg==}
@@ -3149,6 +3213,8 @@ snapshots:
   '@fontsource-variable/newsreader@5.3.1': {}
 
   '@fontsource-variable/rubik@5.3.1': {}
+
+  '@fontsource-variable/sometype-mono@5.3.1': {}
 
   '@fontsource-variable/source-serif-4@5.3.2': {}
 

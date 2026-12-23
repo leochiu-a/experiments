@@ -1,0 +1,388 @@
+/* Twelve columns with 24px between them inside 40px margins; four with 8px inside 16px below 1000px. */
+
+:root {
+  --off: #f9f4eb;
+  --ground: #1a1c1c;
+  --deep: #000000;
+  --ink: #f9f4eb;
+  --grey: #464646;
+  --edge: rgb(249 244 235 / 0.2);
+  --wall: #f9f4eb;
+  --sans: "Inter Tight Variable", "Helvetica Neue", Arial, sans-serif;
+  --mono: "Sometype Mono Variable", ui-monospace, Menlo, monospace;
+  --site-bar: 4px;
+  --side: 16px;
+  --gap: 8px;
+  --column: calc((100vw - 2 * var(--side) - 3 * var(--gap)) / 4);
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 16px/1.4 var(--sans);
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  text-size-adjust: 100%;
+}
+
+:root:has(.page[data-theme="light"]) {
+  --ground: #f9f4eb;
+  --deep: #ffffff;
+  --ink: #010101;
+  --grey: #aba8a2;
+  --edge: rgb(1 1 1 / 0.2);
+  --wall: #1a1c1c;
+}
+
+/* The list of all the work has a bar of its own down there. */
+:root:has(.page--work) {
+  --site-bar: 76px;
+}
+
+@media (min-width: 1000px) {
+  :root {
+    --side: 40px;
+    --gap: 24px;
+    --column: calc((100vw - 2 * var(--side) - 11 * var(--gap)) / 12);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  overflow-x: clip;
+  background: var(--ground);
+}
+
+html[data-gl] body {
+  background: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a,
+button,
+input,
+textarea {
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration: none;
+}
+
+button {
+  border: 0;
+  background: none;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+}
+
+svg {
+  fill: none;
+  stroke: currentcolor;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+main {
+  outline: none;
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+}
+
+.backstage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+html:not([data-gl]) .backstage {
+  display: none;
+}
+
+@media (min-width: 1000px) {
+  .small-only {
+    display: none !important;
+  }
+}
+
+@media (max-width: 999.98px) {
+  .wide-only {
+    display: none !important;
+  }
+}
+
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Type */
+
+.mono {
+  font: 500 10px/1.8 var(--mono);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.display {
+  font-size: 52px;
+  font-weight: 750;
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.statement {
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  text-indent: 46px;
+}
+
+.body {
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+.small {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+@media (min-width: 1000px) {
+  .display {
+    font-size: 80px;
+  }
+
+  .statement {
+    font-size: 48px;
+    text-indent: calc(var(--column) + var(--gap));
+  }
+
+  .body {
+    font-size: 20px;
+  }
+}
+
+.line {
+  display: block;
+  /* Descenders live outside the tight line; the mask is wider than the line (engine/reveal.ts). */
+  will-change: transform, clip-path;
+  text-indent: 0;
+}
+
+.statement .line:first-child {
+  text-indent: 46px;
+}
+
+@media (min-width: 1000px) {
+  .statement .line:first-child {
+    text-indent: calc(var(--column) + var(--gap));
+  }
+}
+
+.rule {
+  height: 1px;
+  background: var(--edge);
+}
+
+.rule--full {
+  background: var(--ink);
+}
+
+/* Waiting to come in */
+
+html[data-motion="on"] :is([data-lines], [data-mono], [data-rule]):not([data-in]) {
+  visibility: hidden;
+}
+
+/* Pictures */
+
+.picture {
+  position: relative;
+  display: block;
+  overflow: clip;
+}
+
+.picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+html[data-gl] :is([data-pic]:not([data-settled]), [data-backdrop]) > img {
+  opacity: 0;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.backdrop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.3;
+}
+
+/* Buttons */
+
+.button {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 50px;
+  padding: 0 16px;
+  white-space: nowrap;
+}
+
+.button::before,
+.button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 4px;
+  transition:
+    transform 0.35s var(--out) 0.05s,
+    opacity 0.35s ease 0.05s;
+}
+
+.button::before {
+  border: 1px solid var(--edge);
+}
+
+.button::after {
+  background: var(--ink);
+  opacity: 0;
+  transform: scale(0.9, 0.7);
+}
+
+.button--light {
+  color: var(--ground);
+}
+
+.button--light::before {
+  border: 0;
+  background: var(--ink);
+}
+
+.button--light::after,
+.button--dark::before {
+  border: 0;
+  background: var(--deep);
+}
+
+.button--small {
+  height: 34px;
+}
+
+.arrow {
+  width: 8px;
+  height: 8px;
+  overflow: visible;
+  transition: transform 0.45s var(--out);
+}
+
+@media (hover: hover) {
+  .button:hover {
+    color: var(--ground);
+  }
+
+  .button--light:hover {
+    color: var(--ink);
+  }
+
+  .button:hover::after {
+    opacity: 1;
+    transform: none;
+  }
+
+  .button:hover .arrow {
+    transform: translate(2px, -2px);
+  }
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  padding: 2px 8px;
+  border-radius: 2px;
+  background: var(--deep);
+}
+
+.card {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  height: 50px;
+  padding: 0 31px 0 11px;
+  border-radius: 4px;
+  background: var(--deep);
+  transition: background 0.35s ease;
+}
+
+.card--light {
+  background: color-mix(in srgb, var(--ink) 62%, transparent);
+  color: var(--ground);
+  backdrop-filter: blur(8px);
+}
+
+@media (hover: hover) {
+  .card:hover {
+    background: var(--ink);
+    color: var(--ground);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

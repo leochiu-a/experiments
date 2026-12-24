@@ -53,6 +53,18 @@ shadow marched towards the sun) → picture. Relief can run at a lower ratio; th
 - Foam from the distance to random cell centres (bubbles), thresholded by an amount that decays. Thresholded smooth noise
   looks like torn paper.
 
+## Nothing lies on the words
+
+Whatever drifts over the ground (foam, leaves, smoke) will sooner or later lie on a paragraph, and it carries the story. Decide
+where text must be readable and let the material give way there by itself:
+
+- Blur the ink texture you already have: a few taps of a small mip give the distance to the nearest word. Lower the *amount*
+  of the material with it, before its threshold, so it thins into its own threads. Fading its opacity, or using the
+  paragraph's box, looks like a patch cut out of the picture.
+- Two reaches: a narrow one that leaves nothing on the words, and a wide one, moved about by noise, that only thins.
+- Make it depend on where things are now, not on the memory map; then it holds while scrolling, after a stop and on the way back.
+- Reflections and wet shine lie on the ground too: weaken every one of them by the ink.
+
 ## What the ground remembers
 
 A half-float map of the whole ground at a coarse texel: wet film, foam and marks in three channels, each with its own decay,
@@ -81,6 +93,9 @@ low-pass from the story's number (under water, far away). `setTargetAtTime` for 
 
 - A sheet of frames at fixed moments in one image (`apps/wrack/scripts/frames.mjs`) shows rhythm and repetition that
   single shots hide. Look at single frames at full size for hairlines and halos: they do not survive the sheet.
+- Measure readability, do not glance at it: at each stop take the boxes of the words that should be readable and count the pixels in
+  the covering colour, while moving, just stopped, a second later and after going back (`apps/wrack/scripts/readable.mjs`).
+  Fixed moments miss it, because waves come and go. Open the pictures of the hits: bright ground can pass for foam.
 - Select a line with the mouse and compare it with what is drawn there.
 - Take the still page's photographs from the live scene with the words hidden (`apps/wrack/scripts/stills.mjs`). Leave a margin
   of ground round each object so CSS can fade it out.

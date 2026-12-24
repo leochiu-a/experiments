@@ -55,6 +55,8 @@
 | Pale or dark fringe round a cut-out uploaded from an `ImageBitmap` | WebGL ignores `UNPACK_PREMULTIPLY_ALPHA_WEBGL` and `UNPACK_FLIP_Y_WEBGL` for bitmaps | `createImageBitmap(blob, { premultiplyAlpha: "premultiply" })`; `"none"` for data maps |
 | Steps on a height or shadow map loaded from a file | Lossy WebP | Save data maps lossless; only colour may be lossy |
 | Hairline along the border of a picture placed in a shader, or along a cell of noise | Texture sampled behind a branch or at a jumping coordinate: its derivatives are wrong there, so a tiny mip is read | Sample first, then mask; `textureLod(…, 0.0)` where the coordinate jumps |
+| One-pixel columns or specks that come and go in a procedural scene | `pow()` of a number a hair under zero is NaN (`0.5 + 0.5 * cos(x)` near −1) | `pow(max(0.0, …), n)` |
+| Faint marks or a line across a scene when the page is reloaded half-way down | The first `requestAnimationFrame` time can lie before the `performance.now()` that started the clock: `dt` is negative and decay adds | Clamp `dt` at both ends |
 | Shader stops compiling after a rename or a comment | A reserved word (`cast`, `input`, `filter`, `half`) or a backtick inside the template string | Rename; no backticks in GLSL comments |
 | Tab jumps to the last scene and gives the ending away | A button in a later part of a pinned story can be focused from the start | `tabIndex = -1` until its moment |
 | `states.mjs` reports `data-loading` and y 0 for a heavy scene | SwiftShader takes seconds to compile it | `--ready '!("loading" in document.documentElement.dataset)'` |

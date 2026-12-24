@@ -1,6 +1,6 @@
 # WebGL: raw WebGL2 and three.js
 
-Many scenes in one scrolling page: `scrolling-worlds.md`. One canvas that is the whole page: `gated-stories.md`. One object through a long scroll: `one-object-story.md`. A drawn look: `ink-drawing.md`. Models without
+Many scenes in one scrolling page: `scrolling-worlds.md`. One canvas that is the whole page: `gated-stories.md`. One object through a long scroll: `one-object-story.md`. A scene made of the page's own text, water, traces on a ground: `scene-under-text.md`. A drawn look: `ink-drawing.md`. Models without
 files: `figures-in-code.md`.
 
 Contents: choosing · stage rules (both) · page-as-a-plane (DOM ↔ 3D handoff) · DOM → texture ·

@@ -66,7 +66,8 @@ make every later change of that text go through the same function: a running one
 
 ## Type in the scene
 
-Lettering that burns, glows or arrives out of a blur belongs on the canvas (`apps/spare/src/engine/words.ts`):
+Lettering that burns, glows or arrives out of a blur belongs on the canvas (`apps/spare/src/engine/words.ts`). Lettering that
+has to stay on top of its DOM text, selectable, or needs depth: `scene-under-text.md`.
 
 - Draw a phrase once, white on clear, into a canvas texture with mipmaps; colour it in the shader. Mixed faces
   and sizes are a list of runs with small offsets, measured with `measureText`.

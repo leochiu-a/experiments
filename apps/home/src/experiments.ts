@@ -10,6 +10,14 @@ export type Experiment = {
 
 export const EXPERIMENTS: Experiment[] = [
   {
+    path: "/wrack/",
+    title: "Wrack",
+    summary:
+      "Scroll lowers the sea. Words cut into the sand hold water, what lies deeper is older, and when the tide turns it takes your writing and rearranges the first sentence.",
+    tools: "WebGL2 · Lenis · Blender · Web Audio",
+    poster: "/posters/wrack.jpg",
+  },
+  {
     path: "/orlo/",
     title: "Orlo",
     summary:

@@ -23,7 +23,8 @@
     "syllabus": "workspace:*",
     "tethera": "workspace:*",
     "thread": "workspace:*",
-    "umbel": "workspace:*"
+    "umbel": "workspace:*",
+    "wrack": "workspace:*"
   },
   "devDependencies": {
     "@cloudflare/build-output-utils": "^1.0.0",

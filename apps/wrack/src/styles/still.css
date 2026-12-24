@@ -1,0 +1,126 @@
+/* Motion off (reduced motion, or no WebGL2): an ordinary page on dry sand. The same sections in the same order, a
+   photograph for each thing, the first sentence on the beach and the last one at the water. */
+html[data-motion="off"] {
+  background: var(--sand);
+}
+
+html[data-motion="off"] :is(.sea, .level, .tools, .point, .tide, .next .plate) {
+  display: none;
+}
+
+html[data-motion="off"] .ground {
+  position: relative;
+}
+
+html[data-motion="off"] .stretch {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem clamp(1.5rem, 5vw, 5rem);
+  align-items: center;
+  height: auto;
+  padding-block: 9vh;
+}
+
+html[data-motion="off"] .stretch > * {
+  position: static;
+}
+
+html[data-motion="off"] .stretch:not(.high, .end) .cut {
+  align-self: end;
+}
+
+html[data-motion="off"] .stretch:not(.high, .end) .words {
+  align-self: start;
+}
+
+html[data-motion="off"] .stretch .cut {
+  text-align: left;
+  color: var(--sand-wet);
+  text-shadow:
+    0 -1px 0 #5c4037,
+    0 2px 0 #f8e6d6;
+}
+
+html[data-motion="off"] .stretch .row {
+  margin: 0;
+}
+
+html[data-motion="off"] .words {
+  width: auto;
+  max-width: 27em;
+}
+
+html[data-motion="off"] .thing {
+  grid-row: span 2;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+}
+
+html[data-motion="off"] .still {
+  display: block;
+  max-width: 100%;
+  max-height: 80vh;
+  margin-inline: auto;
+  mask: linear-gradient(90deg, #0000, #000 6% 94%, #0000), linear-gradient(#0000, #000 6% 94%, #0000);
+  mask-composite: intersect;
+}
+
+html[data-motion="off"] .stretch:nth-of-type(odd) .thing {
+  order: -1;
+}
+
+html[data-motion="off"] :is(.high, .end) {
+  min-height: 100vh;
+}
+
+html[data-motion="off"] .staff {
+  background: repeating-linear-gradient(var(--ink) 0 14px, var(--yellow) 14px 28px) left / 46% 100% no-repeat
+    var(--yellow);
+}
+
+/* The water has come back as far as the last word. */
+html[data-motion="off"] .end {
+  padding-bottom: 58vh;
+  background:
+    linear-gradient(var(--sand), #0000) 0 calc(100% - 45vh) / 100% 16vh no-repeat,
+    url("/stills/water.webp") bottom / max(100%, 900px) 60vh no-repeat;
+}
+
+@media (max-width: 768px) {
+  html[data-motion="off"] .stretch {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 6vh;
+  }
+
+  html[data-motion="off"] .stretch:nth-of-type(odd) .thing {
+    order: 0;
+  }
+
+  html[data-motion="off"] .thing {
+    grid-row: auto;
+  }
+
+  html[data-motion="off"] :is(.high, .end) {
+    min-height: 0;
+  }
+
+  html[data-motion="off"] .end {
+    padding-bottom: 54vh;
+  }
+
+  html[data-motion="off"] .end .words {
+    order: -1;
+  }
+}
+
+@media (min-width: 769px) {
+  html[data-motion="off"] .stretch:not(.high, .end) .cut {
+    font-size: min(7vw, 15vh);
+  }
+
+  html[data-motion="off"] .stretch:is(.high, .end) {
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+}

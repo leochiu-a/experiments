@@ -241,6 +241,22 @@ vec4 thing(sampler2D map, vec4 box, float turn, vec2 p) {
   return t * step(max(abs(q.x), abs(q.y)), 0.995);
 }
 
+// How near the next word is: 1 on it, 0 some 60 px away. Two rings of the ink itself, read from small mips, so that it
+// follows the words and not their box. The stray moves the outer one about, so that the foam ends in tongues.
+float words(sampler2D ink, vec2 uv, float strength, vec2 stray) {
+  vec2 px = vec2(1.0 / uSize.x, 1.0 / (uInkBox.y - uInkBox.x));
+  if (strength <= 0.0 || abs(uv.y - 0.5) > 0.5 + 60.0 * px.y) return 0.0;
+  float size = log2(float(textureSize(ink, 0).x) * px.x);
+  float on = textureLod(ink, uv, size + 3.3).r, by = 0.0;
+  for (int k = 0; k < 6; k++) {
+    float a = float(k) * 1.0472;
+    vec2 way = px * vec2(cos(a), sin(a));
+    on = max(on, textureLod(ink, uv + 9.0 * way, size + 3.3).r);
+    by += textureLod(ink, uv + 32.0 * way.yx + stray * px, size + 5.0).r / 6.0;
+  }
+  return strength * max(smoothstep(0.01, 0.05, on), 0.9 * smoothstep(0.0, 0.07, by));
+}
+
 void main() {
   vec2 sp = vec2(gl_FragCoord.x, uSize.y * uRatio - gl_FragCoord.y) / uRatio;
   vec2 p = sp + vec2(0.0, uCam);
@@ -328,7 +344,7 @@ void main() {
   float tilt = 0.5 + 0.35 * sin(p.y / 170.0 + 0.6 * coarse.g) + 0.22 * wind.y + 0.16 * wind.x;
   vec3 sky = mix(uSky * vec3(0.66, 0.68, 0.78), uSky * 1.08, clamp(tilt, 0.0, 1.0));
   float steep = smoothstep(0.25, 1.0, length(r.gb));
-  col = mix(col, sky, mirror * 0.9 * (1.0 - 0.5 * steep) * mix(0.62, 1.0, sun));
+  col = mix(col, sky, mirror * 0.9 * (1.0 - 0.8 * inked) * (1.0 - 0.5 * steep) * mix(0.62, 1.0, sun));
   float film = mem.r * mem.r * (1.0 - under) * (1.0 - solid);
   float flat_ = 1.0 / (1.0 + 26.0 * dot(r.gb, r.gb));
   col = mix(col, uSky * 0.96, film * flat_ * 0.4 * (1.0 - 0.8 * inked) * mix(0.5, 1.0, sun));
@@ -336,6 +352,15 @@ void main() {
   // Foam: lace that thins into its own threads.
   vec2 fp = p + wind * 6.0 + 16.0 * vec2(coarse.r, coarse.g) + 5.0 * vec2(fine.r, fine.g);
   float lace = clamp(mem.g * (1.0 + 0.8 * coarse.r) - 0.03, 0.0, 1.0);
+  // Black sand lies loose and drinks the foam: above still water it thins towards the words and none stays on them,
+  // however often a wave comes back.
+  if (up > -12.0 && lace > 0.0) {
+    vec2 stray = 34.0 * vec2(textureLod(uNoise, q / 700.0 + 0.2, 0.0).g, textureLod(uNoise, q / 700.0 + 0.7, 0.0).g);
+    float dry = max(words(uInkA, vec2(q.x / uSize.x, ya / (uInkBox.y - uInkBox.x)), uInkBox.z, stray),
+                    words(uInkB, vec2(q.x / uSize.x, yb / (uInkBox.y - uInkBox.x)), uInkBox.w, stray));
+    dry = max(smoothstep(0.92, 1.0, dry), dry * clamp(0.8 + 0.9 * coarse.r + 0.5 * fine.g, 0.0, 1.0));
+    lace *= 1.0 - dry * smoothstep(-12.0, 2.0, up);
+  }
   #define HOLES(size, off) texture(uNoise, fp / (size) + (off)).b
   float big = smoothstep(-0.07, 0.07, HOLES(900.0, 0.0) - mix(0.84, 0.36, lace));
   float mid = smoothstep(-0.09, 0.09, HOLES(370.0, 0.4) - mix(0.88, 0.26, lace));

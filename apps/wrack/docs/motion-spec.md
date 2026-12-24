@@ -70,7 +70,7 @@ Slope of the beach 0.16: at one window below the line the water is about 145 px 
 | # | Element | Trigger | What moves | Timing | Motion off |
 |---|---|---|---|---|---|
 | 1 | Everything on the ground | depth of water over it | refraction, absorption, caustics, all from depth | scroll-mapped | still picture |
-| 2 | Waves | always, while in view | runs 20–60 px up the sand, quick up, slow back; leaves foam lace and a film that shines for ~5 s | 6.5 s period, two waves overlapping | none |
+| 2 | Waves | always, while in view | runs 20–60 px up the sand, quick up, slow back; leaves foam lace and a film that shines for ~5 s. Above still water the foam thins towards small text and none stays on it | 6.5 s period, two waves overlapping | none |
 | 3 | Cut letters | depth against the water table, which sinks slower than the sea | dark → mirror → empty | drained 0.5 S after the line | empty |
 | 4 | Sand | distance above the line | wet, dark → dry, pale | over 1.1 S | dry |
 | 5 | Things (boot, forks, bottle, key, chair) | they have height, so they break the surface before the sand does | waterline closes round them | scroll-mapped | photograph |

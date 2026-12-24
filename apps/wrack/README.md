@@ -32,4 +32,5 @@ pnpm build    # the page prerendered + Worker in .cloudflare/output
   (`scripts/blender/all.sh`); `scripts/things.mjs` packs them into `public/things`.
 - `scripts/stills.mjs` takes the photographs of the still page and the poster from the running page, and
   `scripts/frames.mjs` a sheet of any moments, to look at.
+- `scripts/readable.mjs` scrolls through the whole tide and measures the foam on every word that is out of the water.
 - Type: Rammetto One and Atkinson Hyperlegible Next (both OFL), from Fontsource.

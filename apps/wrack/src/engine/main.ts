@@ -168,7 +168,8 @@ export function start(root: HTMLElement) {
     raf = requestAnimationFrame(frame);
     lenis.raf(now);
     if (document.hidden) return;
-    const dt = Math.min(0.05, (now - last) / 1000);
+    // The first frame can carry a time before the call that asked for it; water running backwards leaves marks.
+    const dt = Math.min(0.05, Math.max(0, now - last) / 1000);
     last = now;
     clock += dt;
 

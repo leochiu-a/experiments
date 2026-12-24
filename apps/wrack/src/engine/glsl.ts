@@ -11,7 +11,7 @@ vec2 train(float x, float t, float seed) {
   float k = floor(at), f = at - k;
   float along = textureLod(uNoise, vec2(x / 2100.0 + k * 0.137, seed + k * 0.31), 0.0).g;
   float amp = (0.5 + 0.6 * wave1(k + seed * 7.0)) * (1.0 + 0.9 * along);
-  float up = f < 0.3 ? sin(f / 0.3 * 1.5708) : pow(0.5 + 0.5 * cos((f - 0.3) / 0.7 * 3.14159), 1.35);
+  float up = f < 0.3 ? sin(f / 0.3 * 1.5708) : pow(max(0.0, 0.5 + 0.5 * cos((f - 0.3) / 0.7 * 3.14159)), 1.35);
   float next = f < 0.3 ? 1.0 : 1.0 - pow((f - 0.3) / 0.7, 1.3);
   return vec2(amp * up, next);
 }

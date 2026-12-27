@@ -21,6 +21,8 @@ export function start(root: HTMLElement, moving: boolean) {
   const html = document.documentElement;
   const content = root.querySelector<HTMLElement>("[data-content]")!;
   const hotspot = root.querySelector<HTMLElement>("[data-hotspot]")!;
+  const label = hotspot.querySelector("span")!;
+  const words = [...hotspot.parentElement!.querySelectorAll("h2, p.statement")];
   const host = root.querySelector<HTMLElement>("[data-easel]")!;
   let alive = true;
   const end = () => {
@@ -236,6 +238,12 @@ export function start(root: HTMLElement, moving: boolean) {
       hotspot.style.width = `${w * 2 * width}px`;
       hotspot.style.height = `${h * 2 * vh}px`;
       hotspot.toggleAttribute("data-near", true);
+      const l = label.getBoundingClientRect();
+      const crossed = words.some((e) => {
+        const r = e.getBoundingClientRect();
+        return r.left < l.right && r.right > l.left && r.top < l.bottom + 8 && r.bottom > l.top - 8;
+      });
+      hotspot.toggleAttribute("data-crossed", crossed);
     } else hotspot.removeAttribute("data-near");
     if (penOn !== root.hasAttribute("data-pen")) root.toggleAttribute("data-pen", penOn);
 

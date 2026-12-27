@@ -872,6 +872,11 @@ dialog {
   background: var(--panel);
   color: var(--ink);
   font-weight: 620;
+  transition: opacity 0.15s;
+}
+/* The label makes way while the chapter's words scroll through it. */
+.hotspot[data-crossed] span {
+  opacity: 0;
 }
 .hotspot:is(:hover, :focus-visible) span {
   background: var(--acid);
@@ -940,7 +945,13 @@ dialog {
   }
   .tab {
     left: 14px;
-    top: 24px;
+    top: 4px;
+  }
+  /* The words sit right above the headphones here, so the label goes under them. */
+  .hotspot span {
+    top: auto;
+    bottom: -12px;
+    translate: -50% 100%;
   }
   .slip-wax {
     right: 0;

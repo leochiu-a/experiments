@@ -75,9 +75,10 @@ function, or `null` for "cannot draw here" so the caller shows a message.
 ## Scene code and the Worker
 
 `import("@/engine/main")` inside an effect never runs on the server and is packed for it all the same. On Cloudflare every app of
-this repository shares one Worker with a limit of 10 MB compressed; with a physics engine in it the bundle came to 8.9 MB. Start the
-effect with `if (import.meta.env.SSR) return;`: the build drops the import (2.3 MB down to 0.3 for that app). Measure after
-adding an app: `tar cf - -C apps/site/.cloudflare/output/v1/workers/default/bundle . | gzip -9 | wc -c`.
+this repository shares one Worker, limited to 64 MiB before compression; with 17 apps it holds 31 MB. An app costs about
+0.8 MB for its server runtime before its own code, and a scene with three.js in it 1 to 2 MB more. Start the effect with
+`if (import.meta.env.SSR) return;`: the build drops the import. Measure after adding an app:
+`find apps/site/.cloudflare/output/v1/workers/default/bundle -type f -exec cat {} + | wc -c`.
 
 ## Routes, intros and the 404 page
 

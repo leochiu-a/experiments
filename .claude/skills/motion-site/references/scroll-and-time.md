@@ -9,8 +9,10 @@ a sideways stretch · docking cards · settling · header colours · the ground'
   destroyed when it goes off (`assets/starters/smooth-scroll.ts`). Versions 1.3.x: options include
   `lerp`, `duration`, `smoothWheel`, `syncTouch`, `prevent(node)`, `autoRaf`, `anchors`.
 - `anchors: true` listens at the window, after a client router has already changed the address. For a link to `#x` on
-  **another** page it then looks for `#x` on the page being left. Call `event.stopPropagation()` on router links; plain
-  anchors within the page need nothing.
+  **another** page it then looks for `#x` on the page being left; call `event.stopPropagation()` on router links. For a link
+  to `#x` on the **same** page the router's own jump and the glide undo each other and the page stays where it is, with the
+  address changed (TanStack Router 1.17x). Leave `anchors` out and let the router jump, under a view transition
+  (`apps/valance/src/router.tsx`). Plain `<a href="#x">` with `anchors: true` is fine.
 - Scrollable panels inside the page: `data-lenis-prevent` on the panel.
 - Programmatic moves go through Lenis (`scrollTo(y, { immediate, force, duration, easing, onComplete })`),
   otherwise Lenis animates back to its own target. Call `lenis.resize()` before scrolling after

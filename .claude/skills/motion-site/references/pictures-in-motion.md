@@ -2,7 +2,7 @@
 
 Contents: which way · changing one picture for another · a picture under the pointer · a second picture where the pointer has been · opening a picture
 into its page · rows that open in place · a mask that opens onto the page · photographs drawn over each other · a tunnel of pictures · cut-outs that sway · the shadow of leaves · day and night · a clip scrubbed by
-the scroll
+the scroll · a film that turns into its own scan · a place seen from above
 
 For sites whose content is photographs, work or footage. The apps named here are the evidence: open them
 for working numbers.
@@ -21,8 +21,10 @@ for working numbers.
 | Small pictures fly past the title | planes on a spiral in fog | `apps/umbel/src/engine/tunnel.ts` |
 | Plants or cloth at the page's edge move in the wind | one WebGL context, copied to a 2D canvas each | `apps/eave/src/engine/sway.ts` |
 | Objects transform as the reader scrolls (food, product) | video cut into frames, drawn on a 2D canvas | `apps/crumb/src/lib/sequence.ts` |
+| Footage turns into wires, a scan, an x-ray or plans of the same thing | frames scrubbed by scroll, live lines through the same camera | `apps/valance/src/engine/opening.ts` |
+| Vehicles, people or goods move about in a place seen from above | one photograph of the empty place, cut-outs, a 2D canvas | `apps/valance/src/engine/board.ts` |
 
-Keep the real `<img>` in the markup for all but the last: it is the still state, the no-WebGL fallback and
+Keep the real `<img>` in the markup for all but the clip and the scan: it is the still state, the no-WebGL fallback and
 what screen readers get.
 
 ## Changing one picture for another
@@ -150,3 +152,26 @@ A render without a sky can stand on the page's own colour: the section above run
 - An object turned by scrolling is the same thing with a turntable: 36 pictures of 640 px with a clear ground weigh 0.9 MB
   (`apps/whorl/src/engine/turn.ts`).
 - With motion off, show a few chosen frames as pictures with their copy (Crumb itself does not do this yet).
+
+## A film that turns into its own scan
+
+The scrubbed clip above, and over it the same objects as wires and points, drawn live (`apps/valance`):
+
+- **Build every object twice in one call**: the mesh for Blender and the polylines a draughtsman would draw (`scripts/blender/toys.py`).
+  Wires taken from the mesh show every triangle. 21,000 lines as 16-bit integers are 350 KB.
+- **Export the camera with the frames**: eye, aim and angle of view per frame, for the wide and the tall film, and the place of
+  what moves (`flight.py`). The shader projects with it and with the same cover-fit as the picture.
+- **Draw the wires with the camera of the frame that is on screen**, not of the one the scroll asks for. While frames are still loading
+  those differ, and wires that swim beside their object give the trick away. Interpolate only once the film has faded.
+- Let the scan spread as a sphere from the subject; fade the film bright parts last; then the live camera flies on where the
+  film cannot (through the wagons) for no more bytes. 144 frames (6 MB at 1440) carry 2.4 window heights of scrolling.
+- A line is a quad as wide as its blur (distance from the focus), and as much paler. Clip lines at the near plane yourself, and decide
+  **per line**, not per end, whether it is drawn, or one end flies to the corner of the screen.
+- With motion off or without WebGL the first frame stays, with all the words on it.
+
+## A place seen from above
+
+One orthographic render of the empty place and one of each vehicle on clear ground, all in the same scale (`yard.py`), then
+`drawImage` along paths. The cut-out's silhouette, drawn a dozen times in small steps away from the sun on a quarter-size canvas,
+is its shadow. The same scan, flattened to offscreen canvases once, gives a wire version to open in a circle over it.
+One picture and seven cut-outs replace a video per step, and the view can glide from one part to another.

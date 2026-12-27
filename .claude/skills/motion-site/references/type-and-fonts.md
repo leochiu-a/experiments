@@ -56,6 +56,9 @@ A substitute font changes how many lines a fitted headline takes; check fitted h
   line's top while the line sinks into place). Let the clip reach 10% beyond the line, or it cuts descenders.
 - An indent on the first line (`text-indent`) is inherited by every split word and line, and the paragraph breaks after
   each word. Reset it on all children and give it back to the first line only.
+- Text set by the scroll, letter by letter (`apps/valance/src/engine/lit.ts`): each character has one of four states (to come,
+  under the lamp, set, gone) and a class only when its state changes, so a frame touches a handful of letters. CSS does the
+  fade. Letters to come stay readable in paragraphs (3:1 on the ground); only in short lines over a picture are they hidden.
 - Reserve the final width before animating (measure the end state, set `width`/`letter-spacing`)
   so lines don't reflow mid-animation.
 - First client render must equal the server's still markup; go live after mount.

@@ -25,6 +25,7 @@ Live at [experiments.leochiu.com](https://experiments.leochiu.com).
 | `apps/umbel` | `/umbel/`: garden furniture for insects, to turn in the hand and paint | 3212 |
 | `apps/orlo` | `/orlo/`: the launch of a plant saucer, sixty windows long | 3213 |
 | `apps/wrack` | `/wrack/`: scroll lowers the sea and uncovers a story, oldest at the bottom | 3214 |
+| `apps/vanitas` | `/vanitas/`: release notes for six still lifes that burn into one another | 3216 |
 | `apps/site` | all of the above, as the one Worker | 3200 (preview) |
 
 | [Contour](https://experiments.leochiu.com/contour/) | [The Fold](https://experiments.leochiu.com/fold/) |
@@ -42,6 +43,8 @@ Live at [experiments.leochiu.com](https://experiments.leochiu.com).
 | ![Tethera's opening scrolled halfway: a hill, a spruce and a cloud woven out of upright bars around a small picture of the lodge](docs/screenshots/tethera.jpg) | ![Umbel's first view: small pictures of insect-sized garden furniture flying towards the reader around the title "Furniture for the small, made for the garden"](docs/screenshots/umbel.jpg) |
 | [Orlo](https://experiments.leochiu.com/orlo/) | [Wrack](https://experiments.leochiu.com/wrack/) |
 | ![Orlo's first view: a terracotta saucer on a green cutting mat between garden tools, seen from above under the word ORLO](docs/screenshots/orlo.jpg) | ![Wrack part way through its first ebb: the words THE SEA LEFT. YOU STAYED. cut into pink sand, the upper ones full of water that mirrors the sky, the lower ones still under green water](docs/screenshots/wrack.jpg) |
+| [Vanitas](https://experiments.leochiu.com/vanitas/) | |
+| ![Vanitas's first view: oil-painted fruit hanging on strings over green hills around a framed card titled "The Still Life Edition", with a lime yo-yo below](docs/screenshots/vanitas.jpg) | |
 
 Every experiment carries the same bar at the bottom of the page (`packages/site-bar`): back to
 the index, its source on GitHub, and for a clone, a link to the original site.

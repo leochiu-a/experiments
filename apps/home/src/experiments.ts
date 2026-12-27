@@ -10,6 +10,14 @@ export type Experiment = {
 
 export const EXPERIMENTS: Experiment[] = [
   {
+    path: "/vanitas/",
+    title: "Vanitas",
+    summary:
+      "Release notes for things that do not move. Seven oil paintings, made in layers, burn into one another as you scroll, with torn paper laid over them for the small print.",
+    tools: "WebGL2 · Lenis · Blender · GLSL",
+    poster: "/posters/vanitas.jpg",
+  },
+  {
     path: "/wrack/",
     title: "Wrack",
     summary:

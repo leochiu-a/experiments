@@ -1,0 +1,85 @@
+/* Motion off, or no WebGL: photographs of the same paintings, paper with a straight edge torn by hand, and no waiting. */
+[data-motion="off"] :is(.easel, .lines) {
+  display: none;
+}
+[data-motion="off"] {
+  --loaded: 1;
+}
+[data-motion="off"] :is(*, *::before, *::after) {
+  transition-duration: 0.01s !important;
+  transition-delay: 0s !important;
+  animation: none !important;
+}
+[data-motion="off"] .wall {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background: var(--night);
+}
+[data-motion="off"] .wall img {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  object-fit: cover;
+}
+/* The same shade the engine lays over a painting, for the words on it. */
+[data-motion="off"] .wall picture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(11 10 9 / 0.5), rgb(11 10 9 / 0.1) 70%);
+}
+[data-motion="off"] .opening {
+  position: relative;
+  height: 100vh;
+}
+[data-motion="off"] .chapter {
+  position: relative;
+}
+[data-motion="off"] .paper {
+  background: var(--paper);
+  clip-path: polygon(
+    0 60px,
+    6% 38px,
+    11% 52px,
+    19% 22px,
+    27% 40px,
+    34% 30px,
+    43% 58px,
+    52% 46px,
+    58% 20px,
+    66% 34px,
+    74% 8px,
+    83% 30px,
+    91% 18px,
+    100% 44px,
+    100% calc(100% - 22px),
+    92% calc(100% - 46px),
+    84% calc(100% - 20px),
+    73% calc(100% - 40px),
+    65% calc(100% - 12px),
+    54% calc(100% - 36px),
+    46% calc(100% - 52px),
+    37% calc(100% - 26px),
+    28% calc(100% - 44px),
+    17% calc(100% - 16px),
+    8% calc(100% - 38px),
+    0 calc(100% - 10px)
+  );
+}
+[data-motion="off"] .opener {
+  min-height: 100vh;
+  padding-top: 50vh;
+  padding-bottom: 18vh;
+}
+/* Where paper ends a chapter, the next picture starts under its torn edge. */
+[data-motion="off"] .chapter:has(> .paper:last-child) {
+  z-index: 1;
+}
+[data-motion="off"] .chapter:has(> .paper:last-child) > .wall {
+  bottom: 56px;
+}
+[data-motion="off"] .chapter:has(> .paper:last-child) + .chapter {
+  margin-top: -56px;
+}

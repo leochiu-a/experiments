@@ -4,7 +4,8 @@ Contents: when · a figure is a function of time · limbs · poses · looking at
 
 For pages told by drawn characters in flat colour, where the reference uses Rive or Lottie files you cannot ship and
 cannot author from code. Worked example: `apps/lug` (14 animals, about 12 poses, no image or animation files). For
-solid or ink-drawn figures see `figures-in-code.md` and `ink-drawing.md`.
+solid or ink-drawn figures see `figures-in-code.md` and `ink-drawing.md`; for figures with a swelling ink outline on canvas,
+`drawn-comics.md`.
 
 ## A figure is a function of time
 

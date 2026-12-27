@@ -3,8 +3,8 @@
 Contents: the recipe · lines that keep their weight · light to line · outlines · hand-drawn frames ·
 faces · colour · checking it
 
-For 3D scenes that must read as pen, woodcut or comic. For flat pictures drawn in code use
-`canvas-2d.md`; for halftone and paper on a page use `webgl.md`, "Materials that look printed".
+For 3D scenes that must read as pen, woodcut or comic. For a comic drawn flat, page by page, use
+`drawn-comics.md`; for other flat pictures drawn in code `canvas-2d.md`; for halftone and paper on a page use `webgl.md`, "Materials that look printed".
 Full example: `apps/inkwell` (`engine/ink.ts` the material, `engine/stage.ts` the composite,
 `engine/textures.ts` the two generated textures).
 

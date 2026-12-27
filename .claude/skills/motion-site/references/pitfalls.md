@@ -71,3 +71,4 @@
 | A dot stands where a line is still to be drawn | Round caps show on a dash of no length | Start 5% before the beginning: gap 1200, offset 1050 for a length of 1000 |
 | `readable.mjs` calls words on a curve hard to read | It measures boxes, and letters of a `textPath` have turned ones that take in the ground beside the band | Judge those by eye and leave them out with `--skip` |
 | `TypeError: … reading 'end'` in `ScrollTrigger.refresh` | Seen with some thirty one-shot triggers inside `gsap.matchMedia`; probably one removed itself during the refresh | `IntersectionObserver` for one-shot entrances |
+| One notch of the wheel sometimes turns nothing on a stepped row | The threshold was tuned at a pixel ratio of 1; the same `page.mouse.wheel(0, 120)` arrived as 60 at a ratio of 2 | Threshold of about 40, and no second step until the wheel has rested; test at a ratio of 2 as well |

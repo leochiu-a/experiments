@@ -12,6 +12,7 @@
   "dependencies": {
     "contour": "workspace:*",
     "crumb": "workspace:*",
+    "dollop": "workspace:*",
     "eave": "workspace:*",
     "flapjack": "workspace:*",
     "float": "workspace:*",

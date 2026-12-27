@@ -10,6 +10,14 @@ export type Experiment = {
 
 export const EXPERIMENTS: Experiment[] = [
   {
+    path: "/dollop/",
+    title: "Dollop",
+    summary:
+      "A mountaineering club for people one centimetre tall, who climb Sunday lunch before it goes cold. Rise out of the steam round Mount Mash, pass a gravy boat, go once round a Brussels sprout, and fly along the range to the pudding.",
+    tools: "WebGL2 · Blender · Lenis",
+    poster: "/posters/dollop.jpg",
+  },
+  {
     path: "/lent/",
     title: "Lent",
     summary:

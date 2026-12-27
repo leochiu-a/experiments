@@ -10,6 +10,7 @@ fits, use that; it is less work.
 
 | Need | Make it with | Example |
 |---|---|---|
+| Characters in flat colour, moving, as SVG | functions of time (`flat-figures.md`) | `apps/lug/src/figures/` |
 | Head, hands, feet, hair, rocks | distance fields, meshed once by a script | `apps/inkwell/scripts/sculpt.mjs` |
 | A hand (or limb) that changes pose | the same, bound to bones | `apps/spare/scripts/hand.mjs`, `src/engine/hand.ts` |
 | Products: photographs, cut-outs, a live model and line drawings of the same thing | Blender, one builder per product (`products-in-the-hand.md`) | `apps/umbel/scripts/blender/` |

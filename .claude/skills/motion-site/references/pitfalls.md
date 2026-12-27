@@ -67,3 +67,5 @@
 | A gap between two sections shows the wrong picture | The last child's bottom margin collapsed out of its section | `display: flow-root` on sections whose place is measured |
 | Worker bundle grows by megabytes, though the scene only runs in the browser | A dynamic `import()` in an effect is still packed for the server | `if (import.meta.env.SSR) return;` before it (`architecture.md`) |
 | All values from a table or field are zero in one module and right in another | It is filled by whoever needs it first, and another module read it before | Fill it inside the function that reads it |
+| `readable.mjs` calls words on a curve hard to read | It measures boxes, and letters of a `textPath` have turned ones that take in the ground beside the band | Judge those by eye and leave them out with `--skip` |
+| `TypeError: … reading 'end'` in `ScrollTrigger.refresh` | Seen with some thirty one-shot triggers inside `gsap.matchMedia`; probably one removed itself during the refresh | `IntersectionObserver` for one-shot entrances |

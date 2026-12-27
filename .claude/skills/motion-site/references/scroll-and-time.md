@@ -1,13 +1,16 @@
 # Scroll and time
 
-Contents: smooth scroll · scroll → value · easing toward a target · pinned ("held") sections ·
-a sideways stretch · docking cards · settling · header colours · keyboard · press-run gaps · loops · timelines and intros · navigation glides · viewport units · CSS-first options
+Contents: smooth scroll · scroll → value · easing toward a target · pinned ("held") sections · from the first screen into the page ·
+a sideways stretch · docking cards · settling · header colours · keyboard · press-run gaps · loops · timelines and intros · navigation glides · page changes · viewport units · CSS-first options
 
 ## Smooth scroll (Lenis)
 
 - `new Lenis({ autoRaf: true, anchors: true, lerp: 0.14 })`, created only while motion is on,
   destroyed when it goes off (`assets/starters/smooth-scroll.ts`). Versions 1.3.x: options include
   `lerp`, `duration`, `smoothWheel`, `syncTouch`, `prevent(node)`, `autoRaf`, `anchors`.
+- `anchors: true` listens at the window, after a client router has already changed the address. For a link to `#x` on
+  **another** page it then looks for `#x` on the page being left. Call `event.stopPropagation()` on router links; plain
+  anchors within the page need nothing.
 - Scrollable panels inside the page: `data-lenis-prevent` on the panel.
 - Programmatic moves go through Lenis (`scrollTo(y, { immediate, force, duration, easing, onComplete })`),
   otherwise Lenis animates back to its own target. Call `lenis.resize()` before scrolling after
@@ -44,6 +47,17 @@ A section that stays on screen while the scroll moves through a tall gap:
   `held`) while within ~2.5 viewports, and translate it by the scroll delta. Measure the spacer on
   resize and font load. Motion off → remove `held`, transform and spacer extras.
 - `position: sticky` is enough when nothing needs to move outside the section's box; prefer it.
+
+## From the first screen into the page
+
+An object that stands on the lower edge of the first screen, waits while a sheet rises over the background, then travels
+on with the page (`.crew` in `apps/lug/src/styles/home.css`). No script and nothing measured:
+
+- The first screen is `sticky; top: 0`. The sheet follows it in the flow with a higher `z-index`.
+- The object lies above both in an absolute track that starts with the first screen and is `100svh` + the depth in the
+  sheet where it should land. In the track: `align-items: flex-end`, and on the object `position: sticky; bottom: 0` (or
+  less than 0 to crop it on the first screen).
+- Leave its landing place empty in the sheet: a free column on wide windows, padding above the text on narrow ones.
 
 ## A stretch that goes sideways
 
@@ -136,6 +150,19 @@ Links between sections on one continuous page: intercept clicks on same-origin `
 with easeInOutQuad, `history.pushState` at start, set `data-turning` during, dispatch `site:landed`
 on arrival. Back/forward (`popstate`) glides too. A long glide across a scene gap may take longer
 (≈ 5 s per 4 viewports) so the scene is seen, not skipped.
+
+## Page changes
+
+When one page only has to pass the other (slide up, shrink, wipe), let the browser do it: View Transitions, in TanStack
+Router `defaultViewTransition`. Overlays and WebGL are for changes where an object goes from one page into the next.
+
+- Return the types only when the path changes (`types: ({ pathChanged }) => pathChanged && ["page"]`), or every `#` link
+  plays the page change.
+- `view-transition-name` on the fixed header and other fixed bars, or they travel with the old page.
+- For a slide, `animation: none` on `::view-transition-group(root)` and `mix-blend-mode: normal` on old and new; the
+  default cross-fade blends both.
+- The old page is a picture of the moment of the click, so an open menu is in it and fades with it.
+- None of it with reduced motion. To look at it, slow it down over CDP (`Animation.setPlaybackRate`, 0.1).
 
 ## Viewport units
 

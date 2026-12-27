@@ -11,8 +11,7 @@ import "@/styles/chrome.css";
 import "@/styles/home.css";
 import "@/styles/wall.css";
 
-const DESCRIPTION =
-  "Whorl: the home page of Otis, an invented snail who races along garden walls. A study of the motion of landonorris.com.";
+const DESCRIPTION = "Whorl: the home page of Otis, an invented snail who races along garden walls.";
 
 export const Route = createRootRoute({
   head: () => ({

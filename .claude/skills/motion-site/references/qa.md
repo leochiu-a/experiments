@@ -23,7 +23,7 @@ shots, not from the pane.
 | `motion-shots.mjs <url> <outDir> [--intro-ms …] [--scene sel --at …] [--diff 0:0.03]` | Intro and scroll-scene key frames at rest, hand-off pixel diff, colour sample |
 | `states.mjs <base> <paths…> [--toggle js] [--deep …]` | Motion on / off / reduced / no WebGL / deep links / runtime toggle report |
 | `perf.mjs <url>` | Frame times on the real GPU (intro + full scroll) |
-| `readable.mjs <url> [--width] [--ready js] [--skip selector]` | Contrast of every line of text against the pixels behind it, at many scroll positions |
+| `readable.mjs <url> [--width] [--ready js] [--skip selector] [--wait ms]` | Contrast of every line of text against the pixels behind it, at many scroll positions |
 | `font-width.mjs <refUrl> <buildUrl> --fonts="--font-hed,…"` | Width ratios → `size-adjust` / `font-stretch` values |
 
 They need `playwright`, and `htmlparser2` and `prettier` for capture and conversion, as dev dependencies.
@@ -60,7 +60,7 @@ under SwiftShader.
    trigger them), clicks, keyboard. Assert root attributes and the URL after each step.
 
 8. **Readability over pictures**: `node <skill>/scripts/readable.mjs <url> --ready '<js>'`, at both widths, with motion on and off
-   (needs `sharp`). Fix what repeats from stop to stop; a word caught for a moment by a passing edge is not worth a grey page. When the
+   (needs `sharp`). With line reveals give `--wait 2500`. Text that a later picture slides over is reported too: look, then `--skip` it. Fix what repeats from stop to stop; a word caught for a moment by a passing edge is not worth a grey page. When the
    words are hidden and shown by a scene rather than lying on it, write a check for that scene (`scene-under-text.md`).
 
 ## States to cover

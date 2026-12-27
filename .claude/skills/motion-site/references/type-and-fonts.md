@@ -51,6 +51,9 @@ A substitute font changes how many lines a fitted headline takes; check fitted h
   again and React finds its own text. Never split what a component re-renders.
 - The element that is split must be a block: in a grid or flex box each word becomes an item, and the heading
   stacks one word per line until it is put back. Only a screenshot taken mid-animation shows it.
+- Two line reveals that suit loud pages (`apps/whorl/src/engine/words.ts`): a marker (each line is wiped open with a block of
+  colour over it, and the block then shrinks to the right, 0.13 s apart), and an oval (`clip-path: ellipse()` opening from the
+  line's top while the line sinks into place). Let the clip reach 10% beyond the line, or it cuts descenders.
 - An indent on the first line (`text-indent`) is inherited by every split word and line, and the paragraph breaks after
   each word. Reset it on all children and give it back to the first line only.
 - Reserve the final width before animating (measure the end state, set `width`/`letter-spacing`)

@@ -1,6 +1,6 @@
 # Pictures in motion
 
-Contents: which way · changing one picture for another · a picture under the pointer · opening a picture
+Contents: which way · changing one picture for another · a picture under the pointer · a second picture where the pointer has been · opening a picture
 into its page · rows that open in place · a mask that opens onto the page · photographs drawn over each other · a tunnel of pictures · cut-outs that sway · the shadow of leaves · day and night · a clip scrubbed by
 the scroll
 
@@ -13,6 +13,7 @@ for working numbers.
 |---|---|---|
 | Slides change with a liquid or torn edge | two textures and a displacement map on a full-screen quad | `apps/orbit/src/engine/gl.js` |
 | Pictures react to the pointer | one plane per picture, laid over its DOM box | `apps/syllabus/src/engine/media.js` |
+| The pointer uncovers another version of the picture (dressed, x-ray, built, finished) | a small texture of heights that sinks, cut at half | `apps/whorl/src/engine/dress.ts` |
 | A thumbnail becomes the page's cover | one mesh that moves between two rectangles | `apps/orbit/src/engine/project-open.js` |
 | A list row opens and its thumbnails grow | GSAP Flip on the same elements | `apps/flapjack/src/engine/cases.ts` |
 | A shape opens in a cover | CSS masks moved by two custom properties | `apps/eave/src/engine/curtain.ts` |
@@ -41,6 +42,23 @@ what screen readers get.
 - Keep the last dozen or so pointer positions with their time and strength in a small uniform array;
   each adds a drop that swells and then sinks. Old drops cost nothing, so there is no trail to clear.
 - Draw the untouched picture directly when nothing is hovering, and let the frame loop sleep.
+
+## A second picture where the pointer has been
+
+Two pictures from one camera (bare and dressed, wall and pipes, sketch and building); a wet, hard-edged trail shows the
+second and draws in again. `apps/whorl/src/engine/dress.ts`:
+
+- The trail is a small texture (560 px on its long side) drawn into itself: each step lowers every height by the same amount,
+  shifts it a little by slow noise and stamps a cone along the way from the last pointer place to the new one. The page
+  shader cuts it at 0.5. Because a cone sinks evenly, the edge closes from the sides; a trail that fades looks like smoke.
+- Eight bits a height are enough, but the cut then has stairs: take the mean of five neighbouring reads before cutting.
+- Step at a fixed 60 per second whatever the display does, or the trail lasts half as long at 120 Hz.
+- A still hand stamps nothing; a fast one leaves a wider stroke. After 1.4 s without a pointer it wanders by itself, which
+  is also how a phone shows that there is something to find. `touch-action: pan-y` leaves scrolling alone.
+- Give the reader a button for the whole second picture. It is the keyboard's way in, and the still version without WebGL
+  only swaps the two `<img>`.
+- The canvas lies over the real pictures and reads their box from the layout, so CSS alone decides the crop.
+- Both renders need the same camera, light and pose, and transparency round the figure so the trail can tint the page there.
 
 ## Opening a picture into its page
 
@@ -129,4 +147,6 @@ A render without a sky can stand on the page's own colour: the section above run
   each frame is visible as a step.
 - A slow camera flight needs few: 72 frames (4.6 MB at 1440) carry Tethera's opening; phones get a still.
 - Check the weight: Crumb is 683 frames. For portrait screens choose which part the crop keeps.
+- An object turned by scrolling is the same thing with a turntable: 36 pictures of 640 px with a clear ground weigh 0.9 MB
+  (`apps/whorl/src/engine/turn.ts`).
 - With motion off, show a few chosen frames as pictures with their copy (Crumb itself does not do this yet).

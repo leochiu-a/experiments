@@ -3,9 +3,10 @@
 // are the letters one stumbles over: 4.5:1, or 3:1 for large type. Text shadows count as background.
 //
 // Usage: node <skill>/scripts/readable.mjs <url> [--width 1440 --height 900 --step 450] [--ready '<js>']
-//        [--skip '<selector>'] [--top 0]
+//        [--skip '<selector>'] [--top 0] [--wait 700]
 //   --ready  true once the opening is over, e.g. '!("loading" in document.documentElement.dataset)'
 //   --skip   text that is meant to be hard to read, or controls checked elsewhere
+//   --wait   milliseconds after each step; longer than the reveals, or lines still under their cover are reported
 //   --top    height of an opaque bar at the top; text under it is not looked at
 import { GPU_LAUNCH, load, parseArgs } from "./lib.mjs";
 
@@ -43,7 +44,10 @@ const findText = ({ skip, bar }) => {
       const covered = over.slice(0, Math.max(0, place)).some((e) => !e.contains(element) && !element.contains(e) && getComputedStyle(e).backgroundColor !== "rgba(0, 0, 0, 0)");
       if (covered) continue;
       const size = parseFloat(style.fontSize);
-      const colour = style.color.match(/[\d.]+/g).map(Number);
+      const ink = element.namespaceURI.endsWith("svg") ? style.fill : style.color;
+      // color-mix() computes to `color(srgb …)`, whose parts run from 0 to 1.
+      const scale = ink.startsWith("color(") ? 255 : 1;
+      const colour = ink.match(/[\d.]+/g).map((v, n) => (n < 3 ? v * scale : Number(v)));
       found.push({ text: text.slice(0, 44), x: r.left, y: r.top, w: r.width, h: r.height, colour, large: size >= 24 || (size >= 18.6 && Number(style.fontWeight) >= 700) });
     }
   }
@@ -54,7 +58,7 @@ async function look(share, of) {
   const page = await browser.newPage({ viewport: { width, height }, isMobile: width < 700, hasTouch: width < 700 });
   await page.goto(url, { waitUntil: "load" });
   if (options.ready) await page.waitForFunction(options.ready, null, { timeout: 20000 });
-  await page.addStyleTag({ content: ".blind *{color:transparent!important;transition:none!important}" });
+  await page.addStyleTag({ content: ".blind *{color:transparent!important;transition:none!important}.blind text{fill:transparent!important}" });
   await page.waitForTimeout(2600);
   const end = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
   const stops = Math.ceil(end / step) + 1;
@@ -63,7 +67,7 @@ async function look(share, of) {
   for (let i = Math.floor((stops / of) * share); i < Math.floor((stops / of) * (share + 1)); i += 1) {
     const y = Math.min(end, i * step);
     await page.evaluate((to) => window.scrollTo(0, to), y);
-    await page.waitForTimeout(lines ? 700 : 1800);
+    await page.waitForTimeout(lines ? Number(options.wait ?? 700) : 1800);
     const texts = await page.evaluate(findText, { skip: options.skip, bar });
     await page.evaluate(() => document.documentElement.classList.add("blind"));
     const { data, info } = await sharp(await page.screenshot()).removeAlpha().raw().toBuffer({ resolveWithObject: true });

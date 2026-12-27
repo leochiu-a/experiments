@@ -1,6 +1,6 @@
 # Figures, props and clothes without model files
 
-Contents: which way · sculpting with distance fields · a hand that moves · places rendered in Blender · a set with its light baked · product photographs from a shader ·
+Contents: which way · sculpting with distance fields · a creature for photographs · a hand that moves · places rendered in Blender · a set with its light baked · product photographs from a shader ·
 clothes · holding things
 
 For when the reference uses scanned or licensed models you cannot ship. If a freely licensed model
@@ -11,6 +11,7 @@ fits, use that; it is less work.
 | Need | Make it with | Example |
 |---|---|---|
 | Characters in flat colour, moving, as SVG | functions of time (`flat-figures.md`) | `apps/lug/src/figures/` |
+| An animal or mascot for photographs, in many poses, coats and places | distance field in Blender, paint by NumPy | `apps/whorl/scripts/blender/` |
 | Head, hands, feet, hair, rocks | distance fields, meshed once by a script | `apps/inkwell/scripts/sculpt.mjs` |
 | A hand (or limb) that changes pose | the same, bound to bones | `apps/spare/scripts/hand.mjs`, `src/engine/hand.ts` |
 | Products: photographs, cut-outs, a live model and line drawings of the same thing | Blender, one builder per product (`products-in-the-hand.md`) | `apps/umbel/scripts/blender/` |
@@ -33,6 +34,20 @@ Dress the figure: a long robe hides the hardest anatomy, and moving cloth carrie
   still shades smoothly. Bake occlusion from the field as a fourth normal component.
 - Store positions as 16-bit and normals as 8-bit integers. Clamp to ±32767: 32768 wraps round and
   throws vertices to the opposite side of the model. All of Inkwell's sculpted meshes are 1.8 MB.
+
+## A creature for photographs
+
+Blender ships `openvdb` and NumPy, so a soft body needs no other tool (`apps/whorl/scripts/blender/snail.py`): fill a grid with
+ellipsoids and tapering capsules joined by a smooth minimum, `copyFromArray`, `convertToPolygons`, a light smooth modifier.
+Hard parts (shell, helmet, goggles, eyes) are ordinary meshes with their own (u, v).
+
+- **Paint is a function of (u, v)** that returns colours, baked to an image with NumPy (`liveries.py`). Thirteen coats are thirteen
+  short functions, and every photograph can be taken in any of them.
+- Pose, coat and kit are arguments of one `build()`; each shot is a camera, a place and a call. That is how one animal
+  fills a whole site and stays the same animal.
+- Skin reads as wet and alive through subsurface scattering, a clear coat and elongated bumps along the body.
+- A garden or street behind is a few hundred leaves and lamps far away (20 units and more) and a wide aperture. Closer, they look
+  like balls; if the subject itself is soft, focus nearer to the lens rather than closing down all the way.
 
 ## A hand that moves
 

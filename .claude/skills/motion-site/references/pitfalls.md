@@ -67,5 +67,7 @@
 | A gap between two sections shows the wrong picture | The last child's bottom margin collapsed out of its section | `display: flow-root` on sections whose place is measured |
 | Worker bundle grows by megabytes, though the scene only runs in the browser | A dynamic `import()` in an effect is still packed for the server | `if (import.meta.env.SSR) return;` before it (`architecture.md`) |
 | All values from a table or field are zero in one module and right in another | It is filled by whoever needs it first, and another module read it before | Fill it inside the function that reads it |
+| A line that should draw itself, or a dash cover, jumps from nothing to whole | GSAP rounds a dash offset to whole pixels while it moves, and with `pathLength={1}` the way is one pixel long | `pathLength={1000}` and offsets in thousandths |
+| A dot stands where a line is still to be drawn | Round caps show on a dash of no length | Start 5% before the beginning: gap 1200, offset 1050 for a length of 1000 |
 | `readable.mjs` calls words on a curve hard to read | It measures boxes, and letters of a `textPath` have turned ones that take in the ground beside the band | Judge those by eye and leave them out with `--skip` |
 | `TypeError: … reading 'end'` in `ScrollTrigger.refresh` | Seen with some thirty one-shot triggers inside `gsap.matchMedia`; probably one removed itself during the refresh | `IntersectionObserver` for one-shot entrances |

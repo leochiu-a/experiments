@@ -1,7 +1,7 @@
 # Scroll and time
 
 Contents: smooth scroll · scroll → value · easing toward a target · pinned ("held") sections · from the first screen into the page ·
-a sideways stretch · docking cards · settling · header colours · keyboard · press-run gaps · loops · timelines and intros · navigation glides · page changes · viewport units · CSS-first options
+a sideways stretch · docking cards · settling · header colours · the ground's colour · keyboard · press-run gaps · loops · timelines and intros · navigation glides · page changes · viewport units · CSS-first options
 
 ## Smooth scroll (Lenis)
 
@@ -90,6 +90,16 @@ Give each section `data-zone="light|picture|dark"` (split a section into several
 or a dark panel covers only one side). Measure the zones once per layout, and on scroll colour **each part** of
 the header by the zone under that part's own centre: the logo and the menu often lie on different grounds.
 
+A header that is always there lies on headlines sooner or later. Let it leave while the page goes down and return when it goes
+up, with a solid ground in the colour of the section under it; transparent only at the very top (`apps/whorl`, `Header`).
+Keep it while something in it has `:focus-visible`.
+
+## The ground changes with the section
+
+One colour for the whole window, set on `<html>` by the section that has reached the middle (`data-ground`), and all inks
+as custom properties that follow. Change it by a half-second transition, not by scrubbing: between dark and light lies a
+grey on which neither ink can be read, and a scrubbed page can be left standing there.
+
 ## Keyboard on a page of reveals
 
 A part hidden with `visibility: hidden` until it scrolls in cannot take focus, so Tab silently skips it.
@@ -99,6 +109,8 @@ A part hidden with `visibility: hidden` until it scrolls in cannot take focus, s
 - On `focusin`, a frame later, if the element is outside the window, jump there without easing. In a sideways
   stretch, turn its place in the row into a scroll position. In a pinned scene the target moves as you
   scroll: look again every 80 ms until it is in view.
+- Leave out controls that the first scroll fades away (a button on the opening screen): jumping to them hides them, and the
+  focus falls back to the top of the page.
 - A sticky or sideways screen needs `overflow: clip`, not `hidden`: focus scrolls a hidden box by itself, on top of your
   own jump, and the row stays shifted.
 - Test by pressing Tab through the whole page twice and asserting that each focused box is in the window.
@@ -162,6 +174,9 @@ Router `defaultViewTransition`. Overlays and WebGL are for changes where an obje
 - For a slide, `animation: none` on `::view-transition-group(root)` and `mix-blend-mode: normal` on old and new; the
   default cross-fade blends both.
 - The old page is a picture of the moment of the click, so an open menu is in it and fades with it.
+- To cover the window with a mark of the site's own instead: a spiral drawn as one stroke, so wide that its turns touch
+  (`apps/whorl/src/lib/spiral.ts`, `engine/cover.ts`). Its dash winds up, the route changes, and it unwinds from the middle; the
+  loader opens the same way. Length grows with the square of the radius, so `power1.in` moves the edge evenly.
 - None of it with reduced motion. To look at it, slow it down over CDP (`Animation.setPlaybackRate`, 0.1).
 
 ## Viewport units

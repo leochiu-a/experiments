@@ -64,6 +64,7 @@ When a scene is seen from one side and holds hundreds of things, render it once
 - A film of a building is the same scene with a camera on a path (`apps/tethera/scripts/blender/lodge.py`): the first and last
   frame then match the stills. Build repeated bays as instances and let haze grow with distance; it hides where the
   landscape ends. Render the film **after** the stills: two renders on one GPU each take several times as long.
+- A picture whose parts must move is rendered one layer at a time: `painted-pages.md`.
 - Queue the final renders in the background and build the page meanwhile; one took 1–2 minutes on an M3.
 - Look at the wide and the portrait crop before the final render, and keep the subject inside both.
 

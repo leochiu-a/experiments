@@ -60,3 +60,8 @@
 | Shader stops compiling after a rename or a comment | A reserved word (`cast`, `input`, `filter`, `half`) or a backtick inside the template string | Rename; no backticks in GLSL comments |
 | Tab jumps to the last scene and gives the ending away | A button in a later part of a pinned story can be focused from the start | `tabIndex = -1` until its moment |
 | `states.mjs` reports `data-loading` and y 0 for a heavy scene | SwiftShader takes seconds to compile it | `--ready '!("loading" in document.documentElement.dataset)'` |
+| Phone screenshot shows the fixed bar cut off at the right, though `scrollWidth - innerWidth` is 0 | Something sticks out, and the mobile viewport grew to fit it, `innerWidth` too | Compare `innerWidth` with the width you asked for; `overflow-x: clip` on the page's wrapper keeps `sticky` working |
+| Scroll stalls once at every new scene | All its textures are uploaded in one frame | One upload per animation frame (`painted-pages.md`) |
+| "Feedback loop formed between Framebuffer and active Texture" while warming up programs | A freshly made target is still bound to the unit the samplers read | Bind a harmless texture to every unit first |
+| Page stays behind its loader for ever when a script fails | Only the script lifts the cover | A timer in the pre-paint script lifts it and turns motion off |
+| A gap between two sections shows the wrong picture | The last child's bottom margin collapsed out of its section | `display: flow-root` on sections whose place is measured |

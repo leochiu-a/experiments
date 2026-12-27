@@ -1,0 +1,223 @@
+.post-page__top {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  min-height: 92svh;
+  padding: 150px var(--edge) 110px;
+  text-align: center;
+  background:
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) calc(50% + 0.5px) 0 / calc(96 * var(--u)) 100%,
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 100% calc(96 * var(--u));
+}
+/* The squares fade out behind the words. */
+.post-page__top::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 62% at 50% 50%, #fff 55%, rgb(255 255 255 / 0.35));
+}
+.post-page__top > * {
+  position: relative;
+}
+.post-page__top .title {
+  margin-top: 24px;
+  max-width: 11em;
+}
+.trouble {
+  padding: calc(170 * var(--u)) var(--edge) calc(130 * var(--u));
+  background: linear-gradient(#1c1626, #532a22);
+  color: #fff;
+}
+.trouble .over {
+  color: #d9c6cf;
+}
+.trouble > ul {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  margin-top: calc(110 * var(--u));
+}
+.trouble li h3 {
+  margin-bottom: 14px;
+  font-size: var(--t-lead);
+  letter-spacing: -0.01em;
+}
+.trouble li p {
+  color: #eadfe0;
+}
+.ways {
+  padding-top: var(--gap);
+}
+.way {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  margin-top: calc(90 * var(--u));
+}
+.way > div:first-child {
+  max-width: calc(500 * var(--u));
+  margin-left: calc(110 * var(--u));
+}
+.way[data-flip] > div:first-child {
+  order: 1;
+}
+.way p {
+  margin-top: 28px;
+  font-size: var(--t-lead);
+  line-height: 1.35;
+}
+.way__view {
+  overflow: clip;
+  border-radius: 12px 0 0 12px;
+  clip-path: shape(
+    from 0 12px,
+    curve to 12px 0 with 0 0,
+    hline to 54%,
+    curve to calc(54% + 44px) 26px with calc(54% + 20px) 0 / calc(54% + 18px) 26px,
+    hline to 100%,
+    vline to 100%,
+    hline to 12px,
+    curve to 0 calc(100% - 12px) with 0 100%,
+    vline to 73%,
+    line to 28px 68%,
+    vline to 34%,
+    line to 0 29%,
+    close
+  );
+}
+.way[data-flip] .way__view {
+  border-radius: 0 12px 12px 0;
+  transform: scaleX(-1);
+}
+.way[data-flip] .way__view img {
+  transform: scaleX(-1);
+}
+.way__view img {
+  width: 100%;
+}
+.whistles {
+  padding: var(--gap) var(--edge) 0;
+}
+.whistles .mid {
+  max-width: 20em;
+}
+.whistles dl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  margin-top: 40px;
+}
+.whistles dt {
+  font-size: calc(110 * var(--u));
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+.whistles dd {
+  max-width: 20em;
+  margin-top: 10px;
+  color: var(--soft);
+}
+.rules {
+  padding: var(--gap) var(--edge) calc(150 * var(--u));
+}
+.rules > ul {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: calc(20 * var(--u));
+  margin: 40px 0 36px;
+}
+.rules li {
+  position: relative;
+  min-height: calc(400 * var(--u));
+  padding: calc(34 * var(--u));
+  overflow: clip;
+  border-radius: 18px;
+  background: var(--mist);
+}
+.rules li:nth-child(1) {
+  background: var(--lamp);
+}
+.rules li:nth-child(2) {
+  color: #fff;
+}
+.rules li:nth-child(4) {
+  background: var(--night);
+  color: #fff;
+}
+.rules li > * {
+  position: relative;
+}
+.rules li img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.42);
+}
+.rules li h3 {
+  margin-bottom: 16px;
+  font-size: calc(32 * var(--u));
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+@media (max-width: 999.98px) {
+  .post-page__top {
+    padding: 120px 20px 90px;
+    background-size:
+      70px 100%,
+      100% 70px;
+  }
+  .post-page__top .intro {
+    margin-top: 26px;
+    padding: 0;
+  }
+  .trouble {
+    padding: 100px 20px 90px;
+  }
+  .trouble .head {
+    padding: 0;
+  }
+  .trouble > ul {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 60px;
+  }
+  .way {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    margin-top: 64px;
+  }
+  .way > div:first-child {
+    order: 1;
+    max-width: none;
+    margin: 0;
+    padding: 0 20px;
+  }
+  .way__view {
+    margin-left: 20px;
+  }
+  .way[data-flip] .way__view {
+    margin: 0 20px 0 0;
+  }
+  .whistles dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .whistles dt {
+    font-size: 72px;
+  }
+  .rules {
+    padding-bottom: 80px;
+  }
+  .rules > ul {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .rules li {
+    min-height: 180px;
+    padding: 26px 24px;
+  }
+  .rules li h3 {
+    font-size: 26px;
+  }
+}

@@ -10,6 +10,14 @@ export type Experiment = {
 
 export const EXPERIMENTS: Experiment[] = [
   {
+    path: "/valance/",
+    title: "Valance",
+    summary:
+      "There is a railway under the bed, and it has never run on time. Scroll and a sunset film of a tin train turns into wires you fly through; then count your marbles to learn how late it will be.",
+    tools: "Blender · WebGL2 · GSAP · Lenis",
+    poster: "/posters/valance.jpg",
+  },
+  {
     path: "/snout/",
     title: "Snout",
     summary:

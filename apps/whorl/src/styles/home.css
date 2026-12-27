@@ -527,6 +527,12 @@ html:not([data-motion="on"]) .message {
     font-size: 12.5px;
   }
 }
+/* The frame's notch is too short here for a name and its year. */
+@media (max-width: 640px) {
+  .coat__label b {
+    display: none;
+  }
+}
 
 /* ---- the cup */
 .cup {

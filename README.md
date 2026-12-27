@@ -31,6 +31,7 @@ Live at [experiments.leochiu.com](https://experiments.leochiu.com).
 | `apps/whorl` | `/whorl/`: the home page of a racing snail, whose kit shows wherever the pointer has just been | 3219 |
 | `apps/snout` | `/snout/`: a comic about a mole who digs upwards, in matchboxes, on pages that keep moving | 3220 |
 | `apps/valance` | `/valance/`: the yard office of a toy railway under a bed, a film that turns into wires as you scroll | 3221 |
+| `apps/lent` | `/lent/`: the register of sixty years of borrowing on one street, a thousand pictures that gather as you scroll | 3222 |
 | `apps/site` | all of the above, as the one Worker | 3200 (preview) |
 
 | [Contour](https://experiments.leochiu.com/contour/) | [The Fold](https://experiments.leochiu.com/fold/) |
@@ -54,6 +55,8 @@ Live at [experiments.leochiu.com](https://experiments.leochiu.com).
 | ![Lug's first view: a goose, a hare and a bear carrying a blue sofa with a sleeping black cat over their heads, on orange under the title "We walk it over"](docs/screenshots/lug.jpg) | ![Whorl's first view: a brown garden snail with amber eyes and a striped scarf; where the pointer passed he wears a pink helmet with a black visor](docs/screenshots/whorl.jpg) |
 | [Snout](https://experiments.leochiu.com/snout/) | [Valance](https://experiments.leochiu.com/valance/) |
 | ![Snout's first view: a mole with a pink star for a nose and a yellow hard hat, between a worm in a bowler hat and a green stag beetle, seen through an opening in the shape of a mole's hand](docs/screenshots/snout.jpg) | ![Valance half way through its opening: a red toy steam train under a bed at sunset, the wires of a scan already drawn over it](docs/screenshots/valance.jpg) |
+| [Lent](https://experiments.leochiu.com/lent/) | |
+| ![Lent's ring of ten borrowers: hundreds of small pictures of household things in clusters, each beside the name of the person who borrowed them](docs/screenshots/lent.jpg) | |
 
 Every experiment carries the same bar at the bottom of the page (`packages/site-bar`): back to
 the index, its source on GitHub, and for a clone, a link to the original site.

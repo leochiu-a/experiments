@@ -1,0 +1,31 @@
+[
+  {
+    "id": "corkscrew",
+    "make": "corkscrew",
+    "paper": "#7f9c98",
+    "shape": [100, 97],
+    "yaw": 0.3,
+    "high": 0.14,
+    "room": 1.35
+  },
+  {
+    "id": "chair-a",
+    "make": "deckchair",
+    "colors": ["#2f6f9f", "#f2ead8"],
+    "paper": "#c9a36a",
+    "shape": [75, 100],
+    "yaw": 0.75,
+    "high": 0.2,
+    "room": 1.25
+  },
+  {
+    "id": "chair-b",
+    "make": "deckchair",
+    "colors": ["#c8452e", "#f2ead8", "#e0a53a"],
+    "paper": "#5c6f63",
+    "shape": [96, 100],
+    "yaw": -0.7,
+    "high": 0.2,
+    "room": 1.25
+  }
+]

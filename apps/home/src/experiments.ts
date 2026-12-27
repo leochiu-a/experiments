@@ -10,6 +10,14 @@ export type Experiment = {
 
 export const EXPERIMENTS: Experiment[] = [
   {
+    path: "/lent/",
+    title: "Lent",
+    summary:
+      "Sixty years of borrowing on one invented street. Follow a blue casserole from door to door, see a wheelbarrow go through seven pairs of hands, and watch a thousand things gather round whoever borrowed them.",
+    tools: "WebGL2 · Blender · Lenis",
+    poster: "/posters/lent.jpg",
+  },
+  {
     path: "/valance/",
     title: "Valance",
     summary:

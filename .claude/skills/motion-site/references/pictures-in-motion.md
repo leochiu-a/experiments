@@ -2,7 +2,8 @@
 
 Contents: which way · changing one picture for another · a picture under the pointer · a second picture where the pointer has been · opening a picture
 into its page · rows that open in place · a mask that opens onto the page · photographs drawn over each other · a tunnel of pictures · cut-outs that sway · the shadow of leaves · day and night · a clip scrubbed by
-the scroll · a film that turns into its own scan · a place seen from above
+the scroll · a film that turns into its own scan · a place seen from above · a crowd of pictures that regroups · a framed picture that
+fills the window
 
 For sites whose content is photographs, work or footage. The apps named here are the evidence: open them
 for working numbers.
@@ -23,6 +24,8 @@ for working numbers.
 | Objects transform as the reader scrolls (food, product) | video cut into frames, drawn on a 2D canvas | `apps/crumb/src/lib/sequence.ts` |
 | Footage turns into wires, a scan, an x-ray or plans of the same thing | frames scrubbed by scroll, live lines through the same camera | `apps/valance/src/engine/opening.ts` |
 | Vehicles, people or goods move about in a place seen from above | one photograph of the empty place, cut-outs, a 2D canvas | `apps/valance/src/engine/board.ts` |
+| Hundreds of pictures drift, gather in groups and regroup | one instanced draw call over a texture array | `apps/lent/src/engine/crowd.ts` |
+| A framed picture grows to the whole window and shrinks back | the DOM picture itself, laid out large and scaled down | `apps/lent/src/engine/scenes.ts` |
 
 Keep the real `<img>` in the markup for all but the clip and the scan: it is the still state, the no-WebGL fallback and
 what screen readers get.
@@ -175,3 +178,34 @@ One orthographic render of the empty place and one of each vehicle on clear grou
 `drawImage` along paths. The cut-out's silhouette, drawn a dozen times in small steps away from the sun on a quarter-size canvas,
 is its shadow. The same scan, flattened to offscreen canvases once, gives a wire version to open in a circle over it.
 One picture and seven cut-outs replace a video per step, and the view can glide from one part to another.
+
+## A crowd of pictures that regroups
+
+A thousand pictures in one draw call, each with its place, size and picture as instance data (`apps/lent/src/engine/sprites.ts`):
+
+- **Pictures are layers of a `TEXTURE_2D_ARRAY`**, not cells of an atlas: with mipmaps, cells bleed into each other at small sizes.
+  Sixty-four different pictures pass for a thousand when size and place vary. Phones get one sheet of 256 px tiles, wide
+  windows four sheets of 512. Give each picture's share of its tile with the instance, so cut-outs and framed ones mix.
+- **Every arrangement is a function from the picture's number to a place** (ribbon, drift, ring, disc), and the scroll only says how far
+  the crowd is between two of them. Random numbers come from a hash of the number, never from `Math.random`. Nothing is
+  remembered between frames, so a deep link, a jump or scrolling back shows the right picture at once.
+- **Stagger by a number per picture** (`clamp(t * 1.6 - late * 0.6)`), or the crowd moves as one sheet of paper.
+- Groups read as groups when two thirds stand with their person, a fifth are on the way there and the rest lie in the middle.
+  Part of a whole: dim the others and draw the chosen ones a little together; do not remove any.
+- **Labels are real buttons in the DOM**, set by the function that places the group. Hover, focus and tap dim the other groups. On a
+  phone they are numbers, with the chosen name in one line below.
+- For picking, keep the boxes of the few large pictures from the last frame; the canvas itself takes no pointer events.
+- Pale empty sheets behind the pictures in colour give depth for almost nothing.
+- With motion off or without WebGL the same facts stand in the page as text and lists, and hints about picking go away.
+
+## A framed picture that fills the window
+
+One `<img>` goes from its frame in the text to the whole window, where words lie on it, and back (`painting` in
+`apps/lent/src/engine/scenes.ts`):
+
+- Give it its **largest** size in the layout and scale it down into the frame. Scaled up from the small size it can turn soft.
+- Compose the picture for both crops: subject to one side with a quiet, dark area for the words, and choose the focus of the crop per picture.
+- The header changes ink when the picture covers it, not when the scene begins.
+- A name across the picture's edge is written twice, dark on the page and light in a box clipped to the picture.
+- A document on top: a page set in HTML with a handwriting font, photographed by Playwright (`scripts/ledger.mjs`), then scaled inside a
+  clipped box to one line, with a dark sheet over it that leaves that line free.

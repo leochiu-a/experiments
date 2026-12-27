@@ -1,6 +1,6 @@
 # Scroll and time
 
-Contents: smooth scroll · scroll → value · easing toward a target · pinned ("held") sections · from the first screen into the page ·
+Contents: smooth scroll · scroll → value · easing toward a target · pinned ("held") sections · texts by cue · from the first screen into the page ·
 a sideways stretch · docking cards · settling · header colours · the ground's colour · keyboard · press-run gaps · loops · timelines and intros · navigation glides · page changes · viewport units · CSS-first options
 
 ## Smooth scroll (Lenis)
@@ -50,6 +50,17 @@ A section that stays on screen while the scroll moves through a tall gap:
   resize and font load. Motion off → remove `held`, transform and spacer extras.
 - `position: sticky` is enough when nothing needs to move outside the section's box; prefer it.
 
+## Texts by cue
+
+In a tall scene with a sticky screen, give each text its time in window heights in the markup, `data-cue="1.2 2.6"`, and let one function
+fade them all (`apps/lent/src/engine/cues.ts`). The copy, its order and its timing then stand in one place.
+
+- One text is gone before the next comes. A cross-fade of two paragraphs in the same place is unreadable for as long as it lasts.
+- Hidden ones also need `visibility: hidden` (an attribute the style sheet reads), or Tab and the pointer still find them.
+- What drifts behind measures the boxes of the visible texts and fades near them (`data-clear`, plus the fixed bars). That keeps every line
+  readable at any scroll position and any width, which no choice of paths does.
+- A tall scene on a phone shows little beside the text: check there that enough of the pictures is left to see.
+
 ## From the first screen into the page
 
 An object that stands on the lower edge of the first screen, waits while a sheet rises over the background, then travels
@@ -95,6 +106,10 @@ the header by the zone under that part's own centre: the logo and the menu often
 A header that is always there lies on headlines sooner or later. Let it leave while the page goes down and return when it goes
 up, with a solid ground in the colour of the section under it; transparent only at the very top (`apps/whorl`, `Header`).
 Keep it while something in it has `:focus-visible`.
+
+Over pictures that pass at any place, a white logo with `mix-blend-mode: difference` is dark on the page and light on the picture, and
+needs no measuring; it is weak on middle greys, so switch it to plain white while a picture fills the window. `readable.mjs` cannot
+measure it: skip it there and look.
 
 ## The ground changes with the section
 

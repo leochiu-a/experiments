@@ -1,0 +1,182 @@
+:root {
+  --navy: #0b1030;
+  --ink: #1d2250;
+  --cream: #fff3dc;
+  --milk: #fffaf0;
+  --blue: #4aa3e0;
+  --red: #c92f1f;
+  --butter: #ffd34f;
+  --display: "Bagel Fat One", system-ui, sans-serif;
+  --text: "Figtree Variable", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--navy);
+  color: var(--cream);
+  font: 500 17px/1.5 var(--text);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+:focus-visible {
+  outline: 3px solid var(--butter);
+  outline-offset: 3px;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.75em;
+  padding: 0.12em 0.5em;
+  border-radius: 6px;
+  background: var(--cream);
+  box-shadow: 0 2px 0 #b9a98a;
+  color: var(--ink);
+  font: 700 0.82em/1.5 var(--text);
+  text-align: center;
+}
+
+.go,
+.small {
+  display: inline-block;
+  border: 0;
+  border-radius: 999px;
+  background: var(--butter);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.go {
+  padding: 0.8em 1.5em;
+  font-size: 18px;
+}
+
+.small {
+  min-height: 44px;
+  padding: 0.6em 1.1em;
+  background: #353c7a;
+  color: var(--cream);
+  font-size: 16px;
+}
+
+.small.solid {
+  background: var(--butter);
+  color: var(--ink);
+}
+
+.go:hover,
+.small.solid:hover {
+  background: #ffe07e;
+}
+
+.small:hover {
+  background: #454d95;
+}
+
+.plain {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.row.wrap {
+  flex-wrap: wrap;
+}
+
+.lost {
+  display: grid;
+  min-height: 100svh;
+  place-content: center;
+  justify-items: start;
+  gap: 18px;
+  padding: 24px 24px 120px;
+}
+
+.lost h1 {
+  font-size: clamp(48px, 10vw, 120px);
+}
+
+/* Shared by the map and the paper page. */
+.chart {
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.chart img {
+  width: 100%;
+  border-radius: 14px;
+}
+
+.pin {
+  position: absolute;
+  translate: -50% -50%;
+}
+
+.pin span {
+  display: block;
+  padding: 0.3em 0.75em;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--cream);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.3;
+  white-space: nowrap;
+}

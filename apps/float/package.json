@@ -1,0 +1,36 @@
+{
+  "name": "float",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "@experiments/site-bar": "workspace:*",
+    "@fontsource-variable/figtree": "^5.2.0",
+    "@fontsource/bagel-fat-one": "^5.2.0",
+    "@tanstack/react-router": "^1.171.0",
+    "@tanstack/react-start": "^1.170.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "simplex-noise": "^4.0.3",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.1",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "opentype.js": "^2.0.2",
+    "playwright": "^1.66.0",
+    "sharp": "^0.35.5",
+    "typescript": "^5",
+    "vite": "^8.4.2"
+  }
+}

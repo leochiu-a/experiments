@@ -10,6 +10,14 @@ export type Experiment = {
 
 export const EXPERIMENTS: Experiment[] = [
   {
+    path: "/float/",
+    title: "Float",
+    summary:
+      "An island to drive round in a milk van. Knock its name over, bowl a cheese at ten bottles, take six pints out before the sun is up, or go for a swim.",
+    tools: "three.js · Rapier · GLSL · Web Audio",
+    poster: "/posters/float.jpg",
+  },
+  {
     path: "/vanitas/",
     title: "Vanitas",
     summary:

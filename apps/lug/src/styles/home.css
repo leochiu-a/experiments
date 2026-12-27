@@ -1,0 +1,555 @@
+/* ---- The first screen, the crew, and the sheet that comes up over it ---- */
+
+.start {
+  position: relative;
+}
+.hero {
+  --dim: 0;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--sun), var(--ink) calc(var(--dim) * 100%));
+  text-align: center;
+}
+.hero__title {
+  padding-top: min(calc(196 * var(--u)), 21svh);
+}
+.hero h1 {
+  font-size: var(--t-huge);
+}
+.hero__title p {
+  margin-top: 0.8em;
+  font: 480 var(--t-lead) / 1.2 var(--display);
+}
+.hero__cloud {
+  position: absolute;
+  left: 11%;
+  bottom: 13%;
+  width: calc(190 * var(--u));
+  fill: var(--ground);
+}
+/* The crew stands on the window's lower edge until the sheet has come up under it, then travels with the sheet:
+   `sticky` from below, inside a track that starts at the first screen. It never crosses the words. */
+.crew {
+  --w: min(calc(790 * var(--u)), calc((100svh - 270 * var(--u)) / 0.8));
+  --drop: calc(150 * var(--u));
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: calc(50% - 90 * var(--u));
+  display: flex;
+  align-items: flex-end;
+  height: calc(100svh + var(--w) * 0.8 + 60 * var(--u));
+  pointer-events: none;
+}
+.crew svg {
+  position: sticky;
+  bottom: calc(-1 * var(--drop));
+  width: var(--w);
+}
+.sheet {
+  position: relative;
+  z-index: 1;
+  border-radius: var(--round) var(--round) 0 0;
+  background: var(--ground);
+}
+.intro {
+  position: relative;
+  z-index: 1;
+  height: calc(860 * var(--u));
+  padding: calc(116 * var(--u)) var(--edge) 0;
+  max-width: 1800px;
+  margin-inline: auto;
+}
+.intro p {
+  width: calc(470 * var(--u));
+  margin-bottom: 1.4em;
+  font: 480 var(--t-lead) / 1.2 var(--display);
+  letter-spacing: -0.02em;
+}
+
+/* ---- The road ---- */
+
+.road {
+  position: relative;
+  width: calc(1440 * var(--u));
+  height: calc(4560 * var(--u));
+  margin-inline: auto;
+}
+.road__lane {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  fill: none;
+  stroke: var(--sun);
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.road__lane--narrow {
+  display: none;
+}
+.actor,
+.prop,
+.note {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+}
+.actor,
+.prop {
+  pointer-events: none;
+}
+.note {
+  padding: calc(56 * var(--u)) calc(54 * var(--u)) calc(52 * var(--u));
+  border-radius: 14px;
+  background: var(--white);
+}
+.note h2 {
+  font-size: var(--t-title);
+}
+.note p {
+  margin: 1.2em 0 1.5em;
+}
+
+.hills {
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  width: 100vw;
+  height: calc(760 * var(--u));
+  transform: translateX(-50%);
+}
+.hills__row {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+}
+.hills__row--far {
+  height: 42%;
+  fill: #e8860c;
+}
+.hills__row--near {
+  height: 22%;
+  fill: var(--sun);
+}
+.hills .actor {
+  top: auto;
+  bottom: calc(66 * var(--u));
+  left: calc(50% + (var(--x) - 720) * var(--u));
+}
+
+.arrived {
+  position: relative;
+  z-index: 1;
+  padding: calc(90 * var(--u)) var(--edge) calc(110 * var(--u));
+  border-radius: 0 0 var(--round) var(--round);
+  background: var(--sun);
+  text-align: center;
+  --knob-fill: var(--lime);
+}
+.arrived h2 {
+  font-size: var(--t-huge);
+}
+.arrived > p {
+  max-width: 21em;
+  margin: 1.8em auto 1.2em;
+  font: 480 var(--t-lead) / 1.2 var(--display);
+}
+.arrived ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 1200px;
+  margin: calc(130 * var(--u)) auto 0;
+}
+.arrived li {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  font-weight: 550;
+}
+.arrived li svg {
+  width: 74px;
+}
+
+.evening svg {
+  width: 100%;
+  border-radius: var(--round);
+}
+.evening > svg {
+  height: min(calc(100vw * 0.62), 1000px);
+  overflow: hidden;
+}
+.tape {
+  fill: none;
+  stroke: var(--sun);
+  stroke-width: 74;
+  stroke-linecap: butt;
+  stroke-linejoin: round;
+}
+.tape__narrow {
+  display: none;
+}
+.evening text {
+  fill: var(--ink);
+  font: 560 37px var(--display);
+  letter-spacing: -0.02em;
+}
+
+/* ---- Counted twice: the heading stays, the cards pile up ---- */
+
+.counted {
+  display: grid;
+  grid-template-columns: 1fr calc(428 * var(--u));
+  max-width: 1800px;
+  margin-inline: auto;
+  padding: calc(140 * var(--u)) var(--edge) calc(160 * var(--u));
+}
+.counted__head {
+  position: sticky;
+  top: calc(170 * var(--u));
+  align-self: start;
+}
+.counted__head p {
+  max-width: 21em;
+  margin-top: calc(70 * var(--u));
+}
+.counted__cards li {
+  position: sticky;
+  top: calc((120 + var(--i) * 62) * var(--u));
+  padding-top: calc(60 * var(--u));
+}
+.count {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: calc(540 * var(--u));
+  padding: calc(38 * var(--u));
+  border-radius: var(--round);
+  transform-origin: 50% 100%;
+}
+.count svg {
+  align-self: flex-end;
+  width: calc(76 * var(--u));
+}
+.count__figure {
+  font: 560 calc(116 * var(--u)) / 1 var(--display);
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+.count p:last-child {
+  margin-top: auto;
+}
+
+/* ---- Notebook and the rows of things ---- */
+
+.shelf {
+  padding: calc(170 * var(--u)) 0 calc(170 * var(--u));
+  border-radius: var(--round) var(--round) 0 0;
+  background: var(--stone);
+  overflow: clip;
+}
+.notebook ul {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: calc(44 * var(--u)) calc(20 * var(--u));
+  max-width: 1800px;
+  margin-inline: auto;
+  padding-inline: var(--edge);
+}
+.notebook li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.notebook li:nth-child(1) {
+  grid-row: span 2;
+}
+.notebook li:nth-child(2) {
+  grid-column: span 2;
+}
+.notebook a {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.notebook .cover {
+  flex: 1;
+  min-height: calc(250 * var(--u));
+}
+.notebook li:nth-child(2) .cover {
+  min-height: calc(500 * var(--u));
+}
+.notebook a:hover .cover svg {
+  transform: scale(1.05) rotate(-1.5deg);
+}
+.notebook h3 {
+  margin-top: 0.7em;
+  font-size: var(--t-text);
+  font-weight: 520;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+.notebook li:nth-child(1) h3 {
+  font-size: var(--t-lead);
+}
+.notebook li:nth-child(n + 3) h3 {
+  min-height: 3.6em;
+}
+.tags {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  pointer-events: none;
+}
+.tags span {
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: var(--white);
+  font-size: 14px;
+  font-weight: 550;
+}
+.carried {
+  margin-top: calc(190 * var(--u));
+}
+.carried h2 {
+  margin-bottom: calc(80 * var(--u));
+  font-size: calc(var(--t-big) * 0.68);
+  text-align: center;
+}
+.rail {
+  margin-top: 16px;
+}
+.rail__belt {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+.rail ul {
+  display: flex;
+  gap: 16px;
+  padding-right: 16px;
+}
+.rail li {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 34px 18px 20px;
+  border-radius: 99px;
+  background: var(--ground);
+  white-space: nowrap;
+  font-weight: 500;
+}
+.rail li svg {
+  width: max(52px, calc(64 * var(--u)));
+  padding: 10px;
+  border-radius: 50%;
+  background: var(--stone);
+}
+html[data-motion="off"] .rail__belt {
+  width: auto;
+  justify-content: center;
+}
+html[data-motion="off"] .rail ul {
+  flex-wrap: wrap;
+  justify-content: center;
+  padding-inline: var(--edge);
+}
+html[data-motion="off"] .rail ul[aria-hidden="true"] {
+  display: none;
+}
+
+@media (max-width: 999.98px) {
+  .hero__title {
+    padding-top: max(92px, 19svh);
+  }
+  .hero__cloud {
+    display: none;
+  }
+  .crew {
+    --w: min(100vw, 620px);
+    /* On a low window the crew ducks, so that the sofa stays under the title. */
+    --title: calc(max(92px, 19svh) + 1.9 * var(--t-huge) + 3 * var(--t-lead));
+    --drop: max(6px, calc(var(--w) * 0.8 - (100svh - var(--title))));
+    left: calc(50% - var(--w) * 0.47);
+    height: calc(100svh + var(--w) * 0.8 + 24px);
+  }
+  /* The crew lands at the top of the sheet, so the words come after it. */
+  .intro {
+    height: auto;
+    padding-top: calc(min(100vw, 620px) * 0.8 + 70px);
+    padding-bottom: 90px;
+  }
+  .intro p {
+    width: auto;
+    max-width: 24em;
+  }
+
+  .road {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    padding: 0 20px;
+    overflow-x: clip;
+  }
+  .road__lane--wide {
+    display: none;
+  }
+  .road__lane--narrow {
+    display: block;
+    height: 100%;
+  }
+  .prop {
+    display: none;
+  }
+  .actor,
+  .note {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+  }
+  .note {
+    max-width: 520px;
+    padding: 28px 22px;
+  }
+  .actor {
+    max-width: 440px;
+  }
+  .actor--climber {
+    width: 68%;
+    margin-bottom: 26px;
+  }
+  .actor--lost {
+    width: 84%;
+    align-self: flex-end;
+    margin: 50px 0 30px;
+  }
+  .actor--horns {
+    width: 74%;
+    margin-top: 60px;
+  }
+  .actor--warden {
+    width: 58%;
+    align-self: flex-end;
+    margin: 10px 0 34px;
+  }
+  .note:nth-of-type(2),
+  .note:nth-of-type(4) {
+    align-self: flex-end;
+  }
+  .actor--popper {
+    width: 66%;
+    margin-top: 40px;
+  }
+  .actor--packer {
+    width: 74%;
+    align-self: flex-end;
+    margin: 50px 0 34px;
+  }
+  .actor--runner {
+    width: 88%;
+    margin: 46px 0 0;
+  }
+  .hills {
+    position: relative;
+    height: clamp(330px, 88vw, 620px);
+    margin-top: 60px;
+  }
+  .hills .actor {
+    position: absolute;
+    width: calc(var(--w) * 100vw / 1130);
+    max-width: none;
+    margin: 0;
+    bottom: 9vw;
+    left: calc((var(--x) - 60) * 100vw / 1350);
+  }
+
+  .arrived {
+    padding: 60px 20px 70px;
+  }
+  .arrived ul {
+    margin-top: 60px;
+    font-size: 15px;
+    line-height: 1.2;
+  }
+  .arrived li svg {
+    width: 50px;
+  }
+  .evening > svg {
+    height: 100vw;
+  }
+  .evening .tape__narrow {
+    display: block;
+    font-size: 47px;
+  }
+  .evening .tape__wide {
+    display: none;
+  }
+
+  .counted {
+    display: block;
+    padding-block: 90px;
+  }
+  .counted__head {
+    position: static;
+    margin-bottom: 40px;
+  }
+  .counted__head p {
+    margin-top: 28px;
+  }
+  .counted__cards li {
+    top: calc(92px + var(--i) * 40px);
+    padding-top: 24px;
+  }
+  .count {
+    height: 400px;
+    padding: 28px;
+  }
+  .count svg {
+    width: 62px;
+  }
+  .count__figure {
+    font-size: clamp(82px, 24vw, 130px);
+  }
+
+  .shelf {
+    padding-block: 80px 90px;
+  }
+  .notebook ul {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 20px;
+    scrollbar-width: none;
+  }
+  .notebook li {
+    flex: none;
+    width: min(78vw, 340px);
+    scroll-snap-align: start;
+  }
+  .notebook .cover,
+  .notebook li:nth-child(2) .cover {
+    flex: none;
+    min-height: 0;
+    aspect-ratio: 1.15;
+    border-radius: 18px;
+  }
+  .notebook li:nth-child(1) h3 {
+    font-size: var(--t-text);
+  }
+  .carried {
+    margin-top: 90px;
+  }
+  .carried h2 {
+    margin-bottom: 44px;
+  }
+}

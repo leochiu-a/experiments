@@ -10,6 +10,14 @@ export type Experiment = {
 
 export const EXPERIMENTS: Experiment[] = [
   {
+    path: "/lug/",
+    title: "Lug",
+    summary:
+      "A removals firm of fourteen animals who walk everything over. A wide road lays itself down the page as you scroll, and a goat, a lost frog and two geese with horns come along it.",
+    tools: "SVG · GSAP · Lenis · View Transitions",
+    poster: "/posters/lug.jpg",
+  },
+  {
     path: "/float/",
     title: "Float",
     summary:

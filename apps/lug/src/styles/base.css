@@ -1,0 +1,307 @@
+:root {
+  --ink: #1e1a2b;
+  --ground: #efebfb;
+  --sun: #ffb22e;
+  --tomato: #ff5b3a;
+  --mint: #2bb98a;
+  --lime: #cdeb5a;
+  --pink: #ffb0d6;
+  --lilac: #b99cff;
+  --stone: #dcd4f3;
+  --white: #fff;
+  /* One unit of the 1440 px drawing. Type and road grow with the window up to 1800 px. */
+  --u: calc(min(100vw, 1800px) / 1440);
+  --edge: calc(109 * var(--u));
+  --round: calc(50 * var(--u));
+  --bounce: linear(0, 0.42 12%, 0.86 24%, 1.08 36%, 1.1 44%, 1.02 60%, 0.985 74%, 1);
+  --out: cubic-bezier(0.5, 0, 0, 1);
+  --display: "Gabarito Variable", system-ui, sans-serif;
+  --body: "Instrument Sans Variable", system-ui, sans-serif;
+  --t-huge: calc(142 * var(--u));
+  --t-big: calc(82 * var(--u));
+  --t-title: calc(42 * var(--u));
+  --t-lead: calc(29 * var(--u));
+  --t-text: max(16px, calc(19 * var(--u)));
+  --t-small: max(14px, calc(16 * var(--u)));
+}
+@media (max-width: 999.98px) {
+  :root {
+    --edge: 20px;
+    --round: 35px;
+    --t-huge: min(clamp(60px, 18.6vw, 120px), 22svh);
+    --t-big: clamp(46px, 12.6vw, 84px);
+    --t-title: clamp(32px, 9vw, 48px);
+    --t-lead: clamp(23px, 6.3vw, 32px);
+    --t-text: 18px;
+    --t-small: 16px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  background: var(--ground);
+  color: var(--ink);
+  font: 450 var(--t-text) / 1.32 var(--body);
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 120px;
+}
+html:has(dialog[open]),
+html[data-loading] {
+  overflow: hidden;
+}
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+main {
+  overflow-x: clip;
+}
+ul,
+ol {
+  list-style: none;
+}
+h1,
+h2,
+h3 {
+  font: 560 var(--t-big) / 0.95 var(--display);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+svg {
+  display: block;
+  overflow: visible;
+}
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* A button is a card with a knob. Under the pointer the knob goes to the other end and the words make room. */
+.btn-wrap {
+  display: inline-block;
+}
+.btn {
+  --knob: max(36px, calc(43 * var(--u)));
+  --pad: 10px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: calc(var(--knob) + 2 * var(--pad));
+  padding: var(--pad) calc(var(--knob) + var(--pad) + 18px) var(--pad) calc(var(--pad) + 12px);
+  font-weight: 600;
+  isolation: isolate;
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 12px;
+  background: var(--btn, var(--white));
+  transition: transform 0.6s var(--bounce);
+}
+.btn__label {
+  transition: transform 0.6s var(--bounce);
+}
+.btn__knob {
+  position: absolute;
+  right: var(--pad);
+  top: var(--pad);
+  display: grid;
+  place-items: center;
+  width: var(--knob);
+  height: var(--knob);
+  border-radius: 50%;
+  background: var(--knob-fill, var(--sun));
+  transition: right 0.6s var(--bounce);
+}
+.btn-wrap .btn__knob {
+  background: var(--white);
+}
+.btn__knob svg,
+.chevron {
+  width: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (hover: hover) {
+  .btn:hover::before {
+    transform: scale(1.05);
+  }
+  .btn:hover .btn__label {
+    transform: translateX(calc(var(--knob) + 2px));
+  }
+  .btn:hover .btn__knob {
+    right: calc(100% - var(--knob) - var(--pad));
+  }
+}
+
+.cover {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: calc(var(--round) * 0.4);
+}
+.cover svg {
+  position: absolute;
+  inset: 8% 6% -1%;
+  width: 88%;
+  height: 93%;
+  overflow: hidden;
+  transition: transform 0.8s var(--out);
+}
+
+/* A word underlined by a wave that keeps moving. */
+.wave {
+  position: relative;
+  display: inline-block;
+}
+.wave::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 90%;
+  height: 0.17em;
+  background: var(--wave, var(--pink));
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 14' preserveAspectRatio='none'%3E%3Cpath d='M-15 10Q0 -2 15 7T45 7T75 4' fill='none' stroke='%23000' stroke-width='6'/%3E%3C/svg%3E")
+    0 0 / 0.75em 100% repeat-x;
+  animation: wave 1.6s linear infinite;
+}
+@keyframes wave {
+  to {
+    mask-position-x: 0.75em;
+  }
+}
+
+/* The cover of the first load, and the way one page passes the next. */
+.opening {
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  display: none;
+  place-items: center;
+  background: var(--ground);
+}
+.opening .mark {
+  width: 150px;
+}
+.mark {
+  overflow: visible;
+}
+.mark__lane {
+  fill: none;
+  stroke: var(--sun);
+  stroke-width: 7.5;
+  stroke-linecap: round;
+}
+.mark__box {
+  fill: var(--tomato);
+}
+.opening .mark__lane {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1;
+}
+.opening .mark__box {
+  opacity: 0;
+}
+html[data-motion="on"] .opening {
+  display: grid;
+  clip-path: inset(0 0 100%);
+  visibility: hidden;
+  transition:
+    clip-path 0.7s var(--out),
+    visibility 0s 0.7s;
+}
+html[data-loading] .opening {
+  clip-path: inset(0);
+  visibility: visible;
+  transition: none;
+}
+
+.bar {
+  view-transition-name: bar;
+}
+.site-bar {
+  view-transition-name: site-bar;
+}
+::view-transition-group(root) {
+  animation: none;
+}
+::view-transition-image-pair(root) {
+  isolation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: 0.8s var(--out) both;
+}
+::view-transition-old(root) {
+  animation-name: page-out;
+}
+::view-transition-new(root) {
+  animation-name: page-in;
+}
+@keyframes page-out {
+  to {
+    transform: translateY(-12%) scale(0.92);
+    opacity: 0.4;
+  }
+}
+@keyframes page-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}

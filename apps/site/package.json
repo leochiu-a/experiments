@@ -18,6 +18,7 @@
     "fold": "workspace:*",
     "home": "workspace:*",
     "inkwell": "workspace:*",
+    "lug": "workspace:*",
     "orbit": "workspace:*",
     "orlo": "workspace:*",
     "spare": "workspace:*",

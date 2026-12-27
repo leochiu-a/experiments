@@ -27,6 +27,7 @@ Live at [experiments.leochiu.com](https://experiments.leochiu.com).
 | `apps/wrack` | `/wrack/`: scroll lowers the sea and uncovers a story, oldest at the bottom | 3214 |
 | `apps/vanitas` | `/vanitas/`: release notes for six still lifes that burn into one another | 3216 |
 | `apps/float` | `/float/`: an island to drive round in a milk van, with things to knock over | 3217 |
+| `apps/lug` | `/lug/`: a removals firm of animals who walk everything over, along a road that is laid as you scroll | 3218 |
 | `apps/site` | all of the above, as the one Worker | 3200 (preview) |
 
 | [Contour](https://experiments.leochiu.com/contour/) | [The Fold](https://experiments.leochiu.com/fold/) |
@@ -46,6 +47,8 @@ Live at [experiments.leochiu.com](https://experiments.leochiu.com).
 | ![Orlo's first view: a terracotta saucer on a green cutting mat between garden tools, seen from above under the word ORLO](docs/screenshots/orlo.jpg) | ![Wrack part way through its first ebb: the words THE SEA LEFT. YOU STAYED. cut into pink sand, the upper ones full of water that mirrors the sky, the lower ones still under green water](docs/screenshots/wrack.jpg) |
 | [Vanitas](https://experiments.leochiu.com/vanitas/) | [Float](https://experiments.leochiu.com/float/) |
 | ![Vanitas's first view: oil-painted fruit hanging on strings over green hills around a framed card titled "The Still Life Edition", with a lime yo-yo below](docs/screenshots/vanitas.jpg) | ![Float's island: a blue milk van on orange paving behind the word FLOAT in thick white letters, with pink trees, grass and crates of bottles around it](docs/screenshots/float.jpg) |
+| [Lug](https://experiments.leochiu.com/lug/) | |
+| ![Lug's first view: a goose, a hare and a bear carrying a blue sofa with a sleeping black cat over their heads, on orange under the title "We walk it over"](docs/screenshots/lug.jpg) | |
 
 Every experiment carries the same bar at the bottom of the page (`packages/site-bar`): back to
 the index, its source on GitHub, and for a clone, a link to the original site.

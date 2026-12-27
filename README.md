@@ -29,6 +29,7 @@ Live at [experiments.leochiu.com](https://experiments.leochiu.com).
 | `apps/float` | `/float/`: an island to drive round in a milk van, with things to knock over | 3217 |
 | `apps/lug` | `/lug/`: a removals firm of animals who walk everything over, along a road that is laid as you scroll | 3218 |
 | `apps/whorl` | `/whorl/`: the home page of a racing snail, whose kit shows wherever the pointer has just been | 3219 |
+| `apps/snout` | `/snout/`: a comic about a mole who digs upwards, in matchboxes, on pages that keep moving | 3220 |
 | `apps/site` | all of the above, as the one Worker | 3200 (preview) |
 
 | [Contour](https://experiments.leochiu.com/contour/) | [The Fold](https://experiments.leochiu.com/fold/) |
@@ -50,6 +51,8 @@ Live at [experiments.leochiu.com](https://experiments.leochiu.com).
 | ![Vanitas's first view: oil-painted fruit hanging on strings over green hills around a framed card titled "The Still Life Edition", with a lime yo-yo below](docs/screenshots/vanitas.jpg) | ![Float's island: a blue milk van on orange paving behind the word FLOAT in thick white letters, with pink trees, grass and crates of bottles around it](docs/screenshots/float.jpg) |
 | [Lug](https://experiments.leochiu.com/lug/) | [Whorl](https://experiments.leochiu.com/whorl/) |
 | ![Lug's first view: a goose, a hare and a bear carrying a blue sofa with a sleeping black cat over their heads, on orange under the title "We walk it over"](docs/screenshots/lug.jpg) | ![Whorl's first view: a brown garden snail with amber eyes and a striped scarf; where the pointer passed he wears a pink helmet with a black visor](docs/screenshots/whorl.jpg) |
+| [Snout](https://experiments.leochiu.com/snout/) | |
+| ![Snout's first view: a mole with a pink star for a nose and a yellow hard hat, between a worm in a bowler hat and a green stag beetle, seen through an opening in the shape of a mole's hand](docs/screenshots/snout.jpg) | |
 
 Every experiment carries the same bar at the bottom of the page (`packages/site-bar`): back to
 the index, its source on GitHub, and for a clone, a link to the original site.

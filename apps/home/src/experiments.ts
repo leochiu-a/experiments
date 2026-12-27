@@ -10,6 +10,14 @@ export type Experiment = {
 
 export const EXPERIMENTS: Experiment[] = [
   {
+    path: "/snout/",
+    title: "Snout",
+    summary:
+      "A comic about a star-nosed mole who digs in the wrong direction. Pick a matchbox, turn seven pages by hand and press a panel to look closer: every drawing is code and never quite holds still.",
+    tools: "three.js · Canvas 2D ink · GLSL · GSAP",
+    poster: "/posters/snout.jpg",
+  },
+  {
     path: "/whorl/",
     title: "Whorl",
     summary:

@@ -1,7 +1,7 @@
 # Architecture of a motion site
 
 Contents: state on `<html>` · motion gating · islands and ownership · events between modules ·
-lifecycle contract · routes, intros and 404 · styles · client navigation that keeps state
+lifecycle contract · scene code and the Worker · routes, intros and 404 · styles · client navigation that keeps state
 
 ## State lives on `<html>`, set before first paint
 
@@ -71,6 +71,13 @@ function, or `null` for "cannot draw here" so the caller shows a message.
 - Pause when unseen: `IntersectionObserver` for "on screen", `document.hidden` for tab visibility.
 - Free big canvases explicitly (`canvas.width = canvas.height = 0`); call `loseContext()` on
   destroy. Mobile Safari keeps few WebGL contexts; leaking one breaks the next scene.
+
+## Scene code and the Worker
+
+`import("@/engine/main")` inside an effect never runs on the server and is packed for it all the same. On Cloudflare every app of
+this repository shares one Worker with a limit of 10 MB compressed; with a physics engine in it the bundle came to 8.9 MB. Start the
+effect with `if (import.meta.env.SSR) return;`: the build drops the import (2.3 MB down to 0.3 for that app). Measure after
+adding an app: `tar cf - -C apps/site/.cloudflare/output/v1/workers/default/bundle . | gzip -9 | wc -c`.
 
 ## Routes, intros and the 404 page
 

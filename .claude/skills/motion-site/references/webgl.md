@@ -117,7 +117,7 @@ Render the scene into an offscreen target whose alpha channel stores normalised 
   move), or ray-cast against simple proxies (spheres) on the CPU. Avoid `readPixels` per frame:
   it stalls the GPU.
 - Throwing/physics: a few spheres with velocity, gravity, damping and a cylinder/bowl collider in
-  JS is enough; a physics engine is overkill for ≤ 50 bodies.
+  JS is enough. Boxes that stack, topple or carry a vehicle need an engine however few they are: `drivable-worlds.md`.
 - Drag to throw: keep the last 80–120 ms of pointer samples; release velocity = displacement / time.
 - Hold to act: ease a 0..1 value towards 1 while the pointer is down and back when it is up, and drive
   the scene from that value. Set `user-select: none` on the section (a drag selects text otherwise) and

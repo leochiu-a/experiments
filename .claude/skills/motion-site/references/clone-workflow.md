@@ -90,6 +90,14 @@ Then the screenshots are the spec, and the scenes are built from your own code.
 - Compare your build at the same moment of the story, not at the same pixel offset. After the first
   pass, crop to details (faces, hands, line weight): whole-page sheets hide what looks wrong.
 
+When the original is a game or a world to walk through:
+
+- It may ignore Playwright's synthetic taps and clicks. Try Enter, then touches sent over the DevTools protocol
+  (`Input.dispatchTouchEvent`) before deciding that a capture is impossible.
+- Look for its own map or teleport and photograph each place from there; driving by timed keys does not repeat. Then record what
+  each kind of place *does*, and build one of each kind.
+- Read its help panel first: it lists the controls to compare. Anything that writes to a server others see stays untouched.
+
 ## 3. Convert markup mechanically
 
 `node <skill>/scripts/html-to-jsx.mjs page.main.html src/components/pages/page.tsx PageName`

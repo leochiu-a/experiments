@@ -65,3 +65,5 @@
 | "Feedback loop formed between Framebuffer and active Texture" while warming up programs | A freshly made target is still bound to the unit the samplers read | Bind a harmless texture to every unit first |
 | Page stays behind its loader for ever when a script fails | Only the script lifts the cover | A timer in the pre-paint script lifts it and turns motion off |
 | A gap between two sections shows the wrong picture | The last child's bottom margin collapsed out of its section | `display: flow-root` on sections whose place is measured |
+| Worker bundle grows by megabytes, though the scene only runs in the browser | A dynamic `import()` in an effect is still packed for the server | `if (import.meta.env.SSR) return;` before it (`architecture.md`) |
+| All values from a table or field are zero in one module and right in another | It is filled by whoever needs it first, and another module read it before | Fill it inside the function that reads it |

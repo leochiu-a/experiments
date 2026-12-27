@@ -8,7 +8,7 @@ place of its `<img>`. One shader language then covers the opening, the page chan
 is what makes a studio site feel like one thing. Evidence: `apps/flapjack/src/engine/gl/`.
 
 Use it when most pictures react. For one or two reacting pictures, lay a plane over each
-(`pictures-in-motion.md`).
+(`pictures-in-motion.md`). For a canvas that holds a landscape of its own and not the page's pictures, `one-sky.md`.
 
 ## The contract
 

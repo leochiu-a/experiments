@@ -113,3 +113,6 @@ same function as the `import()`: a guard inside a shared hook that is handed the
 When an effect hands something to the next page (a canvas snapshot thrown into a basket on the
 404), navigate client-side (`router.push`) — a full load (`location.href`) drops the hand-off. Keep
 the fallback path working too: after a hard reload the receiving page shows its default state.
+
+Code in the root that needs the new page's elements must be told by the page: a hook in each page's own effect
+(`useArrival` in `apps/dollop/src/engine/use-tour.ts`). `useLocation` changes before the old page has left the document.

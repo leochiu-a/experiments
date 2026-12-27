@@ -60,7 +60,7 @@ under SwiftShader.
    trigger them), clicks, keyboard. Assert root attributes and the URL after each step.
 
 8. **Readability over pictures**: `node <skill>/scripts/readable.mjs <url> --ready '<js>'`, at both widths, with motion on and off
-   (needs `sharp`). With line reveals give `--wait 2500`. Text that a later picture slides over is reported too: look, then `--skip` it. Fix what repeats from stop to stop; a word caught for a moment by a passing edge is not worth a grey page. When the
+   (needs `sharp`). With line reveals give `--wait 2500`. Skip visually hidden text (`--skip .unseen`): it is measured where nobody sees it. Text that a later picture slides over is reported too: look, then `--skip` it. Fix what repeats from stop to stop; a word caught for a moment by a passing edge is not worth a grey page. When the
    words are hidden and shown by a scene rather than lying on it, write a check for that scene (`scene-under-text.md`).
 
 ## States to cover

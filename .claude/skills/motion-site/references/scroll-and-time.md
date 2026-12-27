@@ -194,6 +194,7 @@ Router `defaultViewTransition`. Overlays and WebGL are for changes where an obje
 - To cover the window with a mark of the site's own instead: a spiral drawn as one stroke, so wide that its turns touch
   (`apps/whorl/src/lib/spiral.ts`, `engine/cover.ts`). Its dash winds up, the route changes, and it unwinds from the middle; the
   loader opens the same way. Length grows with the square of the radius, so `power1.in` moves the edge evenly.
+- When both pages are places in one live scene, keep the canvas in the root and fly there (`one-sky.md`).
 - None of it with reduced motion. To look at it, slow it down over CDP (`Animation.setPlaybackRate`, 0.1).
 
 ## Viewport units

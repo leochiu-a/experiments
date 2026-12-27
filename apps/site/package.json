@@ -27,6 +27,7 @@
     "thread": "workspace:*",
     "umbel": "workspace:*",
     "vanitas": "workspace:*",
+    "whorl": "workspace:*",
     "wrack": "workspace:*"
   },
   "devDependencies": {

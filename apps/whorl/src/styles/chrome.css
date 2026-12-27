@@ -1,0 +1,400 @@
+.contours {
+  position: fixed;
+  inset: 0;
+  height: 100lvh;
+  pointer-events: none;
+}
+.contours canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The cover: a flat colour while loading, a coil whenever it opens or closes. */
+.cover {
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  display: none;
+}
+html[data-loading] .cover,
+html[data-covered] .cover {
+  display: block;
+}
+.cover[data-cover="full"] {
+  background: var(--pink);
+}
+.cover__coil {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--pink);
+  stroke-linecap: round;
+}
+.cover__coil path,
+.cover__mark path {
+  stroke-dasharray: 1000 1200;
+}
+.cover__mark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 84px;
+  translate: -50% -50%;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4.6;
+  stroke-linecap: round;
+  overflow: visible;
+}
+.cover__mark path {
+  stroke-dashoffset: 920;
+}
+.cover__count {
+  position: absolute;
+  inset: auto 0 34px;
+  color: var(--ink);
+  text-align: center;
+  font: 700 13px / 1 var(--sans);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.bar {
+  position: fixed;
+  z-index: 40;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: calc(14 * var(--u)) var(--edge);
+  transition:
+    transform 0.45s var(--out),
+    background-color 0.3s,
+    color 0.3s;
+  color: var(--text);
+}
+.bar[data-on="paper"] {
+  --ground: var(--paper);
+  --text: var(--ink);
+}
+.bar[data-on="moss"] {
+  --ground: var(--moss);
+  --text: var(--paper);
+}
+.bar[data-on="ink"] {
+  --ground: var(--ink);
+  --text: var(--paper);
+}
+.bar[data-solid] {
+  background: var(--ground);
+}
+.bar[data-away]:not(:has(:focus-visible)) {
+  transform: translateY(-101%);
+}
+.bar__name {
+  display: grid;
+  margin-right: auto;
+  font: 760 max(21px, calc(24 * var(--u))) / 0.84 var(--sans);
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+.bar__pill,
+.burger {
+  display: grid;
+  place-items: center;
+  height: 46px;
+  border-radius: 7px;
+}
+.bar__pill {
+  padding: 0 18px;
+  background: var(--pink);
+  color: var(--ink);
+  font: 720 14px / 1 var(--sans);
+  text-transform: uppercase;
+}
+.burger {
+  position: relative;
+  width: 48px;
+  border: 1.5px solid currentColor;
+}
+.burger i {
+  position: absolute;
+  left: 15px;
+  top: 21px;
+  width: 16px;
+  height: 1.8px;
+  background: currentColor;
+  transition: transform 0.4s var(--out);
+}
+.burger i:first-child {
+  transform: translate(3px, -3px) scaleX(0.7);
+}
+.burger i:last-child {
+  transform: translate(-3px, 3px) scaleX(0.7);
+}
+@media (hover: hover) {
+  .burger:hover i {
+    transform: none;
+  }
+}
+
+/* The menu comes down as a sheet with a round lower edge. */
+.menu {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  background: var(--moss);
+  color: var(--paper);
+  clip-path: ellipse(90% 0% at 50% 0%);
+  transition: clip-path 0.55s var(--in-out);
+}
+.menu::backdrop {
+  background: none;
+}
+.menu[open] {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+.menu[data-open] {
+  clip-path: ellipse(90% 150% at 50% 0%);
+}
+@starting-style {
+  .menu[data-open] {
+    clip-path: ellipse(90% 0% at 50% 0%);
+  }
+}
+.menu > .burger {
+  position: absolute;
+  right: var(--edge);
+  top: calc(14 * var(--u));
+  border-color: transparent;
+  background: var(--pink);
+  color: var(--ink);
+}
+.menu > .burger i:first-child {
+  transform: rotate(45deg);
+}
+.menu > .burger i:last-child {
+  transform: rotate(-45deg);
+}
+.menu__pictures {
+  display: grid;
+  grid-template-columns: repeat(2, min(21vw, 34svh));
+  gap: calc(40 * var(--u));
+  padding-left: calc(50 * var(--u));
+}
+.menu__pictures .duo {
+  aspect-ratio: 0.93;
+  transition: transform 0.6s var(--out);
+}
+.menu__pictures .duo:nth-child(2n) {
+  transform: translateY(-14px);
+}
+.menu__pictures .duo[data-lit] {
+  transform: translateY(-8px) scale(1.03);
+}
+.menu__pictures img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.menu nav {
+  display: grid;
+  justify-items: center;
+  gap: 26px;
+  text-align: center;
+}
+.menu nav li a {
+  display: block;
+  padding: 0.04em 0.3em;
+  font: 720 min(calc(64 * var(--u)), 10svh) / 1 var(--sans);
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  transition: color 0.25s;
+}
+.menu nav li a:is(:hover, :focus-visible) {
+  color: var(--blush);
+}
+.menu nav p {
+  color: var(--moss-soft);
+}
+
+.foot {
+  position: relative;
+  padding: calc(260 * var(--u)) var(--edge) 0;
+  background: linear-gradient(transparent, var(--pink) 62%) !important;
+  color: var(--ink);
+}
+.foot__panel {
+  --notch: 26vw;
+  position: relative;
+  display: grid;
+  grid-template: "title title title" auto "pages otis words" auto "row row row" auto / 1fr 1.1fr 1fr;
+  padding: calc(90 * var(--u)) 0 0;
+  border-radius: 14px;
+  overflow: clip;
+}
+/* A raised piece in the middle of the upper edge, as on a folder. */
+.foot::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(260 * var(--u) - 2.4vw + 1px);
+  width: 28vw;
+  height: 2.4vw;
+  translate: -50%;
+  background: var(--moss);
+  clip-path: polygon(16% 0, 84% 0, 100% 100%, 0 100%);
+}
+.foot__panel h2 {
+  grid-area: title;
+  z-index: 1;
+  text-align: center;
+}
+.foot__panel h2 > * {
+  display: inline;
+}
+.foot__panel h3 {
+  margin-bottom: 14px;
+  color: var(--moss-soft);
+  font: 500 var(--t-small) / 1.2 var(--sans);
+}
+.foot__links {
+  grid-area: pages;
+  align-self: center;
+  text-align: center;
+}
+.foot__links a {
+  display: inline-block;
+  padding: 0.16em 0.4em;
+  font: 720 max(20px, calc(23 * var(--u))) / 1.05 var(--sans);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.foot__links a:hover {
+  color: var(--blush);
+}
+.foot__words {
+  grid-area: words;
+  align-self: center;
+  justify-self: center;
+  max-width: 15em;
+  text-align: center;
+}
+.foot__otis {
+  grid-area: otis;
+  z-index: 1;
+  margin: calc(20 * var(--u)) 0 0;
+  overflow: clip;
+}
+.foot__otis img {
+  width: 100%;
+}
+.foot .friends {
+  grid-area: row;
+  z-index: 2;
+  background: var(--moss);
+  color: var(--moss-soft);
+}
+.foot__small {
+  padding: 20px 0 96px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.friends {
+  overflow: hidden;
+  padding: calc(30 * var(--u)) 0;
+}
+.friends__belt,
+.friends__belt ul {
+  display: flex;
+  width: max-content;
+}
+.friends li {
+  padding: 0 calc(38 * var(--u));
+  font: 640 max(18px, calc(23 * var(--u))) / 1.1 var(--sans);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.friends li:nth-child(3n + 2) {
+  font: 400 max(20px, calc(26 * var(--u))) / 1 var(--serif);
+}
+.friends li:nth-child(4n + 3) {
+  font-stretch: 125%;
+  text-transform: uppercase;
+}
+.friends li:nth-child(4n) {
+  font-stretch: 62%;
+  text-transform: uppercase;
+}
+html[data-motion="off"] .friends__belt {
+  width: auto;
+}
+html[data-motion="off"] .friends__belt ul {
+  flex-wrap: wrap;
+  justify-content: center;
+  width: auto;
+  row-gap: 14px;
+}
+html[data-motion="off"] .friends__belt div {
+  display: none;
+}
+
+@media (max-width: 999.98px) {
+  .bar {
+    padding-block: 12px;
+  }
+  .menu[open] {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 40px;
+    padding: 84px 0 40px;
+  }
+  .menu > .burger {
+    top: 12px;
+  }
+  .menu__pictures {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    padding: 0 var(--edge);
+  }
+  .menu nav li a {
+    font-size: clamp(38px, 11vw, 64px);
+  }
+  .foot {
+    padding-top: 180px;
+  }
+  .foot::before {
+    top: calc(180px - 15px);
+    width: 44vw;
+    height: 16px;
+  }
+  .foot__panel {
+    grid-template: "row row" auto "pages words" auto "title title" auto "otis otis" auto / 1fr 1fr;
+    gap: 36px 0;
+    padding-top: 30px;
+  }
+  .foot__links,
+  .foot__words {
+    align-self: start;
+    padding: 0 12px;
+  }
+  .foot__otis {
+    margin: -10px 4% 0;
+  }
+  .foot__small {
+    padding-inline: 10px;
+  }
+}

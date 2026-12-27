@@ -1,0 +1,297 @@
+:root {
+  --ink: #101a17;
+  --moss: #12312a;
+  --moss-soft: #a9c4b6;
+  --paper: #f3f1e8;
+  --pink: #ff6db4;
+  --blush: #ffa3cf;
+  /* One unit of the 1440 px drawing. It grows with the window up to 1800 px. */
+  --u: calc(min(100vw, 1800px) / 1440);
+  --edge: calc(28 * var(--u));
+  --t-huge: calc(98 * var(--u));
+  --t-title: calc(62 * var(--u));
+  --t-lead: calc(24 * var(--u));
+  --t-text: max(16px, calc(18 * var(--u)));
+  --t-small: max(13px, calc(13 * var(--u)));
+  --out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --in-out: cubic-bezier(0.7, 0, 0.2, 1);
+  --sans: "Archivo Variable", system-ui, sans-serif;
+  --serif: "Elsie", "Bodoni 72", serif;
+}
+@media (max-width: 999.98px) {
+  :root {
+    --edge: 16px;
+    --t-huge: clamp(42px, 12.2vw, 96px);
+    --t-title: clamp(36px, 10vw, 72px);
+    --t-lead: 21px;
+  }
+}
+
+/* The ground is one colour for the whole window (engine/use-page.ts). Words and lines take theirs from it. */
+html,
+html[data-ground="paper"],
+[data-tone="paper"] {
+  --ground: var(--paper);
+  --text: var(--ink);
+  --soft-text: var(--moss);
+  --line: rgb(18 49 42 / 0.25);
+  --mark: var(--moss);
+}
+html[data-ground="moss"],
+[data-tone="moss"] {
+  --ground: var(--moss);
+  --text: var(--paper);
+  --soft-text: var(--blush);
+  --line: rgb(243 241 232 / 0.25);
+  --mark: var(--pink);
+}
+html[data-ground="ink"],
+[data-tone="ink"] {
+  --ground: var(--ink);
+  --text: var(--paper);
+  --soft-text: var(--blush);
+  --line: rgb(243 241 232 / 0.25);
+  --mark: var(--pink);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  background: var(--ground);
+  transition: background-color 0.5s;
+  font: 450 var(--t-text) / 1.35 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 90px;
+}
+html[data-loading],
+html[data-covered],
+html[data-menu] {
+  overflow: hidden;
+}
+body {
+  color: var(--text);
+}
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd,
+figure,
+blockquote {
+  margin: 0;
+  padding: 0;
+}
+ul {
+  list-style: none;
+}
+main {
+  position: relative;
+  z-index: 1;
+  overflow-x: clip;
+}
+[data-tone] {
+  color: var(--text);
+}
+[data-tone]:not(.wide) {
+  background: var(--ground);
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Two voices: a grotesk that states and a serif that lingers. */
+.huge,
+.title {
+  font: 720 var(--t-huge) / 0.93 var(--sans);
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.title {
+  font-size: var(--t-title);
+}
+.title > *,
+h2.huge > * {
+  display: block;
+}
+em {
+  font-family: var(--serif);
+  font-style: normal;
+  font-weight: 400;
+}
+.huge em,
+.title em {
+  color: var(--soft-text);
+  letter-spacing: -0.02em;
+}
+.soft {
+  font: 400 var(--t-lead) / 1.2 var(--serif);
+  text-wrap: balance;
+}
+.eyebrow {
+  font: 700 var(--t-small) / 1.2 var(--sans);
+  text-transform: uppercase;
+}
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  padding: 0 var(--edge);
+}
+.split p {
+  max-width: 24em;
+  color: color-mix(in srgb, var(--text) 80%, transparent);
+}
+.line {
+  will-change: clip-path;
+}
+.marker {
+  position: absolute;
+  inset: 4% -1px 0 0;
+  background: var(--mark);
+  transform-origin: right;
+}
+
+.mark {
+  width: calc(46 * var(--u));
+  min-width: 34px;
+  aspect-ratio: 1;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4.6;
+  stroke-linecap: round;
+  overflow: visible;
+}
+.trail {
+  display: block;
+  fill: none;
+  stroke: var(--pink);
+  stroke-linecap: round;
+  overflow: visible;
+}
+html[data-motion="on"] :is([data-lay], [data-sign]) {
+  stroke-dasharray: 1000 1200;
+}
+
+/* A photograph in one ink until somebody looks at it. */
+.duo {
+  position: relative;
+  display: block;
+  background: #5d7a6c;
+}
+.duo img {
+  mix-blend-mode: luminosity;
+  opacity: 0.72;
+  transition: opacity 0.4s;
+}
+.duo[data-lit] img,
+.duo:hover img {
+  mix-blend-mode: normal;
+  opacity: 1;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9em;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 6px;
+  background: var(--pink);
+  color: var(--ink);
+  font: 720 var(--t-small) / 1 var(--sans);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.btn svg {
+  width: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  transition: transform 0.5s var(--out);
+}
+.btn--icon {
+  justify-content: center;
+  width: 44px;
+  padding: 0;
+  font-size: 18px;
+  transition: border-radius 0.4s var(--out);
+}
+/* The words roll up and the same words come after them. */
+.btn__roll {
+  position: relative;
+  overflow: hidden;
+  padding: 0.2em 0;
+}
+.btn__roll > span {
+  display: block;
+  transition: transform 0.5s var(--in-out);
+}
+.btn__roll::after {
+  content: attr(data-text) / "";
+  position: absolute;
+  left: 0;
+  top: 0.2em;
+  transform: translateY(150%);
+  transition: transform 0.5s var(--in-out);
+}
+@media (hover: hover) {
+  .btn:hover .btn__roll > span {
+    transform: translateY(-150%);
+  }
+  .btn:hover .btn__roll::after {
+    transform: none;
+  }
+  .btn:hover svg {
+    transform: translateX(4px);
+  }
+}
+
+@media (max-width: 999.98px) {
+  .split {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -10,6 +10,14 @@ export type Experiment = {
 
 export const EXPERIMENTS: Experiment[] = [
   {
+    path: "/whorl/",
+    title: "Whorl",
+    summary:
+      "Otis is a garden snail who races along walls, two metres at a time. Rub him with the pointer to see his helmet, look through his twelve painted shells, and count the days to the Egg Cup.",
+    tools: "WebGL2 · GSAP · Lenis · Blender",
+    poster: "/posters/whorl.jpg",
+  },
+  {
     path: "/lug/",
     title: "Lug",
     summary:

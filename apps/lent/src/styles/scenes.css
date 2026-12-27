@@ -425,7 +425,8 @@ html[data-motion="on"] {
     margin: 0 0 -28px -46px;
   }
   .chairs .hands > p:last-child {
-    padding-top: 34px;
+    margin-top: 42px;
+    padding-top: 0;
   }
 
   .doors {

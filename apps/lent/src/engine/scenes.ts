@@ -36,11 +36,14 @@ function painting(scene: HTMLElement, { width: W, height: H }: Size, focus: numb
   const from = { x: figure.offsetLeft, y: figure.offsetTop, w: figure.offsetWidth };
   const wide = Math.max(W, H * ratio);
   picture.style.width = `${wide}px`;
-  return (open: number, down: number) => {
+  const end = Number(scene.style.getPropertyValue("--windows")) - 1;
+  return (u: number, open: number, down: number) => {
     const x = lerp(0, -(wide - W) * focus - from.x, open);
     const y = lerp(0, -(wide / ratio - H) * down - from.y, open);
     put(picture, `translate(${x}px, ${y}px) scale(${lerp(from.w / wide, 1, open)})`);
-    put(caption, "", 1 - ease(0, 0.12, open));
+    // The caption keeps away from the bar at the foot as it comes and from the header as it goes.
+    const here = ease(-0.25, -0.05, u) * (1 - ease(end + 0.1, end + 0.3, u));
+    put(caption, "", here * (1 - ease(0, 0.12, open)));
   };
 }
 
@@ -57,7 +60,7 @@ const pot: Make = (scene, size) => {
   const open = (u: number) => ease(9.4, 10.4, u) * (1 - ease(17.75, 18.5, u));
   return {
     at(u) {
-      show(open(u), lerp(0.3, 0.62, ease(14.8, 17.6, u)));
+      show(u, open(u), lerp(0.3, 0.62, ease(14.8, 17.6, u)));
       const n = clamp(u / 1.04, 0, LIFE.length - 1);
       const i = Math.min(Math.floor(n), LIFE.length - 2);
       const year = lerp(LIFE[i].year, LIFE[i + 1].year, ease(0.7, 1, n - i));
@@ -88,13 +91,17 @@ const hands: Make = (scene, { height: H }) => {
   const [from, picture, to] = [...box.children] as HTMLElement[];
   const texts = scene.querySelectorAll(".middle [data-cue]").length;
   const s = texts * 1.5 - 0.2;
-  // When the stage lets go, the name fades before it gets to the header.
+  // When the stage lets go, the names fade before they get to the header.
   const end = Number(scene.style.getPropertyValue("--windows")) - 1;
   return {
     at(u) {
       put(picture, `translateY(${(1 - ease(s, s + 0.8, u)) * H}px)`, u < s ? 0 : 1);
       const change = ease(s + 1.1, s + 2.2, u);
-      put(from, `scale(${lerp(1, 0.36, change)})`, ease(s + 0.35, s + 0.8, u));
+      put(
+        from,
+        `scale(${lerp(1, 0.36, change)})`,
+        ease(s + 0.35, s + 0.8, u) * (1 - ease(end + 0.05, end + 0.2, u)),
+      );
       put(
         to,
         `scale(${lerp(0.36, 1, change)})`,
@@ -106,6 +113,8 @@ const hands: Make = (scene, { height: H }) => {
 
 const dealers: Make = (scene, { width: W, height: H }) => {
   const [first, second] = [...one(scene, "[data-doors]").children] as HTMLElement[];
+  const captions = scene.querySelectorAll<HTMLElement>("figcaption");
+  const end = Number(scene.style.getPropertyValue("--windows")) - 1;
   const sides = [...one(scene, "[data-sides]").children] as HTMLElement[];
   return {
     at(u) {
@@ -114,6 +123,7 @@ const dealers: Make = (scene, { width: W, height: H }) => {
       const half = (second.offsetLeft - first.offsetLeft) / 2;
       put(first, `translate(${(1 - pair) * half}px, ${rise * H}px)`, u < 0.9 ? 0 : 1);
       put(second, `translateX(${(1 - pair) * (W / 2)}px)`, ease(0.15, 0.7, pair));
+      for (const el of captions) put(el, "", 1 - ease(end + 0.08, end + 0.25, u));
       sides.forEach((el, i) => {
         const drift = (1.9 - u) * (40 + i * 26);
         const out = pair * W * 0.2 * (i % 2 ? 1 : -1);
@@ -131,14 +141,13 @@ const barrow: Make = (scene, size) => {
   const owners = [...scene.querySelectorAll<HTMLElement>("[data-owner]")];
   const nobody = one(scene, "[data-nobody]");
   const names = [...one(scene, "[data-passing]").children] as HTMLElement[];
-  // On a phone the names pass over the picture, which steps back for them, and end below the header.
+  // The names are gone before they get to the header. On a phone they pass over the picture, which steps back for them.
   const small = W < 1000;
-  const up = small ? 0.24 : 0.5;
   const caption = one(scene, "figcaption");
   const open = (u: number) => ease(7.7, 8.6, u) * (1 - ease(11.05, 11.85, u));
   return {
     at(u) {
-      show(open(u), lerp(0.62, 0.9, ease(8.6, 11, u)));
+      show(u, open(u), lerp(0.62, 0.9, ease(8.6, 11, u)));
       for (const owner of owners)
         put(
           owner,
@@ -147,7 +156,7 @@ const barrow: Make = (scene, size) => {
         );
       names.forEach((el, i) => {
         const y = 1.9 + i * 0.5 - u;
-        put(el, `translateY(${y * H * 0.62}px)`, 1 - (y > 0 ? ease(0.5, 0.72, y) : ease(up, up + 0.16, -y)));
+        put(el, `translateY(${y * H * 0.62}px)`, 1 - (y > 0 ? ease(0.5, 0.72, y) : ease(0.2, 0.34, -y)));
       });
       put(nobody, `translateX(${lerp(W, -W * 1.05, clamp((u - 4.9) / 2.6))}px)`, u > 4.9 && u < 7.5 ? 1 : 0);
       if (small) {

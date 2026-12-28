@@ -127,8 +127,11 @@
 .desk__hole {
   container-type: inline-size;
 }
+/* A name longer than its place covers the line instead of being struck through. */
 .labels li {
-  height: 4.03cqh;
+  width: max-content;
+  padding-inline: 2px;
+  background: #ded9d3;
   height: calc(17 / 422 * 100cqw * 422 / 716);
   white-space: pre;
 }

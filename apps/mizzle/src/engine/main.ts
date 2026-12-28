@@ -28,14 +28,15 @@ export function start(stage: HTMLElement): (() => void) | null {
   const root = document.documentElement;
   const screen = $("screen");
 
-  // Asked first, because three.js writes an error to the console when it finds out by itself.
-  if (!document.createElement("canvas").getContext("webgl2")) return null;
-  let renderer: THREE.WebGLRenderer;
-  try {
-    renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
-  } catch {
-    return null;
-  }
+  // Asked for here, because three.js writes an error to the console when it gets none.
+  const canvas = document.createElement("canvas");
+  const context = canvas.getContext("webgl2", {
+    alpha: false,
+    antialias: true,
+    powerPreference: "high-performance",
+  });
+  if (!context) return null;
+  const renderer = new THREE.WebGLRenderer({ canvas, context });
   renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
   renderer.autoClear = false;
   renderer.domElement.setAttribute("aria-hidden", "true");
@@ -200,7 +201,9 @@ export function start(stage: HTMLElement): (() => void) | null {
       tag.style.opacity = String(shown);
       if (shown > 0) {
         part.getWorldPosition(world);
-        tag.style.transform = `translate(${(world.x / (w / h) + 0.5) * w}px, ${(0.5 - world.y) * h - (radius(w, h) * pose.size * (slim ? 0.52 : 0.76) + 12)}px) translate(-50%, -50%)`;
+        // The whole label stays in the window, also when its part leaves.
+        const half = tag.offsetWidth / 2 + 4;
+        tag.style.transform = `translate(${Math.min(w - half, Math.max(half, (world.x / (w / h) + 0.5) * w))}px, ${(0.5 - world.y) * h - (radius(w, h) * pose.size * (slim ? 0.52 : 0.76) + 12)}px) translate(-50%, -50%)`;
       }
       // No longer in the machine: its square in the panel goes out.
       const gone = String(1 - 0.75 * ease(0.1, 0.4, out));

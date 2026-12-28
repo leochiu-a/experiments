@@ -75,7 +75,7 @@ function, or `null` for "cannot draw here" so the caller shows a message.
 ## Scene code and the Worker
 
 `import("@/engine/main")` inside an effect never runs on the server and is packed for it all the same. On Cloudflare every app of
-this repository shares one Worker, limited to 64 MiB before compression; with 21 apps it holds 36 MB. An app costs about
+this repository shares one Worker, limited to 64 MiB before compression; with 24 apps it holds 39 MB. An app costs about
 0.8 MB for its server runtime before its own code, and a scene with three.js in it 1 to 2 MB more. Start the effect with
 `if (import.meta.env.SSR) return;`: the build drops the import. The line must stand in the
 same function as the `import()`: a guard inside a shared hook that is handed the function drops nothing (1.4 MB in `apps/snout`). Measure after adding an app:

@@ -1,6 +1,6 @@
 # 3D that looks drawn: ink, woodcut, comic
 
-Contents: the recipe · lines that keep their weight · light to line · outlines · hand-drawn frames ·
+Contents: the recipe · lines that keep their weight · light to line · outlines · edges and hulls · hand-drawn frames ·
 faces · colour · checking it
 
 For 3D scenes that must read as pen, woodcut or comic. For a comic drawn flat, page by page, use
@@ -41,6 +41,20 @@ Write view normal, object id and depth to a half-float buffer. Draw a line where
 normal turns sharply, or depth bends (second difference divided by depth: a plain depth difference
 draws false lines on floors seen at a shallow angle). Give objects different ids if they need a line
 between them, and the same id if they should merge. Backdrops get id 0.
+
+## Edges and hulls: a machine, no composite pass
+
+For hard-edged things (machines, packs, buildings) three draws per part are enough, and one uniform turns the same model from a dark
+object into a pencil drawing on paper (`apps/mizzle/src/engine/machine.ts`):
+
+1. Fill in two or three flat tones by thresholds on the light, with `polygonOffset` so that lines lie on top. On paper the fill has the
+   paper's colour: it hides the lines behind it.
+2. A hull: the same mesh, `BackSide`, pushed out in screen space by a fixed number of pixels. Push along the mean normal of all faces
+   that meet in a point, stored as an attribute; with the face normals the outline has gaps at corners.
+3. `EdgesGeometry` as `LineSegments2`: lines of a set width in pixels, which plain WebGL lines do not have.
+
+The hull needs every body to know its outside. A lathe whose profile runs the other way is inside out and its hull covers the fill; test
+the sign of the volume and swap two corners. Thin the lines for phones and for a small picture, or it turns black.
 
 ## Hand-drawn frames
 

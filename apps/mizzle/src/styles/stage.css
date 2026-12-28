@@ -1,0 +1,530 @@
+/* First the plain page: everything in the flow, with still pictures. Then what the pinned stage changes. */
+.moving,
+.canvas,
+.winding {
+  display: none;
+}
+.hero,
+.plan,
+.weight,
+.after {
+  padding: 0 var(--edge);
+}
+/* The desk lies under the texts of the stage, so it comes first in the markup; on the plain page it is third. */
+.screen {
+  display: flex;
+  flex-direction: column;
+}
+.screen > * {
+  order: 3;
+}
+.screen > .hero,
+.screen > .plan {
+  order: 0;
+}
+.screen > .desk {
+  order: 1;
+}
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 32px 48px;
+  align-items: center;
+  min-height: 100svh;
+  padding-top: 96px;
+  padding-bottom: 96px;
+}
+.hero .still {
+  grid-column: 2;
+  grid-row: 1 / 4;
+}
+.hero h1 {
+  font-size: clamp(40px, 4.3vw, 66px);
+  line-height: 1.02;
+}
+.hero__words p {
+  margin-top: 20px;
+  color: #c4beb5;
+  font-size: 18px;
+}
+.hero__note {
+  color: var(--soft);
+  font: 500 13px / 1.5 var(--mono);
+}
+.plan {
+  text-align: center;
+}
+.plan h2,
+.weight h2,
+.after h2 {
+  font-size: clamp(34px, 3.9vw, 56px);
+  line-height: 1.06;
+}
+.plan p,
+.weight__words p,
+.after p {
+  margin-top: 14px;
+  color: #c4beb5;
+  font-size: 18px;
+}
+.weathers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 96px 64px;
+  padding: 128px var(--edge);
+}
+.weather {
+  display: grid;
+  gap: 28px;
+  align-content: start;
+}
+.weather .still {
+  order: -1;
+  width: min(100%, 460px);
+}
+.weather h2 {
+  color: var(--c);
+  font-size: clamp(33px, 3.1vw, 46px);
+  line-height: 1.02;
+}
+.weather h2 span {
+  display: inline-block;
+}
+.weather__words > p {
+  margin-top: 16px;
+  color: #dcd7ce;
+}
+.weather ul {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #57524c;
+}
+.weather li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 3px 0;
+  color: #c4beb5;
+  font: 500 13px / 1.5 var(--mono);
+}
+.weather li .arrow {
+  width: 12px;
+  color: var(--c);
+}
+.weather__card,
+.scales {
+  border-radius: 9px;
+  background: var(--panel);
+}
+.weather__card {
+  padding: 16px 18px;
+}
+.card__name {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  color: var(--soft);
+  font: 500 12.5px / 1.4 var(--mono);
+}
+.card__name span {
+  color: var(--c);
+}
+.recipe {
+  color: #dcd7ce;
+  font: 450 13px / 1.65 var(--mono);
+  white-space: pre-wrap;
+}
+.recipe b {
+  color: var(--c);
+  font-weight: 500;
+}
+.scales {
+  padding: 16px;
+}
+.scales__sum {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+}
+.scales__sum b {
+  color: #cfc9c0;
+  font: 500 15px / 1.6 var(--mono);
+}
+.scales__bar {
+  display: flex;
+  height: 12px;
+  margin: 12px 0 14px;
+  border-radius: 4px;
+  background: #35322f;
+  overflow: hidden;
+}
+.scales__bar i {
+  flex: 1 1 0;
+}
+.scales ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px 10px;
+}
+.scales li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: #cfc9c0;
+  font-size: 14px;
+}
+.scales li::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c);
+}
+.weight {
+  display: grid;
+  gap: 40px;
+  padding-bottom: 128px;
+}
+.weight .still {
+  width: 100%;
+  border-radius: 9px;
+}
+@media (max-width: 899.98px) {
+  .hero,
+  .weathers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero .still {
+    grid-column: 1;
+    grid-row: 2;
+  }
+}
+
+/* The pinned stage. */
+[data-motion="on"] {
+  .still {
+    display: none;
+  }
+  .canvas,
+  .moving,
+  .winding {
+    display: block;
+  }
+  .button.moving {
+    display: inline-flex;
+  }
+  .stage {
+    height: calc(var(--stage) * 100lvh);
+  }
+  .screen {
+    display: block;
+    position: sticky;
+    top: 0;
+    height: 100lvh;
+    overflow: clip;
+  }
+  .canvas {
+    position: absolute;
+    inset: 0;
+  }
+  .canvas canvas {
+    display: block;
+  }
+  .hero,
+  .plan,
+  .weathers,
+  .weight,
+  .after {
+    display: contents;
+  }
+  /* The parts lie over each other for the whole story: only what stands in them takes the pointer. */
+  [data-cue] {
+    pointer-events: none;
+  }
+  [data-cue] :is(a, button) {
+    pointer-events: auto;
+  }
+  [data-away],
+  [data-away] :is(a, button) {
+    visibility: hidden;
+  }
+
+  .hero {
+    position: absolute;
+    inset: 0;
+    display: block;
+    min-height: 0;
+    padding: 0;
+  }
+  .hero__words {
+    position: absolute;
+    top: 16svh;
+    left: var(--edge);
+    width: 306px;
+  }
+  .hero__foot {
+    position: absolute;
+    bottom: calc(100lvh - 100svh + 104px);
+    left: var(--edge);
+    display: flex;
+    gap: 12px;
+  }
+  .hero__foot .button {
+    min-width: 0;
+  }
+  .hero__foot [data-glass-next] {
+    min-width: 200px;
+  }
+  .hero__note {
+    position: absolute;
+    right: var(--edge);
+    bottom: calc(100lvh - 100svh + 64px);
+    text-align: right;
+  }
+  .plan {
+    position: absolute;
+    inset: 0 0 auto;
+    display: block;
+    padding-top: calc(3.5svh + 46px);
+  }
+  .dock {
+    position: absolute;
+    bottom: calc(100lvh - 100svh + 20px);
+    left: 50%;
+    display: flex;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 12px;
+    background: #1a1917;
+    transform: translateX(-50%);
+  }
+  .weather {
+    display: contents;
+  }
+  .weather__words,
+  .weight__words,
+  .after {
+    position: absolute;
+    top: 14svh;
+    left: var(--edge);
+    display: block;
+    width: 280px;
+    padding: 0;
+    transform: translateY(calc(var(--rise, 0) * 52svh));
+  }
+  .weight__words {
+    width: 330px;
+  }
+  .after h2 {
+    font-size: clamp(33px, 3.1vw, 46px);
+  }
+  .weather__words > p {
+    font-size: 16.5px;
+  }
+  .weather__card,
+  .scales {
+    position: absolute;
+    right: var(--edge);
+    bottom: calc(100lvh - 100svh + 120px);
+    width: 280px;
+  }
+  .ruler {
+    position: absolute;
+    right: var(--edge);
+    bottom: calc(100lvh - 100svh + 64px);
+    width: 280px;
+    height: 42px;
+    padding: 0 16px;
+    border-radius: 9px;
+    background: var(--panel);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .ruler::before {
+    content: "";
+    position: absolute;
+    inset: 15px 16px;
+    background:
+      repeating-linear-gradient(90deg, #d6d0c7 0 1px, transparent 1px calc((100% - 1px) / 13)),
+      repeating-linear-gradient(90deg, #6b665f 0 1px, transparent 1px calc((100% - 1px) / 65));
+  }
+  .ruler i {
+    position: absolute;
+    top: 13px;
+    bottom: 13px;
+    left: calc(15px + var(--at, 0) * (100% - 32px));
+    width: 3px;
+    background: var(--red);
+  }
+  .winding {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(85svh, 100vw);
+    opacity: 0;
+    transform: translate(-50%, -46%);
+    transition: opacity 0.4s;
+  }
+  .winding circle {
+    stroke-width: 2.4;
+    stroke-linecap: butt;
+    animation: wind 0.4s calc(var(--i) * 0.22s) linear forwards;
+  }
+  .tags {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .tags span {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    gap: 7px;
+    align-items: center;
+    color: #2b2826;
+    font: 550 12.5px / 1.3 var(--mono);
+    padding: 3px 7px;
+    border-radius: 4px;
+    background: #ded9d3;
+    white-space: nowrap;
+    opacity: 0;
+  }
+  .tags span::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--c);
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25);
+  }
+}
+@keyframes wind {
+  to {
+    stroke-dasharray: 96 704;
+  }
+}
+[data-motion="on"][data-loading] .winding {
+  opacity: 1;
+}
+[data-motion="on"]:not([data-desk], [data-loading]) .stage:has(.hero[data-away]) .ruler {
+  opacity: 1;
+}
+[data-motion="on"][data-paper] :is(.weight__words, .weight__words p) {
+  color: #2b2826;
+}
+/* Not wide enough for the site's bar beside the cards: the cards stand above it. */
+@media (min-width: 900px) and (max-width: 1239.98px) {
+  [data-motion="on"] {
+    .hero__note,
+    .ruler {
+      bottom: calc(100lvh - 100svh + 108px);
+    }
+    .weather__card,
+    .scales {
+      bottom: calc(100lvh - 100svh + 162px);
+    }
+  }
+}
+@media (max-width: 899.98px) {
+  [data-motion="on"] {
+    .hero__words,
+    .weather__words,
+    .weight__words,
+    .after {
+      top: calc(74px + 1svh);
+      right: 24px;
+      left: 24px;
+      width: auto;
+      text-align: center;
+      transform: none;
+    }
+    .hero h1 {
+      font-size: clamp(33px, 9.6vw, 46px);
+    }
+    .hero__words p {
+      margin-top: 12px;
+      font-size: 16.5px;
+    }
+    .weather h2,
+    .weight h2,
+    .after h2 {
+      font-size: clamp(29px, 8.2vw, 40px);
+    }
+    .weather__words > p,
+    .weight__words p,
+    .after p {
+      margin-top: 10px;
+      font-size: 16px;
+    }
+    .weather ul,
+    .weather__card,
+    .scales ul {
+      display: none;
+    }
+    .hero__foot {
+      right: 20px;
+      left: 20px;
+      bottom: calc(100lvh - 100svh + 92px);
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .hero__foot .button {
+      min-height: 42px;
+      padding: 0 13px;
+      font-size: 12px;
+    }
+    .hero__foot [data-glass-next] {
+      min-width: 170px;
+    }
+    .hero__note {
+      display: none;
+    }
+    .plan {
+      padding: 74px 20px 0;
+    }
+    .plan h2 {
+      font-size: clamp(29px, 8.2vw, 40px);
+    }
+    .plan p {
+      margin-top: 8px;
+      font-size: 16px;
+    }
+    .dock {
+      width: calc(100% - 24px);
+      max-width: 420px;
+      gap: 8px;
+      padding: 8px;
+    }
+    .dock .button {
+      flex: 1;
+      padding: 0 11px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .scales,
+    .ruler {
+      right: 16px;
+      left: 16px;
+      width: auto;
+    }
+    .ruler {
+      bottom: calc(100lvh - 100svh + 82px);
+      height: 38px;
+    }
+    .scales {
+      bottom: calc(100lvh - 100svh + 128px);
+      padding: 12px 16px;
+    }
+    .scales__bar {
+      margin: 8px 0 2px;
+    }
+    .winding {
+      transform: translate(-50%, -38%);
+    }
+    .tags span {
+      font-size: 12px;
+    }
+  }
+}

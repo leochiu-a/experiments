@@ -10,6 +10,14 @@ export type Experiment = {
 
 export const EXPERIMENTS: Experiment[] = [
   {
+    path: "/mizzle/",
+    title: "Mizzle",
+    summary:
+      "An invented machine for indoor weather. Scroll turns it out of its shell and into a drawing on a planner's desk, shows eight weathers on its glass, and takes it apart by the teaspoon.",
+    tools: "three.js · anime.js · Canvas 2D",
+    poster: "/posters/mizzle.jpg",
+  },
+  {
     path: "/dollop/",
     title: "Dollop",
     summary:

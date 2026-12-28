@@ -33,6 +33,7 @@ Live at [experiments.leochiu.com](https://experiments.leochiu.com).
 | `apps/valance` | `/valance/`: the yard office of a toy railway under a bed, a film that turns into wires as you scroll | 3221 |
 | `apps/lent` | `/lent/`: the register of sixty years of borrowing on one street, a thousand pictures that gather as you scroll | 3222 |
 | `apps/dollop` | `/dollop/`: a mountaineering club for people one centimetre tall, four mountains of Sunday lunch in one sky of steam | 3223 |
+| `apps/mizzle` | `/mizzle/`: a machine for indoor weather that turns, comes apart on paper and shows eight weathers on its glass | 3224 |
 | `apps/site` | all of the above, as the one Worker | 3200 (preview) |
 
 | [Contour](https://experiments.leochiu.com/contour/) | [The Fold](https://experiments.leochiu.com/fold/) |
@@ -58,6 +59,8 @@ Live at [experiments.leochiu.com](https://experiments.leochiu.com).
 | ![Snout's first view: a mole with a pink star for a nose and a yellow hard hat, between a worm in a bowler hat and a green stag beetle, seen through an opening in the shape of a mole's hand](docs/screenshots/snout.jpg) | ![Valance half way through its opening: a red toy steam train under a bed at sunset, the wires of a scan already drawn over it](docs/screenshots/valance.jpg) |
 | [Lent](https://experiments.leochiu.com/lent/) | [Dollop](https://experiments.leochiu.com/dollop/) |
 | ![Lent's ring of ten borrowers: hundreds of small pictures of household things in clusters, each beside the name of the person who borrowed them](docs/screenshots/lent.jpg) | ![Dollop's first screen: a mountain of mashed potato with a pat of butter on its summit, standing in clouds of steam beside the club's name](docs/screenshots/dollop.jpg) |
+| [Mizzle](https://experiments.leochiu.com/mizzle/) | |
+| ![Mizzle's first view: a black cylinder seen from the front, its glass ringed in eight colours with a red umbrella made of lines on it, beside the title "Indoor weather, made to order"](docs/screenshots/mizzle.jpg) | |
 
 Every experiment carries the same bar at the bottom of the page (`packages/site-bar`): back to
 the index, its source on GitHub, and for a clone, a link to the original site.

@@ -4,7 +4,7 @@
 涵蓋 2021-10 到 2026-11；更早的在第 3 到 6 頁，尚未擷取。
 
 - 網站連結照列表抄錄。
-- 已有 clone：Grids 是 `apps/syllabus`，Santioni Spirits 是 `apps/inkwell`，Why Zero 是 `apps/spare`，ERA Residence 是 `apps/eave`，Lama Lama 是 `apps/flapjack`，Son Daven 是 `apps/tethera`，Floema 是 `apps/umbel`，Oryzo AI 是 `apps/orlo`，The Renaissance Edition 是 `apps/vanitas`，Bruno's Portfolio 是 `apps/float`，MindMarket 是 `apps/lug`，Lando Norris 是 `apps/whorl`，Ponpon Mania 是 `apps/snout`，Terminal Industries 是 `apps/valance`，Tracing Art 是 `apps/lent`，Montfort 是 `apps/dollop`。
+- 已有 clone：Grids 是 `apps/syllabus`，Santioni Spirits 是 `apps/inkwell`，Why Zero 是 `apps/spare`，ERA Residence 是 `apps/eave`，Lama Lama 是 `apps/flapjack`，Son Daven 是 `apps/tethera`，Floema 是 `apps/umbel`，Oryzo AI 是 `apps/orlo`，The Renaissance Edition 是 `apps/vanitas`，Bruno's Portfolio 是 `apps/float`，MindMarket 是 `apps/lug`，Lando Norris 是 `apps/whorl`，Ponpon Mania 是 `apps/snout`，Terminal Industries 是 `apps/valance`，Tracing Art 是 `apps/lent`，Montfort 是 `apps/dollop`，Anime.js 是 `apps/mizzle`。
 - 2026-12-28 用 curl 檢查 2025-08 以前的連結，以下不能用：Cartier Watches & Wonders 2025 要帳號密碼（跳過）；
   Navigate、Önnu Jónu Son、Adobe X Bowie、Spotify - Astrology Club、B/D JAMS、Welcome To The Continent、
   The Unconventional Gallery、20 Years of Xbox Museum 連不上或回傳錯誤；The Fabulous Cartier Journey 回 403；
